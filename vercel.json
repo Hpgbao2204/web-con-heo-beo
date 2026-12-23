@@ -1,18 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "echo skip install",
-  "buildCommand": "node scripts/build-site.mjs",
-  "outputDirectory": "dist",
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/nhac/:slug", "destination": "/nhac" }
-  ],
-  "headers": [
-    {
-      "source": "/nhac/(assets|media)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
-    }
-  ]
+  "trailingSlash": false
 }
