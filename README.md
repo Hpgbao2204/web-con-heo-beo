@@ -1,13 +1,13 @@
 # Web con heo béo
 
-[Trang chủ](https://hpgbao2204.github.io/web-con-heo-beo/) · [Heo học IELTS](https://hpgbao2204.github.io/web-con-heo-beo/hoc-ielts/)
+[Trang chủ](https://hpgbao2204.github.io/web-con-heo-beo/) · [Heo học IELTS](https://hpgbao2204.github.io/web-con-heo-beo/hoc-ielts/) · [Góc cổ tích](https://hpgbao2204.github.io/web-con-heo-beo/cotic/)
 
 ## Thêm tính năng
 
 - Mỗi tính năng có một thư mục riêng ở gốc repo. Ví dụ, `hoc-ielts/index.html` mở tại `/web-con-heo-beo/hoc-ielts/`.
 - Dùng HTML và CSS thuần, giữ tông hồng và hình ảnh chú heo. Các trang mới không cần bước build.
 - Dùng đường dẫn tương đối như `./style.css` để liên kết vẫn đúng khi trang nằm dưới `/web-con-heo-beo/`.
-- Thêm đường dẫn GitHub Pages của tính năng mới vào đầu README.
+- Thêm thẻ liên kết trong `index.html` ở gốc repo và đường dẫn GitHub Pages của tính năng mới vào đầu README.
 
 ## Xuất bản
 
