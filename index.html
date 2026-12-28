@@ -4,10 +4,144 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#fff6f8" />
   <title>Web con heo béo</title>
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fff5f8; color: #e91e63; font: 600 26px/1.5 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; --pink: #cd3066; --ink: #452739; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff6f8;
+      color: var(--ink);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #7b359d; outline-offset: 5px; }
+    header { background: #fffdfd; border-bottom: 1px solid #f8dfe6; }
+    .bar, .brand, .notebook, .label, .arrow { display: flex; align-items: center; }
+    .bar { width: min(1100px, 92%); margin: auto; min-height: 78px; justify-content: space-between; }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: -.8px; color: #bd255b; gap: 9px; }
+    .notebook {
+      padding: 9px 17px;
+      gap: 7px;
+      font-weight: 650;
+      font-size: 14px;
+      border-radius: 40px;
+      color: #b72655;
+      background: #fff1f5;
+      border: 1px solid #ffd6e1;
+    }
+    .notebook:hover { background: #ffe4ed; }
+    main { margin: 0 auto; width: min(966px, 92%); padding: clamp(36px, 8vh, 92px) 0 52px; }
+    h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.23;
+      letter-spacing: -.045em;
+      text-align: center;
+      margin: 0 0 clamp(32px, 6vh, 65px);
+      font-weight: 800;
+    }
+    h1 span { position: relative; color: var(--pink); white-space: nowrap; }
+    h1 svg { position: absolute; width: 95%; left: 1%; top: 94%; }
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px, 2.5vw, 30px); }
+    .card {
+      --accent: #cd3767;
+      --tint: #fff0f4;
+      --line: #f5d3db;
+      border-radius: 28px;
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 5px 0 var(--line), 0 14px 24px #63233f09;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .stories { --accent: #7951b9; --tint: #f4eeff; --line: #e4d6f4; }
+    .card img { display: block; width: 100%; height: auto; background: var(--tint); }
+    .label { padding: 22px 24px 25px; gap: 12px; justify-content: space-between; }
+    h2 { margin: 0; font-size: 27px; letter-spacing: -.04em; }
+    p { margin: 5px 0 0; color: #705a69; font-size: 15px; }
+    .arrow {
+      width: 46px;
+      height: 46px;
+      flex: none;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--accent);
+    }
+    .card:is(:hover,:focus-visible) .arrow { background: var(--accent); color: white; }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      .card:hover { transform: translateY(-5px); box-shadow: 0 7px 0 var(--line), 0 20px 30px #63233f13; }
+    }
+    @media (min-width:701px) and (max-height:670px) {
+      .bar { min-height: 62px; }
+      main { max-width: 840px; padding: 20px 0; }
+      h1 { margin-bottom: 24px; font-size: 34px; }
+      .label { padding: 13px 18px 16px; }
+      h2 { font-size: 23px; }
+      p { font-size: 14px; }
+    }
+    @media (max-width:700px) {
+      main { max-width: 440px; padding: 26px 0 36px; }
+      h1 { font-size: clamp(25px, 7.5vw, 32px); margin-bottom: 26px; }
+      .bar { max-width: 490px; min-height: 63px; }
+      .brand { gap: 4px; font-size: clamp(15px,4.5vw,20px); letter-spacing: -.6px; }
+      .brand svg { width: 36px; }
+      .notebook { font-size: 12px; gap: 4px; min-height: 38px; padding: 7px 10px; }
+      .notebook svg { width: 16px; }
+      nav { grid-template-columns: 1fr; gap: 22px; }
+      .card { border-radius: 21px; }
+      .label { padding: 13px 16px 16px; gap: 5px; }
+      .arrow { width: 38px; height: 38px; }
+      h2 { font-size: 22px; }
+      p { font-size: 13px; margin-top: 1px; }
+    }
   </style>
 </head>
-<body>Web con heo béo</body>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg viewBox="0 0 54 48" width="46" height="44" aria-hidden="true">
+          <g stroke="#ae3c62" stroke-width="2.2" fill="#ffadc0" stroke-linejoin="round">
+            <path d="M6 23Q-1-5 17 8L23 14M48 23Q55-5 37 8L31 14"/>
+            <path d="M5 26C5 1 49 1 49 26Q50 43 27 43T5 26Z" fill="#ffccda"/>
+            <ellipse cx="27" cy="31" rx="10" ry="7" fill="#ff9db9"/>
+          </g>
+          <g fill="#692b48"><circle cx="18" cy="22" r="2.3"/><circle cx="36" cy="22" r="2.3"/><ellipse cx="23.5" cy="31" rx="1.4" ry="2.4"/><ellipse cx="30.5" cy="31" rx="1.4" ry="2.4"/></g>
+          <path d="M11 28h3m26 0h3" stroke="#ff82a6" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        Web con heo béo
+      </div>
+      <a class="notebook" href="./cotic/#on-tu">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5z"/>
+        </svg>
+        Sổ từ cổ tích
+      </a>
+    </div>
+  </header>
+  <main>
+    <h1>Hôm nay <span>học gì nhỉ?<svg viewBox="0 0 200 12" aria-hidden="true">
+      <path d="M3 9Q92-3 197 8" fill="none" stroke="#ffa5bd" stroke-width="5" stroke-linecap="round"/>
+    </svg></span></h1>
+    <nav aria-label="Chọn mục học">
+      <a class="card" href="./hoc-ielts/">
+        <img src="./home/ielts.svg" width="480" height="250" alt="">
+        <div class="label">
+          <div><h2>Học IELTS</h2><p>Luyện 4 kỹ năng, từ vựng và ngữ pháp.</p></div>
+          <span class="arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="card stories" href="./cotic/">
+        <img src="./home/stories.svg" width="480" height="250" alt="">
+        <div class="label">
+          <div><h2>Góc cổ tích</h2><p>Nghe và đọc truyện song ngữ Anh – Việt.</p></div>
+          <span class="arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </nav>
+  </main>
+</body>
 </html>
