@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffdce8"><meta name="robots" content="noindex,nofollow"><title>Heo học IELTS</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff6f9;color:#46142e;font:600 1.1rem/1.6 system-ui,sans-serif}</style></head><body>
+<style>#m{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff6f9;color:#46142e;font:600 1.1rem/1.6 system-ui,sans-serif}</style></head><body>
 <p id="m" role="status">Đang mở...</p>
 <script>
 // Không cần mật khẩu. Nội dung chỉ được gói lại để chữ trong sách không nằm nguyên văn trong repo công khai và trên Google.
@@ -10,7 +10,20 @@
   try{
     const k=await crypto.subtle.importKey('raw',u('BUvd3UyU3xIZi3q15xtTXSBwAa1e5VdLFcQa5N/IDTk='),'AES-GCM',false,['decrypt']);
     const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12)));
+    // Let the loader finish parsing before replacing the document.
+    if (document.readyState === 'loading') {
+      await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
+    }
     document.open();document.write(html);document.close();
+    const home = document.querySelector('header .home');
+    if (home) {
+      home.href = location.protocol === 'file:' ? '../index.html' : '../';
+      home.setAttribute('aria-label', 'Về trang chủ – Hôm nay học gì nhỉ?');
+    }
+    const layout = document.createElement('link');
+    layout.rel = 'stylesheet';
+    layout.href = './layout.css?v=66';
+    document.head.append(layout);
   }catch(e){document.getElementById('m').textContent='Không mở được trang. Heo cập nhật trình duyệt rồi thử lại nha.'}
 })();
 </script></body></html>
