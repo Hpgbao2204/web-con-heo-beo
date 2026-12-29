@@ -1,18 +1,58 @@
 const sentences = [
-  ["A king sent a young man to bring back three golden hairs from the devil.","Một nhà vua sai chàng trai đi lấy ba sợi tóc vàng của quỷ."],
-  ["On the way the young man passed a dry well and a tree without fruit.","Trên đường chàng đi qua một giếng cạn và một cây không ra quả."],
-  ["A boatman took him across a river and asked how he could ever leave his boat.","Người lái đò đưa chàng qua sông và hỏi làm sao ông có thể rời chiếc đò."],
-  ["The grandmother of the devil hid the young man under a chair.","Bà của quỷ giấu chàng dưới gầm ghế."],
-  ["As the devil slept, she pulled out three hairs and asked him three questions.","Khi quỷ ngủ, bà nhổ ba sợi tóc và hỏi nó ba câu."],
-  ["The young man learned that a toad blocked the well and a mouse ate the roots.","Chàng biết một con cóc bịt giếng còn một con chuột ăn rễ cây."],
-  ["He told the boatman to give his oar to the next person who came.","Chàng bảo người lái đò hãy trao mái chèo cho người tiếp theo."],
-  ["The king heard about the gold and went to find more himself.","Nhà vua nghe chuyện vàng liền tự đi tìm thêm."],
-  ["He is still on the river, waiting for someone to take the oar.","Ông vẫn ở trên sông chờ người nhận mái chèo."]
+  ["A poor woman once had a little son who was born with a lucky skin around his head.","Ngày xưa có một người đàn bà nghèo sinh được một cậu con trai có màng may mắn quanh đầu."],
+  ["People said that when he was fourteen, he would marry the king's daughter.","Người ta nói rằng khi lên mười bốn tuổi, cậu sẽ cưới con gái nhà vua."],
+  ["The king, who had a wicked heart, heard this and was very angry.","Nhà vua, vốn có trái tim độc ác, nghe được chuyện này và vô cùng tức giận."],
+  ["Pretending to be kind, he offered the poor parents gold and took the baby away.","Giả vờ tốt bụng, ông ta đưa vàng cho đôi vợ chồng nghèo và mang đứa bé đi."],
+  ["Then he put the child in a box and threw it into a deep river.","Rồi ông ta bỏ đứa bé vào một chiếc hộp và ném xuống một dòng sông sâu."],
+  ["But the box did not sink. It floated down the river until it stopped near a mill.","Nhưng chiếc hộp không chìm. Nó trôi xuôi dòng cho đến khi dừng lại gần một cối xay."],
+  ["The miller and his wife, who had no children, found the boy and brought him up as their own.","Ông thợ xay và vợ, vốn không có con, tìm thấy cậu bé và nuôi nấng cậu như con ruột."],
+  ["Fourteen years later, the king came to the mill during a storm and asked whether the tall young man was their son.","Mười bốn năm sau, nhà vua ghé vào cối xay trong một cơn bão và hỏi chàng trai cao lớn kia có phải con của họ không."],
+  ["\"No,\" said the miller, \"we found him in a box in the river fourteen years ago.\"","\"Không ạ,\" ông thợ xay nói, \"chúng tôi vớt được nó trong một chiếc hộp trên sông mười bốn năm trước.\""],
+  ["The king realised it was the lucky child, so he wrote a letter to the queen and asked the boy to take it to her.","Nhà vua nhận ra đó chính là đứa trẻ may mắn, nên ông viết một lá thư cho hoàng hậu và nhờ chàng trai mang đến cho bà."],
+  ["The letter said, \"As soon as this boy arrives, kill him and bury him.\"","Lá thư viết: \"Ngay khi thằng bé này đến, hãy giết nó và chôn đi.\""],
+  ["On the way, the boy got lost in a forest and spent the night in a house where robbers lived.","Trên đường đi, chàng trai lạc trong rừng và nghỉ qua đêm ở một ngôi nhà nơi bọn cướp sinh sống."],
+  ["While he was sleeping, the robbers read the letter and felt sorry for him.","Trong lúc chàng ngủ, bọn cướp đọc lá thư và thấy thương chàng."],
+  ["They changed it, so that it said, \"As soon as this boy arrives, marry him to our daughter.\"","Chúng sửa lại thư, để nó viết: \"Ngay khi thằng bé này đến, hãy gả con gái chúng ta cho nó.\""],
+  ["So when he reached the castle, the queen held a splendid wedding, and the lucky boy married the princess.","Thế là khi chàng đến lâu đài, hoàng hậu tổ chức một đám cưới lộng lẫy, và chàng trai may mắn cưới công chúa."],
+  ["When the king came home and found out what had happened, he was furious.","Khi nhà vua về và biết chuyện gì đã xảy ra, ông ta giận điên lên."],
+  ["\"You can't have my daughter so easily,\" he said.","\"Ngươi không thể có con gái ta dễ dàng như thế đâu,\" ông ta nói."],
+  ["\"First you must go down to Hell and bring me three golden hairs from the Devil's head.\"","\"Trước hết ngươi phải xuống Địa ngục và mang về cho ta ba sợi tóc vàng trên đầu Quỷ.\""],
+  ["He hoped that the young man would never come back.","Ông ta mong rằng chàng trai sẽ không bao giờ quay về."],
+  ["\"I am not afraid of the Devil,\" said the lucky boy, and he set off at once.","\"Tôi không sợ Quỷ,\" chàng trai may mắn nói, rồi lập tức lên đường."],
+  ["At the gate of the first town, the guard asked him what he knew.","Tại cổng thị trấn đầu tiên, người lính gác hỏi chàng biết những gì."],
+  ["\"I know everything,\" he said. \"Then tell us why our fountain, which used to flow with wine, is now dry.\"","\"Tôi biết mọi thứ,\" chàng đáp. \"Vậy hãy cho chúng tôi biết vì sao đài phun nước của chúng tôi, vốn từng chảy ra rượu, giờ lại khô cạn.\""],
+  ["\"I'll tell you when I come back,\" he answered.","\"Khi quay về tôi sẽ cho các anh biết,\" chàng trả lời."],
+  ["In the next town, they asked him why their tree, which used to grow golden apples, no longer had even a leaf.","Ở thị trấn kế tiếp, người ta hỏi chàng vì sao cây của họ, vốn từng ra táo vàng, giờ đến một chiếc lá cũng không còn."],
+  ["Then he came to a great river, where a ferryman asked why he always had to row people across and was never set free.","Rồi chàng đến một con sông lớn, nơi một người lái đò hỏi vì sao ông cứ phải chèo đò đưa người qua sông mà không bao giờ được giải thoát."],
+  ["To each of them he gave the same answer: \"I'll tell you when I come back.\"","Với mỗi người chàng đều trả lời giống nhau: \"Khi quay về tôi sẽ cho các anh biết.\""],
+  ["On the other side of the river was the entrance to Hell. It was dark and full of soot.","Bên kia sông là lối vào Địa ngục. Nơi ấy tối tăm và đầy bồ hóng."],
+  ["The Devil was not at home, but his old grandmother was sitting in a big armchair.","Quỷ không có nhà, nhưng bà nội già của hắn đang ngồi trên một chiếc ghế bành lớn."],
+  ["The young man told her what he needed, and she felt sorry for him.","Chàng trai kể cho bà nghe chàng cần gì, và bà thấy thương chàng."],
+  ["She turned him into an ant and hid him in the folds of her skirt.","Bà biến chàng thành một con kiến và giấu chàng trong nếp váy của mình."],
+  ["In the evening the Devil came home, sniffed the air and said, \"I smell human flesh!\"","Đến tối Quỷ về nhà, khịt mũi đánh hơi rồi nói: \"Ta ngửi thấy mùi thịt người!\""],
+  ["\"You have just been flying over people, and you can still smell them,\" said the grandmother.","\"Con vừa bay qua chỗ con người, nên con vẫn còn ngửi thấy mùi họ đấy,\" bà nói."],
+  ["After eating, he laid his head in her lap and fell asleep.","Ăn xong, hắn gối đầu lên lòng bà và ngủ thiếp đi."],
+  ["She pulled out one golden hair, and he woke with a cry, so she said she had had a strange dream.","Bà nhổ ra một sợi tóc vàng, và hắn giật mình tỉnh dậy kêu lên, nên bà bảo rằng bà vừa có một giấc mơ lạ."],
+  ["In this way, she pulled out all three hairs, and each time the Devil answered one of the questions in his sleepy anger.","Bằng cách đó, bà nhổ được cả ba sợi tóc, và mỗi lần như vậy Quỷ lại trả lời một trong ba câu hỏi trong cơn giận ngái ngủ."],
+  ["A toad was sitting under a stone in the fountain, and a mouse was eating the roots of the tree.","Một con cóc đang ngồi dưới hòn đá trong đài phun nước, và một con chuột đang gặm rễ cây."],
+  ["And the ferryman only had to put the oar into someone else's hand.","Còn người lái đò chỉ cần trao mái chèo vào tay người khác."],
+  ["The next morning, the grandmother gave the young man back his human shape and the three golden hairs.","Sáng hôm sau, bà nội trả lại hình người cho chàng trai cùng ba sợi tóc vàng."],
+  ["On his way home he told the ferryman, the town with the tree and the town with the fountain what they had to do.","Trên đường về, chàng chỉ cho người lái đò, thị trấn có cái cây và thị trấn có đài phun nước biết họ phải làm gì."],
+  ["The grateful towns gave him two donkeys loaded with gold.","Những thị trấn biết ơn tặng chàng hai con lừa chở đầy vàng."],
+  ["When the king saw the gold and the three golden hairs, he became greedy. \"Where did you get all this gold?\"","Khi nhà vua thấy vàng và ba sợi tóc vàng, ông ta nổi lòng tham. \"Ngươi lấy đâu ra chừng ấy vàng?\""],
+  ["\"On the other side of the river, the sand is made of gold,\" said the young man. \"The ferryman will take you there.\"","\"Ở bên kia sông, cát toàn là vàng,\" chàng trai nói. \"Người lái đò sẽ đưa ngài sang.\""],
+  ["The king hurried to the river, and the ferryman put the oar into his hand and jumped out of the boat.","Nhà vua vội vàng ra sông, và người lái đò trao mái chèo vào tay ông ta rồi nhảy khỏi thuyền."],
+  ["From then on, the king had to row people across the river as a punishment for his sins.","Từ đó trở đi, nhà vua phải chèo đò đưa người qua sông như một hình phạt cho tội lỗi của mình."],
+  ["Is he still rowing? Well, nobody has taken the oar from him yet.","Ông ta còn chèo không ư? Chà, đến giờ vẫn chưa ai cầm lấy mái chèo của ông ta cả."]
 ];
-const focusWords = 'hairs devil passed boatman leave questions blocked'.split(' ');
-const grammar = [["Diễn tả sự thiếu vắng","without + danh từ hoặc V-ing","“Without” mang nghĩa không có hoặc không làm việc gì. Nếu theo sau là động từ, hãy dùng dạng -ing.",1],["Bổ sung thông tin về người","danh từ chỉ người + who + động từ","“Who” thay cho người vừa được nhắc đến và mở đầu phần mô tả người đó.",6]];
+const focusWords = ["hairs","ferryman","letter","lucky","fountain","devil","arrives","hell","river","town"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",16],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",5]
+];
 const questions = [
-  ["What did the boatman need to give away?",["His gold","His oar","His hat"],1,6],
-  ["Trong truyện, “hairs” có nghĩa gì?",["những sợi tóc","đã đi qua","rời đi, để lại"],0,0],
-  ["Điền từ còn thiếu: A king sent a young man to bring back three golden hairs from the ___.",["boatman","passed","devil"],2,0]
+  ["What did the ferryman need to give to someone else?",["His coat","His oar","His hat"],1,36],
+  ["“hairs” có nghĩa là gì?",["người lái đò","lá thư","những sợi tóc"],2,17],
+  ["Điền từ theo đúng lời truyện. Then he put the child in a box and threw it into a deep ___.",["river","hairs","ferryman"],0,4],
+  ["Sự việc nào xảy ra trước trong truyện?",["At the gate of the first town, the guard asked him what he knew.","Is he still rowing? Well, nobody has taken the oar from him yet.","Then he put the child in a box and threw it into a deep river."],2,4]
 ];

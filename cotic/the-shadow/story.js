@@ -1,18 +1,60 @@
 const sentences = [
-  ["A writer once asked his shadow to visit the house across the road.","Một nhà văn từng bảo cái bóng của mình sang thăm nhà bên kia đường."],
-  ["The shadow slipped through an open window and never came back.","Cái bóng lách qua một cửa sổ đang mở rồi biệt tăm."],
-  ["Years later a rich stranger knocked at the door.","Nhiều năm sau một người lạ giàu có gõ cửa."],
-  ["He knew every secret the writer had ever told his shadow.","Ông ta biết mọi bí mật nhà văn từng kể cho cái bóng."],
-  ["“I was your shadow once, but now I need one of my own.”","“Ta từng là bóng của ông, nhưng giờ ta cần một cái bóng của riêng mình.”"],
-  ["The writer agreed to travel with him and soon fell ill.","Nhà văn đồng ý đi cùng ông ta rồi chẳng bao lâu lâm bệnh."],
-  ["A princess fell in love with the stranger and believed the writer was his shadow.","Một công chúa yêu người lạ và tin rằng nhà văn là bóng của ông ta."],
-  ["When the writer tried to tell the truth, the princess had him locked away.","Khi nhà văn cố nói lên sự thật, công chúa ra lệnh giam ông lại."],
-  ["At the wedding nobody asked why the new king had no shadow.","Trong đám cưới chẳng ai hỏi vì sao vị vua mới không có bóng."]
+  ["In the hot countries the sun burns fiercely, and people become as brown as mahogany.","Ở những xứ nóng, mặt trời thiêu đốt dữ dội, và người ta sạm đen như gỗ gụ."],
+  ["A learned man from the cold north had come to one of these countries, and he soon found that he had to stay indoors all day long.","Một người đàn ông uyên bác từ phương bắc lạnh giá đã đến một trong những xứ ấy, và ông sớm nhận ra rằng mình phải ở trong nhà suốt cả ngày."],
+  ["Even his shadow shrank and became much smaller than it had been at home.","Ngay cả cái bóng của ông cũng co lại và nhỏ hơn nhiều so với khi ở quê nhà."],
+  ["The narrow streets were empty at midday, and the town seemed to be asleep until the cool of the evening came.","Những con phố hẹp vắng tanh vào giữa trưa, và thị trấn như chìm trong giấc ngủ cho đến khi chiều mát buông xuống."],
+  ["Only in the evening, when the lamps were lit, did it stretch itself out again across the street.","Chỉ đến tối, khi đèn được thắp lên, nó mới vươn dài trở lại qua bên kia đường."],
+  ["On the balcony of the house opposite stood beautiful flowers, and from inside came the sound of exquisite music.","Trên ban công ngôi nhà đối diện có những bông hoa tuyệt đẹp, và từ trong nhà vọng ra tiếng nhạc du dương."],
+  ["Nobody was ever seen there, yet the learned man felt certain that someone wonderful must live in that house.","Chưa ai từng thấy ai ở đó, vậy mà người đàn ông uyên bác vẫn tin chắc rằng có một người tuyệt vời sống trong ngôi nhà ấy."],
+  ["\"Go in and look around, and then come back and tell me what you have seen,\" he said jokingly to his shadow.","\"Hãy vào trong xem thử, rồi quay lại kể cho ta nghe ngươi đã thấy gì,\" ông đùa với cái bóng của mình."],
+  ["The next morning, when he went out into the sunlight, he discovered that he had no shadow.","Sáng hôm sau, khi bước ra nắng, ông phát hiện ra mình không còn cái bóng."],
+  ["It had gone into the house opposite and had not come back.","Nó đã vào ngôi nhà đối diện và không quay trở lại."],
+  ["This annoyed him greatly, not so much because of the shadow itself, but because he knew a famous story about a man without a shadow.","Điều này khiến ông rất bực mình, không hẳn vì bản thân cái bóng, mà vì ông biết một câu chuyện nổi tiếng về một người đàn ông không có bóng."],
+  ["If he went home and told people, they would say he was only copying that story.","Nếu ông về nhà kể lại, người ta sẽ bảo ông chỉ bắt chước câu chuyện đó."],
+  ["Fortunately, a new shadow began to grow from the tips of his feet, and after a few weeks it was quite respectable.","May thay, một cái bóng mới bắt đầu mọc ra từ mũi chân ông, và sau vài tuần nó đã trông khá đàng hoàng."],
+  ["He returned home to the north, where he wrote books about what was true, good and beautiful in the world, though few people cared to read them.","Ông trở về phương bắc, nơi ông viết sách về những gì chân thật, tốt đẹp và cao cả trên đời, dù chẳng mấy ai buồn đọc."],
+  ["Many years later, there was a knock at his door, and a remarkably thin, elegant gentleman came in.","Nhiều năm sau, có tiếng gõ cửa, và một quý ông gầy guộc lạ thường, lịch lãm bước vào."],
+  ["He was dressed in fine black clothes and wore gold chains and diamond rings.","Ông ta mặc bộ quần áo đen sang trọng, đeo dây chuyền vàng và nhẫn kim cương."],
+  ["\"Don't you recognise me?\" he said. \"I am your old shadow.\"","\"Ông không nhận ra tôi sao?\" ông ta nói. \"Tôi là cái bóng cũ của ông đây.\""],
+  ["\"You probably never imagined that I would come back to you in such a condition.\"","\"Hẳn ông chưa bao giờ nghĩ rằng tôi sẽ quay về với ông trong bộ dạng như thế này.\""],
+  ["The shadow explained that in the house opposite he had found Poetry herself, and that she had taught him to see what people hide.","Cái bóng giải thích rằng trong ngôi nhà đối diện, nó đã gặp chính Thi Ca, và nàng đã dạy nó nhìn thấy những gì con người che giấu."],
+  ["\"I stayed in the antechamber, in the twilight, and from there I saw everything,\" he went on.","\"Tôi ở lại phòng ngoài, trong ánh chạng vạng, và từ đó tôi đã thấy tất cả,\" nó kể tiếp."],
+  ["\"Later I went out at night and crept up the walls, looking into rooms where nobody thought anyone could see.\"","\"Sau đó tôi ra ngoài vào ban đêm và bò lên các bức tường, nhìn vào những căn phòng mà không ai nghĩ có người nhìn thấy.\""],
+  ["\"I learned the secrets of men, women and children, and those secrets made me rich.\"","\"Tôi biết được bí mật của đàn ông, đàn bà và trẻ nhỏ, và những bí mật ấy đã làm tôi giàu có.\""],
+  ["\"I saw what nobody should see, and so I became rich and powerful,\" he said.","\"Tôi đã thấy những điều không ai nên thấy, và thế là tôi trở nên giàu có và quyền lực,\" nó nói."],
+  ["\"Only one thing I ask: never tell anyone that I was once your shadow. I am thinking of getting married.\"","\"Tôi chỉ xin một điều: đừng bao giờ kể với ai rằng tôi từng là cái bóng của ông. Tôi đang tính chuyện lấy vợ.\""],
+  ["As the years passed, things went badly for the learned man.","Năm tháng trôi qua, mọi chuyện ngày càng tệ đi với người đàn ông uyên bác."],
+  ["Nobody understood his writings about truth and goodness, and he became so thin and pale that people said he looked like a shadow.","Không ai hiểu những gì ông viết về chân lý và lòng tốt, và ông gầy gò, nhợt nhạt đến mức người ta bảo trông ông như một cái bóng."],
+  ["One day the shadow visited him again. \"You must go to a spa,\" he said. \"I will pay for the journey, but you must travel as my shadow.\"","Một hôm cái bóng lại đến thăm ông. \"Ông phải đi nghỉ ở một khu nghỉ dưỡng,\" nó nói. \"Tôi sẽ trả tiền chuyến đi, nhưng ông phải đi với tư cách là cái bóng của tôi.\""],
+  ["It sounded absurd, but the learned man was too ill to refuse, and so they set off together, the shadow in front and the master behind.","Nghe thật vô lý, nhưng người đàn ông uyên bác ốm yếu đến mức không thể từ chối, và thế là họ cùng lên đường, cái bóng đi trước còn chủ nhân theo sau."],
+  ["\"We grew up together,\" said the learned man once. \"Shouldn't we speak to each other as equals?\"","\"Chúng ta lớn lên cùng nhau,\" có lần người đàn ông uyên bác nói. \"Chẳng lẽ chúng ta không nên nói chuyện với nhau như những người ngang hàng?\""],
+  ["\"That would be impossible for me,\" replied the shadow coldly. \"It would feel as if someone were pressing me to the ground.\"","\"Với tôi chuyện đó là không thể,\" cái bóng lạnh lùng đáp. \"Tôi sẽ cảm thấy như thể có ai đó đang đè tôi xuống đất.\""],
+  ["At the spa there was a beautiful princess who suffered from a strange illness: she saw everything far too clearly.","Ở khu nghỉ dưỡng có một nàng công chúa xinh đẹp mắc một căn bệnh lạ: nàng nhìn thấy mọi thứ quá rõ ràng."],
+  ["She noticed at once that the elegant stranger had no shadow.","Nàng nhận ra ngay rằng người lạ lịch lãm kia không có bóng."],
+  ["\"My shadow is so special that I dress him like a man,\" the shadow explained. \"You can see him over there.\"","\"Bóng của tôi đặc biệt đến mức tôi cho nó ăn mặc như một con người,\" cái bóng giải thích. \"Nàng có thể thấy nó ở đằng kia.\""],
+  ["The princess was impressed, and she decided to test the stranger's wisdom.","Công chúa rất ấn tượng, và nàng quyết định thử trí tuệ của người lạ."],
+  ["Whenever she asked a difficult question, the shadow said, \"Even my shadow can answer that,\" and the learned man answered perfectly.","Mỗi khi nàng hỏi một câu khó, cái bóng lại nói: \"Câu đó đến cái bóng của tôi cũng trả lời được,\" và người đàn ông uyên bác trả lời hoàn hảo."],
+  ["She asked about the stars, about history and about the deepest questions of life, things that she herself could not answer.","Nàng hỏi về các vì sao, về lịch sử và về những câu hỏi sâu xa nhất của cuộc đời, những điều mà chính nàng cũng không trả lời được."],
+  ["\"If his shadow is so wise, how wise he himself must be!\" thought the princess, and she agreed to marry him.","\"Nếu cái bóng của chàng đã thông thái như thế, thì bản thân chàng hẳn phải thông thái biết bao!\" công chúa nghĩ, và nàng đồng ý lấy chàng."],
+  ["\"Listen,\" said the shadow to the learned man. \"You will live in my palace and have everything you need.\"","\"Nghe đây,\" cái bóng nói với người đàn ông uyên bác. \"Ông sẽ sống trong cung điện của tôi và có mọi thứ ông cần.\""],
+  ["\"But you must allow everyone to call you a shadow, and you must never say that you were once a man.\"","\"Nhưng ông phải để mọi người gọi ông là cái bóng, và ông không bao giờ được nói rằng ông từng là một con người.\""],
+  ["\"That is too much!\" cried the learned man. \"I will tell the princess everything!\"","\"Thế thì quá đáng lắm!\" người đàn ông uyên bác kêu lên. \"Ta sẽ kể hết mọi chuyện cho công chúa!\""],
+  ["But the shadow went to the princess first, trembling as if with fear.","Nhưng cái bóng đã đến gặp công chúa trước, run rẩy như thể đang sợ hãi."],
+  ["The learned man was locked in his room at once, and nobody listened to him.","Người đàn ông uyên bác lập tức bị nhốt trong phòng, và không ai thèm nghe ông."],
+  ["\"Something terrible has happened. My poor shadow has gone mad. He thinks he is a man, and that I am his shadow!\"","\"Có chuyện khủng khiếp đã xảy ra. Cái bóng tội nghiệp của tôi đã hóa điên. Nó nghĩ nó là con người, còn tôi là cái bóng của nó!\""],
+  ["\"That is dreadful,\" said the princess. \"It would be kindest to put an end to his suffering quietly.\"","\"Thật khủng khiếp,\" công chúa nói. \"Cách nhân từ nhất là lặng lẽ chấm dứt nỗi đau khổ của hắn.\""],
+  ["That evening the whole city was lit up, cannons were fired, and the soldiers presented arms.","Tối hôm đó cả thành phố rực rỡ ánh đèn, đại bác nổ vang, và binh lính bồng súng chào."],
+  ["The shadow and the princess stepped out onto the balcony to be cheered by the crowd.","Cái bóng và công chúa bước ra ban công để nhận những tràng hoan hô của đám đông."],
+  ["The learned man heard none of it, for he had already been put to death.","Người đàn ông uyên bác chẳng nghe thấy gì, vì ông đã bị xử tử từ trước."]
 ];
-const focusWords = 'writer shadow visit stranger secret ever travel'.split(' ');
-const grammar = [["Nối hai sự việc","when + chủ ngữ + động từ","Mệnh đề với “when” cho biết sự việc còn lại xảy ra vào lúc nào.",7],["Động từ nguyên mẫu có to","động từ + to + V","Hành động ở phía sau “to” giữ nguyên dạng. Hãy đọc lại cả cụm thay vì tách từng từ.",5]];
+const focusWords = ["opposite","learned","shadow","balcony","elegant","countries","explained","answer","come","thin"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",22],
+  ["Câu điều kiện","if + mệnh đề","Tìm phần nêu điều kiện sau if, sau đó xác định điều gì xảy ra nếu điều kiện đó được đáp ứng.",11]
+];
 const questions = [
-  ["Who did the princess marry?",["A doctor","The shadow","The writer"],1,6],
-  ["Trong truyện, “writer” có nghĩa gì?",["nhà văn","chuyến thăm, đến thăm","bí mật, kín đáo"],0,0],
-  ["Điền từ còn thiếu: A writer once asked his ___ to visit the house across the road.",["stranger","visit","shadow"],2,0]
+  ["Who stepped out onto the balcony with the princess?",["The shadow","The writer","The king"],0,45],
+  ["“opposite” có nghĩa là gì?",["đã học, biết được","đối diện","cái bóng"],1,5],
+  ["Điền từ theo đúng lời truyện. It had gone into the house opposite and had not ___ back.",["learned","shadow","come"],2,9],
+  ["Sự việc nào xảy ra trước trong truyện?",["As the years passed, things went badly for the learned man.","It had gone into the house opposite and had not come back.","She noticed at once that the elegant stranger had no shadow."],1,9]
 ];

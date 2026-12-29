@@ -1,17 +1,56 @@
 const sentences = [
-  ["A girl dropped her spindle into a well and jumped in after it.","Một cô gái đánh rơi con quay kéo sợi xuống giếng rồi nhảy theo."],
-  ["She found a field where bread in an oven called for help.","Cô đến một cánh đồng nơi những ổ bánh mì trong lò đang kêu cứu."],
-  ["She took out the bread and shook ripe apples from a tree.","Cô lấy bánh ra và rung cây cho táo chín rụng xuống."],
-  ["An old woman asked her to shake the blankets every morning.","Một bà lão nhờ cô giũ chăn mỗi sáng."],
-  ["Each time she did, snow fell on the world below.","Mỗi lần cô làm thế, tuyết lại rơi xuống thế giới bên dưới."],
-  ["When she went home, gold fell on her like rain.","Khi cô về nhà, vàng rơi xuống người cô như mưa."],
-  ["Her sister wanted gold too, but she left the bread and apples where they were.","Chị cô cũng muốn vàng nhưng lại bỏ mặc bánh và táo."],
-  ["She came home covered in black tar.","Cô chị trở về với người đầy nhựa đen."]
+  ["A widow had two daughters. One was her own daughter, and the other was her stepdaughter.","Một bà góa có hai cô con gái. Một cô là con ruột, còn cô kia là con riêng của chồng."],
+  ["Her own daughter was ugly and lazy, but the stepdaughter was beautiful and hard-working.","Con gái ruột của bà thì xấu xí và lười biếng, còn cô con riêng thì xinh đẹp và chăm chỉ."],
+  ["The widow loved her own daughter much more, and the stepdaughter had to do all the work in the house.","Bà góa thương con gái ruột hơn nhiều, còn cô con riêng phải làm hết mọi việc trong nhà."],
+  ["Every day the poor girl had to sit by the well and spin until her fingers bled.","Ngày nào cô gái tội nghiệp cũng phải ngồi bên giếng kéo sợi cho đến khi ngón tay rớm máu."],
+  ["One day, the spindle was covered in blood, so she bent over the well to wash it.","Một hôm, con suốt dính đầy máu, nên cô cúi xuống giếng để rửa."],
+  ["But it slipped out of her hand and fell into the water.","Nhưng nó tuột khỏi tay cô và rơi xuống nước."],
+  ["She cried and ran to her stepmother, but the stepmother was angry.","Cô khóc và chạy đến chỗ mẹ kế, nhưng bà ta nổi giận."],
+  ["\"You dropped it, so you must get it back!\" she shouted.","\"Mày làm rơi thì mày phải lấy lại!\" bà ta quát."],
+  ["The girl didn't know what to do, so she jumped into the well.","Cô gái không biết phải làm sao, nên cô nhảy xuống giếng."],
+  ["When she woke up, she was in a beautiful meadow full of flowers, and the sun was shining.","Khi tỉnh dậy, cô thấy mình đang ở một đồng cỏ tuyệt đẹp đầy hoa, và mặt trời đang chiếu sáng."],
+  ["She walked across the meadow and came to an oven full of bread.","Cô đi băng qua đồng cỏ và đến một cái lò đầy bánh mì."],
+  ["\"Take us out! Take us out, or we will burn! We are ready!\" cried the bread.","\"Lấy chúng tôi ra! Lấy chúng tôi ra, không chúng tôi cháy mất! Chúng tôi chín rồi!\" những ổ bánh kêu lên."],
+  ["So she took out all the loaves, one after another.","Thế là cô lấy hết các ổ bánh ra, từng ổ một."],
+  ["Then she came to a tree full of apples.","Rồi cô đến một cái cây đầy táo."],
+  ["\"Shake me! Shake me! All my apples are ripe!\" cried the tree.","\"Rung tôi đi! Rung tôi đi! Táo của tôi chín hết rồi!\" cái cây kêu lên."],
+  ["She shook the tree until all the apples fell down, and then she put them in a pile.","Cô rung cây cho đến khi tất cả táo rơi xuống, rồi cô xếp chúng thành một đống."],
+  ["At last she came to a little house. An old woman was looking out of the window.","Cuối cùng cô đến một ngôi nhà nhỏ. Một bà lão đang nhìn ra ngoài cửa sổ."],
+  ["She had very big teeth, and the girl was frightened and wanted to run away.","Bà có hàm răng rất to, khiến cô gái sợ hãi và muốn bỏ chạy."],
+  ["\"Don't be afraid, dear child,\" said the old woman. \"Stay with me and help me in the house.\"","\"Đừng sợ, cháu yêu,\" bà lão nói. \"Hãy ở lại với ta và giúp ta việc nhà.\""],
+  ["\"You must make my bed carefully and shake it well, so the feathers fly. Then it snows in the world.\"","\"Cháu phải dọn giường cho ta thật cẩn thận và giũ thật mạnh cho lông vũ bay ra. Khi đó thế gian sẽ có tuyết.\""],
+  ["\"I am Mother Holle.\"","\"Ta là bà Holle.\""],
+  ["The girl did everything well, and she always shook the bed hard, so the feathers flew like snowflakes.","Cô gái làm mọi việc thật tốt, và cô luôn giũ giường thật mạnh, để lông vũ bay như những bông tuyết."],
+  ["Mother Holle was kind to her, and every day she had good food to eat.","Bà Holle đối xử tốt với cô, và ngày nào cô cũng có đồ ăn ngon."],
+  ["After some time, the girl began to feel sad, because she missed her home.","Một thời gian sau, cô gái bắt đầu thấy buồn, vì cô nhớ nhà."],
+  ["\"I am happy here, but I want to go back to my family,\" she told Mother Holle.","\"Cháu rất vui ở đây, nhưng cháu muốn về với gia đình,\" cô nói với bà Holle."],
+  ["\"You have worked so well that I will take you back myself,\" said Mother Holle.","\"Cháu đã làm việc chăm chỉ đến mức ta sẽ tự mình đưa cháu về,\" bà Holle nói."],
+  ["She took the girl to a big gate. As the girl walked through it, a shower of gold fell all over her.","Bà dẫn cô gái đến một cánh cổng lớn. Khi cô bước qua, một trận mưa vàng rơi khắp người cô."],
+  ["\"This is because you worked so hard,\" said Mother Holle, and she gave her back her spindle too.","\"Đó là vì cháu đã làm việc rất chăm chỉ,\" bà Holle nói, và trả lại cả con suốt cho cô."],
+  ["Then the gate closed, and the girl was back in the world, near her mother's house.","Rồi cánh cổng đóng lại, và cô gái đã trở về thế gian, gần nhà mẹ mình."],
+  ["The rooster on the well cried, \"Cock-a-doodle-doo! Our golden girl has come back to you!\"","Con gà trống trên thành giếng gáy vang: \"Ò ó o o! Cô gái vàng của chúng ta đã trở về!\""],
+  ["Because she came home covered in gold, her stepmother and sister were nice to her.","Vì cô trở về với cả người phủ vàng, mẹ kế và cô chị đối xử tử tế với cô."],
+  ["The mother wanted the same luck for her lazy daughter, so she sent her to spin by the well.","Bà mẹ muốn con gái lười biếng của mình cũng gặp may như thế, nên bà bắt cô ta ra ngồi kéo sợi bên giếng."],
+  ["The lazy girl pricked her finger on a thorn, put some blood on the spindle and threw it into the well.","Cô gái lười chích ngón tay vào một cái gai, bôi chút máu lên con suốt rồi ném nó xuống giếng."],
+  ["Then she jumped in after it.","Rồi cô ta nhảy xuống theo."],
+  ["In the meadow, the bread cried, \"Take us out!\" but she said, \"I don't want to get dirty.\"","Trên đồng cỏ, những ổ bánh kêu: \"Lấy chúng tôi ra!\" nhưng cô ta nói: \"Tôi không muốn bị bẩn.\""],
+  ["The apple tree cried, \"Shake me!\" but she said, \"An apple might fall on my head.\"","Cây táo kêu: \"Rung tôi đi!\" nhưng cô ta nói: \"Lỡ quả táo rơi trúng đầu tôi thì sao.\""],
+  ["At Mother Holle's house, she worked hard only on the first day.","Ở nhà bà Holle, cô ta chỉ chăm chỉ được đúng ngày đầu tiên."],
+  ["Then she got lazier and lazier, and she didn't even shake the bed, so no feathers flew.","Sau đó cô ta ngày càng lười, và thậm chí chẳng thèm giũ giường, nên chẳng có lông vũ nào bay ra."],
+  ["Soon Mother Holle sent her home, and the lazy girl was happy, because she thought the gold would come now.","Chẳng bao lâu bà Holle cho cô ta về nhà, và cô gái lười mừng rỡ, vì nghĩ rằng giờ vàng sẽ đến."],
+  ["But as she walked through the gate, a big kettle of sticky black pitch poured all over her.","Nhưng khi cô ta bước qua cổng, cả một vạc hắc ín đen dính đổ ập xuống người cô ta."],
+  ["\"That is your payment,\" said Mother Holle, and she shut the gate.","\"Đó là phần thưởng của cháu,\" bà Holle nói, rồi đóng cổng lại."],
+  ["The rooster on the well cried, \"Cock-a-doodle-doo! Our dirty girl has come back to you!\"","Con gà trống trên thành giếng gáy: \"Ò ó o o! Cô gái bẩn thỉu của chúng ta đã trở về!\""],
+  ["The pitch stayed on her, and she could never get it off for as long as she lived.","Lớp hắc ín cứ bám trên người cô ta, và cả đời cô ta không sao gột sạch được."]
 ];
-const focusWords = 'field oven apples shake blankets below covered'.split(' ');
-const grammar = [["Nối hai sự việc","when + chủ ngữ + động từ","Mệnh đề với “when” cho biết sự việc còn lại xảy ra vào lúc nào.",5],["Xác định nơi chốn","giới từ + cụm danh từ","Tìm cụm chỉ địa điểm và thử trả lời câu hỏi “Where?” bằng cụm đó.",1]];
+const focusWords = ["shake","lazy","stepdaughter","lazier","gate","meadow","spindle","pitch","apples","cock"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",7],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",8]
+];
 const questions = [
-  ["What happened when the blankets were shaken?",["The sun rose.","Apples fell.","Snow fell."],2,4],
-  ["Trong truyện, “field” có nghĩa gì?",["những tấm chăn","cánh đồng","những quả táo"],1,1],
-  ["Điền từ còn thiếu: She found a field where bread in an ___ called for help.",["oven","shake","apples"],0,1]
+  ["What happens in the world when the feathers fly?",["It rains","The sun sets","It snows"],2,19],
+  ["“shake” có nghĩa là gì?",["lắc, giũ","lười biếng","con gái riêng"],0,14],
+  ["Điền từ theo đúng lời truyện. Then she came to a tree full of ___.",["shake","apples","lazy"],1,13],
+  ["Sự việc nào xảy ra trước trong truyện?",["The girl didn't know what to do, so she jumped into the well.","\"Shake me! Shake me! All my apples are ripe!\" cried the tree.","At Mother Holle's house, she worked hard only on the first day."],0,8]
 ];

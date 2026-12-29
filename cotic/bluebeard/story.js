@@ -1,18 +1,63 @@
 const sentences = [
-  ["A rich man with a blue beard gave his wife a ring of keys.","Một người giàu có với bộ râu xanh đưa vợ một chùm chìa khóa."],
-  ["She could open every door in the house except one.","Nàng được mở mọi cánh cửa trong nhà trừ một cánh."],
-  ["While he was away, she tried the smallest key in that door.","Khi ông ta đi vắng, nàng thử chiếc chìa nhỏ nhất vào cánh cửa ấy."],
-  ["Inside she found the bodies of the women he had married before her.","Bên trong là thi thể những người vợ trước của ông ta."],
-  ["She dropped the key, and a red mark appeared on it.","Nàng đánh rơi chìa khóa và một vết đỏ hiện lên trên đó."],
-  ["No matter how hard she tried, the mark would not come off.","Dù cố đến đâu, nàng cũng không thể xóa vết đỏ."],
-  ["When her husband returned, he saw the mark and threatened to kill her.","Chồng nàng về, thấy vết đỏ và dọa giết nàng."],
-  ["Her sister called from the tower just as their brothers arrived.","Chị nàng gọi từ trên tháp đúng lúc các anh trai tới."],
-  ["They saved the two sisters and put an end to his crimes.","Họ cứu hai chị em và chấm dứt tội ác của ông ta."]
+  ["There was once a very rich man who owned fine houses in the town and the country, with gold and silver plates and carriages covered in gold.","Ngày xưa có một người đàn ông rất giàu, sở hữu những ngôi nhà sang trọng ở cả thành phố lẫn thôn quê, có bát đĩa bằng vàng bạc và những cỗ xe dát vàng."],
+  ["Unfortunately, this man had a blue beard, which made him look so ugly and frightening that women ran away from him.","Không may, người đàn ông này có bộ râu màu xanh lam, khiến ông trông xấu xí và đáng sợ đến mức phụ nữ đều chạy trốn khỏi ông."],
+  ["What made people even more uneasy was that he had already been married several times, and nobody knew what had happened to his wives.","Điều khiến người ta càng bất an hơn là ông đã kết hôn nhiều lần, và không ai biết chuyện gì đã xảy ra với những người vợ của ông."],
+  ["One of his neighbours, a noble lady, had two beautiful daughters, and Bluebeard asked to marry one of them.","Một người hàng xóm của ông, một quý bà, có hai cô con gái xinh đẹp, và Râu Xanh ngỏ ý muốn cưới một trong hai cô."],
+  ["Neither of the girls wanted to marry a man with a blue beard, and each tried to persuade him to choose the other.","Chẳng cô nào muốn lấy một người đàn ông râu xanh, và mỗi cô đều cố thuyết phục ông chọn người kia."],
+  ["To win them over, Bluebeard invited the two sisters, their mother and their friends to spend a week at one of his country houses.","Để lấy lòng họ, Râu Xanh mời hai chị em, mẹ của họ và bạn bè đến nghỉ một tuần tại một trong những ngôi nhà ở thôn quê của ông."],
+  ["There were walks, hunting and fishing trips, dances and parties every single day.","Ngày nào cũng có những cuộc dạo chơi, đi săn, câu cá, khiêu vũ và tiệc tùng."],
+  ["Nobody went to bed, and the guests spent whole nights laughing and playing games.","Chẳng ai đi ngủ, và các vị khách thức trắng đêm cười đùa, chơi trò chơi."],
+  ["Everything went so well that the younger sister began to think that his beard was not so very blue after all, and that he was a perfect gentleman.","Mọi thứ diễn ra tốt đẹp đến nỗi cô em bắt đầu nghĩ rằng bộ râu của ông cũng không xanh lắm, và ông là một quý ông hoàn hảo."],
+  ["As soon as they returned to town, the wedding took place.","Ngay khi họ trở về thành phố, đám cưới được tổ chức."],
+  ["About a month later, Bluebeard told his wife that he had to leave on an important journey that would last at least six weeks.","Khoảng một tháng sau, Râu Xanh nói với vợ rằng ông phải đi một chuyến công việc quan trọng kéo dài ít nhất sáu tuần."],
+  ["\"Invite your friends while I am away, and enjoy yourself,\" he said, handing her a large ring of keys.","\"Hãy mời bạn bè đến chơi trong lúc ta đi vắng, và cứ vui vẻ tận hưởng,\" ông nói, đưa cho nàng một chùm chìa khóa lớn."],
+  ["\"These keys open all my storerooms, my chests of gold and silver, and my boxes of jewels.\"","\"Những chiếc chìa này mở tất cả các kho, các rương vàng bạc và các hộp châu báu của ta.\""],
+  ["\"But this small key opens the little room at the end of the long corridor on the ground floor.\"","\"Nhưng chiếc chìa khóa nhỏ này mở căn phòng nhỏ ở cuối hành lang dài dưới tầng trệt.\""],
+  ["\"You may open every door in the house, but I forbid you to enter that room.\"","\"Nàng có thể mở mọi cánh cửa trong nhà, nhưng ta cấm nàng bước vào căn phòng đó.\""],
+  ["\"If you disobey me, there is nothing my anger will not do.\"","\"Nếu nàng dám trái lời, cơn giận của ta sẽ không có giới hạn.\""],
+  ["His wife promised to obey him exactly, and he set off on his journey.","Vợ ông hứa sẽ tuyệt đối vâng lời, và ông lên đường."],
+  ["As soon as he had gone, her friends rushed to the house, eager to see all its treasures.","Ông vừa đi khỏi, bạn bè nàng đã vội vã kéo đến, háo hức muốn xem hết những báu vật trong nhà."],
+  ["They admired the rooms full of tapestries, beds, sofas and tall mirrors in frames of silver and gold.","Họ trầm trồ ngắm những căn phòng đầy thảm thêu, giường, ghế sofa và những tấm gương cao đóng khung bạc vàng."],
+  ["But the young wife could think of nothing except the little room, and at last her curiosity became too strong.","Nhưng cô vợ trẻ chẳng thể nghĩ đến điều gì khác ngoài căn phòng nhỏ, và cuối cùng sự tò mò trở nên quá mạnh."],
+  ["She left her guests, hurried down a secret staircase and, with a trembling hand, opened the forbidden door.","Nàng bỏ mặc khách khứa, vội vã đi xuống một cầu thang bí mật và, với bàn tay run rẩy, mở cánh cửa bị cấm."],
+  ["At first she could see nothing, because the shutters were closed.","Thoạt đầu nàng chẳng nhìn thấy gì, vì cửa chớp đóng kín."],
+  ["Then, little by little, she discovered the terrible secret: the room held the remains of Bluebeard's former wives.","Rồi dần dần, nàng phát hiện ra bí mật khủng khiếp: căn phòng chứa di hài của những người vợ trước của Râu Xanh."],
+  ["She was so frightened that the key fell from her hand onto the floor.","Nàng sợ hãi đến mức chiếc chìa khóa tuột khỏi tay rơi xuống sàn."],
+  ["She picked up the key, locked the door and ran up to her room, shaking.","Nàng nhặt chìa khóa lên, khóa cửa lại và run rẩy chạy lên phòng."],
+  ["Then she noticed that there was a small stain of blood on the key.","Rồi nàng nhận ra có một vết máu nhỏ trên chiếc chìa khóa."],
+  ["She washed it two or three times, and rubbed it with soap and sand, but the stain would not go away.","Nàng rửa nó hai, ba lần, chà bằng xà phòng và cát, nhưng vết bẩn vẫn không chịu biến mất."],
+  ["The key was enchanted, and whenever she cleaned one side, the stain appeared on the other.","Chiếc chìa khóa đã bị yểm bùa, và cứ mỗi lần nàng lau sạch mặt này thì vết máu lại hiện ra ở mặt kia."],
+  ["That same evening, Bluebeard came home unexpectedly, saying that his business had been settled sooner than he had expected.","Ngay tối hôm đó, Râu Xanh bất ngờ trở về, nói rằng công việc đã được giải quyết sớm hơn ông dự tính."],
+  ["The next morning, he asked for his keys, and when she gave them to him, her hand was trembling.","Sáng hôm sau, ông đòi lại chùm chìa khóa, và khi nàng đưa cho ông, tay nàng run lên bần bật."],
+  ["\"Why is there blood on this little key?\" he asked coldly.","\"Tại sao trên chiếc chìa khóa nhỏ này lại có máu?\" ông lạnh lùng hỏi."],
+  ["\"I don't know,\" she answered, as pale as death.","\"Thiếp không biết,\" nàng đáp, mặt trắng bệch như người chết."],
+  ["\"You don't know?\" said Bluebeard. \"Well, I know. You went into the little room, and now you will join the ladies you saw there.\"","\"Nàng không biết ư?\" Râu Xanh nói. \"Được, ta biết. Nàng đã vào căn phòng nhỏ, và giờ nàng sẽ đi theo những quý bà nàng đã thấy ở đó.\""],
+  ["She threw herself at his feet and begged him to give her a little time to say her prayers.","Nàng quỳ sụp xuống chân ông và van xin ông cho nàng chút thời gian để cầu nguyện."],
+  ["\"I will give you a quarter of an hour, but not one moment more,\" he said.","\"Ta cho nàng mười lăm phút, không hơn một khắc nào,\" ông nói."],
+  ["As soon as she was alone, she called her sister Anne, who was staying with her, and begged her to climb to the top of the tower.","Ngay khi chỉ còn một mình, nàng gọi chị Anne, người đang ở cùng nàng, và van chị trèo lên đỉnh tháp."],
+  ["\"Our brothers promised to visit me today,\" she said. \"If you see them, signal to them to hurry!\"","\"Các anh của chúng ta đã hứa hôm nay sẽ đến thăm em,\" nàng nói. \"Nếu chị thấy họ, hãy ra hiệu cho họ nhanh lên!\""],
+  ["Again and again she called up, \"Sister Anne, sister Anne, do you see anyone coming?\"","Nàng gọi vọng lên hết lần này đến lần khác: \"Chị Anne ơi, chị Anne ơi, chị có thấy ai đang đến không?\""],
+  ["And each time Anne answered sadly, \"I see nothing but the sun shining and the green grass growing.\"","Và mỗi lần, chị Anne lại buồn bã đáp: \"Chị chẳng thấy gì ngoài nắng chiếu và cỏ xanh mọc.\""],
+  ["At last, Bluebeard shouted so loudly that the whole house shook: \"Come down at once, or I will come up and fetch you!\"","Cuối cùng, Râu Xanh gầm lên to đến mức cả ngôi nhà rung chuyển: \"Xuống đây ngay, nếu không ta sẽ lên lôi nàng xuống!\""],
+  ["Just then, Anne cried out, \"I see two horsemen coming, but they are still very far away!\"","Đúng lúc ấy, chị Anne reo lên: \"Chị thấy hai kỵ sĩ đang đến, nhưng họ vẫn còn ở xa lắm!\""],
+  ["The poor wife came down and threw herself at her husband's feet, her hair loose and her eyes full of tears.","Người vợ tội nghiệp đi xuống và quỳ sụp dưới chân chồng, tóc xõa rối bời, mắt đẫm lệ."],
+  ["Bluebeard seized her by the hair and raised his great sword.","Râu Xanh túm lấy tóc nàng và giơ thanh kiếm lớn lên."],
+  ["At that very moment, there was such a loud knocking at the gate that Bluebeard stopped.","Ngay khoảnh khắc ấy, có tiếng đập cổng dữ dội đến mức Râu Xanh khựng lại."],
+  ["The gate burst open, and in rode her two brothers, a dragoon and a musketeer, with their swords in their hands.","Cánh cổng bật tung, và hai người anh của nàng, một kỵ binh và một ngự lâm quân, phi ngựa vào với kiếm trong tay."],
+  ["Bluebeard tried to escape, but the brothers caught him before he could reach the steps, and he was defeated on the spot.","Râu Xanh cố bỏ trốn, nhưng hai anh em đã bắt kịp hắn trước khi hắn kịp chạy tới bậc thềm, và hắn bị hạ gục ngay tại chỗ."],
+  ["Bluebeard had no heirs, so his young wife became the owner of all his riches.","Râu Xanh không có người thừa kế, nên người vợ trẻ trở thành chủ nhân của toàn bộ gia sản của hắn."],
+  ["She used part of the money to help her sister Anne marry the young man she loved.","Nàng dùng một phần tiền để giúp chị Anne cưới người thanh niên mà chị yêu."],
+  ["With another part, she bought her brothers the rank of captain in the army.","Với một phần khác, nàng mua cho hai anh hàm đại úy trong quân đội."],
+  ["With the rest, she married a truly kind and honest man, who helped her forget the dark days she had spent with Bluebeard.","Phần còn lại, nàng kết hôn với một người đàn ông thật sự tốt bụng và lương thiện, người đã giúp nàng quên đi những ngày tháng u tối bên Râu Xanh."]
 ];
-const focusWords = 'blue beard ring keys smallest bodies women'.split(' ');
-const grammar = [["Khả năng trong quá khứ","could + động từ nguyên mẫu","Sau “could”, động từ giữ nguyên dạng, không thêm “to” hay đuôi -s.",1],["Nối hai sự việc","when + chủ ngữ + động từ","Mệnh đề với “when” cho biết sự việc còn lại xảy ra vào lúc nào.",6]];
+const focusWords = ["keys","stain","sister","wives","friends","guests","trembling","part","beard","blue"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",21],
+  ["Câu điều kiện","if + mệnh đề","Tìm phần nêu điều kiện sau if, sau đó xác định điều gì xảy ra nếu điều kiện đó được đáp ứng.",15]
+];
 const questions = [
-  ["What gave away the secret visit?",["A broken mirror","A wet coat","A mark on the key"],2,4],
-  ["Trong truyện, “blue” có nghĩa gì?",["nhỏ nhất","màu xanh dương","chiếc nhẫn, vòng"],1,0],
-  ["Điền từ còn thiếu: A rich man with a blue ___ gave his wife a ring of keys.",["beard","keys","ring"],0,0]
+  ["What did Bluebeard notice on the little key?",["Paint","Oil","Blood"],2,30],
+  ["“keys” có nghĩa là gì?",["các chìa khóa","vết bẩn","chị hoặc em gái"],0,11],
+  ["Điền từ theo đúng lời truyện. Then she noticed that there was a small ___ of blood on the key.",["keys","stain","sister"],1,25],
+  ["Sự việc nào xảy ra trước trong truyện?",["\"If you disobey me, there is nothing my anger will not do.\"","At first she could see nothing, because the shutters were closed.","Bluebeard seized her by the hair and raised his great sword."],0,15]
 ];

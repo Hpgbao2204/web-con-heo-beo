@@ -1,18 +1,59 @@
 const sentences = [
-  ["A soldier came home from war with no money and no place to sleep.","Một người lính trở về sau chiến tranh, không tiền và không chỗ ngủ."],
-  ["A stranger offered him a coat with gold in its pockets.","Một người lạ đưa cho anh chiếc áo có vàng trong túi."],
-  ["In return he had to wear a bear skin for seven years without washing.","Đổi lại anh phải khoác da gấu bảy năm mà không được tắm rửa."],
-  ["People ran from him, but he used his gold to help the poor.","Mọi người tránh xa anh nhưng anh dùng vàng để giúp người nghèo."],
-  ["One day he saved an old man from losing his house.","Một hôm anh giúp một ông lão khỏi mất nhà."],
-  ["The youngest daughter saw his kind heart and agreed to wait for him.","Cô con gái út nhận ra tấm lòng tốt của anh và bằng lòng chờ đợi."],
-  ["He broke a ring in two and gave her half.","Anh bẻ đôi chiếc nhẫn và trao cô một nửa."],
-  ["Years later a clean young man came to dinner and put the other half in her cup.","Nhiều năm sau một chàng trai sạch sẽ tới ăn tối và thả nửa còn lại vào cốc của cô."],
-  ["Only then did she know her soldier had returned.","Lúc đó cô mới biết người lính của mình đã trở về."]
+  ["There was once a young soldier who had fought bravely in the war.","Ngày xưa có một người lính trẻ đã chiến đấu dũng cảm trong chiến tranh."],
+  ["When peace came, he was sent away, and he had learned no trade except fighting.","Khi hòa bình đến, anh bị cho giải ngũ, và anh chẳng học được nghề gì ngoài đánh trận."],
+  ["His brothers did not want him either, so he walked out onto a lonely heath with nothing but his gun.","Các anh trai cũng chẳng muốn chứa chấp anh, nên anh lang thang ra một bãi hoang vắng vẻ mà chẳng có gì ngoài khẩu súng."],
+  ["As he sat there sadly, a stranger in a green coat appeared before him, and one of his feet was a horse's hoof.","Khi anh đang buồn bã ngồi đó, một người lạ mặc áo khoác xanh hiện ra trước mặt anh, và một bàn chân của hắn là móng ngựa."],
+  ["\"I know what you need,\" said the stranger. \"You shall have as much money as you can spend, if you are not afraid.\"","\"Ta biết ngươi cần gì,\" người lạ nói. \"Ngươi sẽ có bao nhiêu tiền tùy thích, nếu ngươi không sợ hãi.\""],
+  ["\"I am a soldier. How could I be afraid?\" he answered.","\"Tôi là lính. Sao tôi lại sợ được?\" anh đáp."],
+  ["At that moment a huge bear came running towards them, roaring.","Ngay lúc đó một con gấu khổng lồ gầm gừ lao về phía họ."],
+  ["The soldier calmly raised his gun and shot it through the head.","Người lính bình tĩnh nâng súng lên và bắn trúng đầu nó."],
+  ["\"I see that you have courage,\" said the stranger, who was in fact the devil. \"But there is a condition.\"","\"Ta thấy ngươi có lòng can đảm,\" người lạ nói, kẻ thực ra chính là quỷ. \"Nhưng có một điều kiện.\""],
+  ["\"For the next seven years you must not wash yourself, comb your hair or beard, cut your nails, or say a single prayer.\"","\"Trong bảy năm tới ngươi không được tắm rửa, chải tóc hay râu, cắt móng tay, hay đọc một lời cầu nguyện nào.\""],
+  ["\"You must wear this coat and use the bear's skin as your cloak and your bed.\"","\"Ngươi phải mặc chiếc áo khoác này và dùng tấm da gấu làm áo choàng và giường ngủ.\""],
+  ["\"If you die during these seven years, you will belong to me. But if you live, you will be free and rich for the rest of your life.\"","\"Nếu ngươi chết trong bảy năm đó, ngươi sẽ thuộc về ta. Nhưng nếu ngươi sống sót, ngươi sẽ được tự do và giàu có suốt quãng đời còn lại.\""],
+  ["The soldier thought about his poverty, and he agreed.","Người lính nghĩ đến cảnh nghèo khổ của mình, và anh đồng ý."],
+  ["Whenever he put his hand into the pocket of the green coat, it was full of gold.","Mỗi khi anh thò tay vào túi áo khoác xanh, nó lại đầy vàng."],
+  ["So he went out into the world, doing good with his money wherever he could.","Thế là anh đi khắp thế gian, dùng tiền làm việc tốt ở bất cứ nơi nào anh có thể."],
+  ["In the first year he looked strange, but in the second year he looked like a monster.","Năm đầu tiên trông anh kỳ quặc, nhưng đến năm thứ hai trông anh như một con quái vật."],
+  ["His hair covered almost his whole face, his beard looked like a piece of dirty felt, and his nails were like claws.","Tóc anh che gần hết khuôn mặt, râu trông như một tấm nỉ bẩn, còn móng tay thì như móng vuốt."],
+  ["People called him Bearskin, and innkeepers only let him stay in the stable when he paid them well.","Người ta gọi anh là Da Gấu, và các chủ quán chỉ cho anh ngủ trong chuồng ngựa khi anh trả tiền hậu hĩnh."],
+  ["In the fourth year, at an inn, he heard an old man crying in the next room.","Năm thứ tư, ở một quán trọ, anh nghe thấy một ông lão khóc ở phòng bên."],
+  ["The old man had lost all his money and could not pay the innkeeper, who was going to put him in prison.","Ông lão đã mất hết tiền và không thể trả cho chủ quán, người sắp tống ông vào tù."],
+  ["Bearskin paid his debts and gave him a large bag of gold as well.","Da Gấu trả hết nợ cho ông và còn cho ông một túi vàng lớn."],
+  ["\"How can I thank you?\" said the old man. \"I have three beautiful daughters. Choose one of them as your wife.\"","\"Tôi biết lấy gì cảm ơn anh?\" ông lão nói. \"Tôi có ba cô con gái xinh đẹp. Hãy chọn một cô làm vợ.\""],
+  ["When the eldest daughter saw Bearskin, she screamed and ran away.","Khi cô con gái lớn nhìn thấy Da Gấu, cô hét lên và bỏ chạy."],
+  ["The second said, \"I would rather marry a real bear. At least a bear is clean.\"","Cô thứ hai nói: \"Thà tôi lấy một con gấu thật. Ít ra gấu còn sạch sẽ.\""],
+  ["But the youngest said, \"Dear father, he must be a good man, because he helped you. You gave your word, and I will keep it.\"","Nhưng cô út nói: \"Cha yêu quý, anh ấy hẳn là người tốt, vì anh ấy đã giúp cha. Cha đã hứa, và con sẽ giữ lời hứa đó.\""],
+  ["Bearskin took a ring from his finger, broke it in two, and gave her one half.","Da Gấu tháo chiếc nhẫn khỏi ngón tay, bẻ làm đôi, và trao cho cô một nửa."],
+  ["\"Keep this. I must travel for three more years. If I don't come back, you are free, because I will be dead.\"","\"Hãy giữ lấy. Anh phải đi thêm ba năm nữa. Nếu anh không trở về, em được tự do, vì khi đó anh đã chết.\""],
+  ["From then on, the youngest daughter dressed in black, and whenever she thought of her bridegroom, her eyes filled with tears.","Từ đó, cô út mặc đồ đen, và mỗi khi nghĩ đến chú rể của mình, mắt cô lại đẫm lệ."],
+  ["Her sisters only laughed at her. \"Be careful when he gives you his paw,\" they said.","Hai người chị chỉ cười nhạo cô. \"Cẩn thận khi hắn đưa cái chân gấu cho em nắm đấy,\" họ nói."],
+  ["When the seven years were over, Bearskin went back to the heath and sat down in the circle of trees.","Khi bảy năm đã hết, Da Gấu quay lại bãi hoang và ngồi xuống giữa vòng cây."],
+  ["Soon the devil appeared, looking very annoyed, and threw the green coat at him.","Chẳng bao lâu quỷ hiện ra, trông vô cùng bực tức, và ném chiếc áo khoác xanh vào anh."],
+  ["\"Not so fast,\" said the soldier. \"First you must make me clean.\"","\"Khoan đã,\" người lính nói. \"Trước hết ngươi phải làm cho ta sạch sẽ.\""],
+  ["Whether he liked it or not, the devil had to fetch water, wash Bearskin, comb his hair and cut his nails.","Dù muốn hay không, quỷ cũng phải đi lấy nước, tắm cho Da Gấu, chải tóc và cắt móng tay cho anh."],
+  ["Afterwards the soldier looked like a brave warrior, and he was more handsome than ever before.","Sau đó người lính trông như một chiến binh dũng mãnh, và anh đẹp trai hơn bao giờ hết."],
+  ["When the devil had gone, he went into town, bought a fine velvet coat and a carriage with four white horses, and drove to his bride's house.","Khi quỷ đã đi rồi, anh vào thị trấn, mua một chiếc áo khoác nhung đẹp và một cỗ xe bốn ngựa trắng, rồi đánh xe đến nhà cô dâu."],
+  ["Nobody recognised him. The elder sisters thought he was a rich prince, and they did everything to please him.","Không ai nhận ra anh. Hai cô chị tưởng anh là một hoàng tử giàu có, và họ làm đủ mọi cách để lấy lòng anh."],
+  ["The youngest sat quietly in her black dress and did not even look at him.","Cô út ngồi lặng lẽ trong bộ váy đen và thậm chí chẳng nhìn anh."],
+  ["When the father asked him to choose a wife, the sisters ran to put on their best clothes.","Khi người cha mời anh chọn vợ, hai cô chị vội chạy đi mặc những bộ quần áo đẹp nhất."],
+  ["Meanwhile, the soldier dropped his half of the ring into a cup of wine and passed it to the youngest daughter.","Trong lúc đó, người lính thả nửa chiếc nhẫn của mình vào một cốc rượu và đưa cho cô út."],
+  ["When she had drunk the wine and saw the half ring, her heart beat fast.","Khi uống cạn cốc rượu và nhìn thấy nửa chiếc nhẫn, tim cô đập rộn ràng."],
+  ["She took her own half from a ribbon around her neck, and the two halves fitted perfectly together.","Cô lấy nửa chiếc nhẫn của mình từ sợi ruy băng đeo trên cổ, và hai nửa khớp với nhau hoàn hảo."],
+  ["\"I am your bridegroom, whom you saw as Bearskin,\" he said, and he took her in his arms.","\"Anh chính là chú rể của em, người mà em từng thấy trong lốt Da Gấu,\" anh nói, rồi ôm cô vào lòng."],
+  ["When the two elder sisters came back and understood what they had lost, they ran out in a rage.","Khi hai cô chị quay lại và hiểu ra mình đã đánh mất điều gì, họ giận dữ lao ra ngoài."],
+  ["One drowned herself in the well, and the other hanged herself from a tree.","Một người gieo mình xuống giếng, người kia treo cổ trên cây."],
+  ["That evening, someone knocked at the soldier's door. It was the devil in his green coat.","Tối hôm đó, có tiếng gõ cửa nhà người lính. Đó là quỷ trong chiếc áo khoác xanh."],
+  ["\"You see,\" he laughed, \"I have got two souls instead of your one.\"","\"Thấy chưa,\" hắn cười, \"ta được tận hai linh hồn thay cho một linh hồn của ngươi.\""]
 ];
-const focusWords = 'pockets skin washing losing kind wait half'.split(' ');
-const grammar = [["Diễn tả sự thiếu vắng","without + danh từ hoặc V-ing","“Without” mang nghĩa không có hoặc không làm việc gì. Nếu theo sau là động từ, hãy dùng dạng -ing.",2],["Động từ nguyên mẫu có to","động từ + to + V","Hành động ở phía sau “to” giữ nguyên dạng. Hãy đọc lại cả cụm thay vì tách từng từ.",5]];
+const focusWords = ["bearskin","stranger","half","green","coat","devil","nails","heath","sisters","bridegroom"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",5],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",36]
+];
 const questions = [
-  ["How did the girl recognize the soldier?",["By half a ring","By his shoes","By his coat"],0,7],
-  ["Trong truyện, “pockets” có nghĩa gì?",["tắm rửa, giặt","tử tế","túi áo hoặc quần"],2,1],
-  ["Điền từ còn thiếu: In return he had to wear a bear ___ for seven years without washing.",["washing","skin","losing"],1,2]
+  ["What did the girl see after drinking the wine?",["Half a ring","A pearl","A coin"],0,39],
+  ["“bearskin” có nghĩa là gì?",["người lạ","da gấu","một nửa"],1,17],
+  ["Điền từ theo đúng lời truyện. When she had drunk the wine and saw the ___ ring, her heart beat fast.",["bearskin","stranger","half"],2,39],
+  ["Sự việc nào xảy ra trước trong truyện?",["Bearskin paid his debts and gave him a large bag of gold as well.","At that moment a huge bear came running towards them, roaring.","\"Not so fast,\" said the soldier. \"First you must make me clean.\""],1,6]
 ];

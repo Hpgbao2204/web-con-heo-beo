@@ -17,8 +17,12 @@ Trang chạy trực tiếp trên GitHub Pages. Mỗi truyện có địa chỉ r
 1. Tạo thư mục với tên chữ thường, không dấu, nối bằng gạch ngang. Sao chép `index.html` của một truyện sẵn có rồi đổi tiêu đề và `data-story` cho khớp tên thư mục.
 2. Thêm một dòng vào `catalog.js`. Dùng `image` chứa đường dẫn ảnh vuông tính từ thư mục `cotic`, ví dụ `"image":"ten-truyen/bia.jpg"`. Sáu truyện đầu dùng `tile` đánh số từ 0 đến 5 trong `covers.png`.
 3. Tạo `story.js` theo mẫu trong `dua-hau`. Giữ mảng `sentences` đúng cú pháp JSON để tạo audio. Mỗi câu có bản tiếng Anh và bản tiếng Việt. Chỉ số câu trong phần ngữ pháp và câu hỏi bắt đầu từ 0.
-4. Thêm các từ mới vào `dictionary.js`. Mỗi dòng có phiên âm Mỹ, từ loại, nghĩa và một câu ngắn chứa chính từ đó. Trình đọc đang tách từ theo các nhóm chữ cái tiếng Anh A–Z. Viết đầy đủ từ rút gọn.
-5. Chạy `narrate.ps1` bằng Windows PowerShell có giọng Microsoft Zira Desktop để tạo `story.wav`, `cues.js` và các tệp còn thiếu trong `words/`. Lưu các tệp này cùng mã nguồn để thiết bị khác nghe được mà không cần cài giọng đọc.
+4. Thêm các từ mới vào `vocabulary.js`, được tải sau `dictionary.js`. Mỗi mục có phiên âm Mỹ, từ loại, nghĩa và ví dụ. Trình đọc giữ nguyên dấu nháy đơn giữa các chữ cái, ví dụ `don't` và `mother's`.
+5. Với truyện mới dùng WAV, chạy `narrate.ps1` bằng Windows PowerShell có giọng Microsoft Zira Desktop để tạo `story.wav`, `cues.js` và các tệp còn thiếu trong `words/`. Script bỏ qua thư mục đã có `story.mp3` để giữ đồng bộ mốc phát. Khi thay một bản MP3, cập nhật cả `story.js`, `cues.js`, tệp âm thanh và phiên bản tài nguyên.
 6. Mở thư viện, kiểm tra bìa, liên kết trực tiếp, tra từ, âm thanh và bài ôn trước khi push nhánh riêng.
 
-Bản tiếng Anh và tiếng Việt được kể lại từ truyện dân gian Việt Nam, truyện Grimm và ngụ ngôn Aesop. Mức đọc A1–B1 là ước lượng cho các bản kể này.
+## Bản đầy đủ
+
+63 truyện có `edition: "full1"` trong `catalog.js` dùng nội dung Anh – Việt từ tài liệu do người dùng cung cấp. Mỗi cặp đoạn tương ứng với một lần bấm dịch hoặc nghe. Các truyện này dùng `story.mp3` với mốc phát riêng. Tiến độ và điểm ôn tập được lưu theo phiên bản. Sổ từ dùng chung giữa các phiên bản.
+
+Mức A1–B1 là ước lượng. Phiên âm bổ sung có sử dụng dữ liệu từ [CMUdict](./CMUdict-LICENSE.txt).

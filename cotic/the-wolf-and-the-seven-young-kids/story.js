@@ -1,18 +1,59 @@
 const sentences = [
-  ["A mother goat went out to get food.","Dê mẹ ra ngoài tìm thức ăn."],
-  ["“Keep the door locked,” she told her seven children.","“Nhớ khóa cửa nhé,” dê mẹ dặn bảy đứa con."],
-  ["A wolf came to the door and showed a black paw.","Một con sói đến cửa và chìa ra một bàn chân đen."],
-  ["“Our mother has white feet!” the children cried.","Đàn dê con kêu lên, “Chân mẹ chúng tôi màu trắng!”"],
-  ["The wolf put flour on his paw and tried again.","Sói phủ bột lên chân rồi thử lại."],
-  ["The children opened the door and he ate six of them.","Dê con mở cửa và sói nuốt chửng sáu đứa."],
-  ["The last one hid in a clock and told his mother everything.","Đứa cuối cùng trốn trong đồng hồ rồi kể hết cho mẹ."],
-  ["She found the wolf asleep and cut his belly open.","Dê mẹ tìm thấy sói đang ngủ và rạch bụng nó."],
-  ["Six little goats jumped out and ran to her.","Sáu chú dê con nhảy ra và chạy đến bên mẹ."]
+  ["Once upon a time, there was an old mother goat. She had seven little kids.","Ngày xửa ngày xưa, có một bà dê mẹ già. Bà có bảy chú dê con."],
+  ["She loved them very much.","Bà rất yêu thương các con."],
+  ["One day she wanted to go into the forest to get food.","Một hôm bà muốn vào rừng kiếm thức ăn."],
+  ["\"Dear children, be careful of the wolf,\" she said.","\"Các con yêu, hãy cẩn thận với con sói,\" bà nói."],
+  ["\"If he comes in, he will eat you all.\"","\"Nếu nó vào được nhà, nó sẽ ăn thịt tất cả các con.\""],
+  ["\"He has a rough voice and black feet. That is how you will know him.\"","\"Nó có giọng khàn khàn và đôi chân đen. Đó là cách để các con nhận ra nó.\""],
+  ["\"Don't worry, Mother,\" said the kids. Then she went away.","\"Mẹ đừng lo,\" lũ dê con nói. Rồi bà đi."],
+  ["Soon someone knocked on the door.","Chẳng bao lâu có ai đó gõ cửa."],
+  ["\"Open the door, children. It's your mother. I have something for you.\"","\"Mở cửa đi các con. Mẹ đây. Mẹ có quà cho các con.\""],
+  ["But the kids heard the rough voice.","Nhưng lũ dê con nghe thấy giọng nói khàn khàn."],
+  ["\"You are not our mother! Our mother has a soft, kind voice. You are the wolf!\"","\"Ông không phải mẹ chúng tôi! Mẹ chúng tôi có giọng nói nhẹ nhàng, hiền hậu. Ông là con sói!\""],
+  ["The wolf went to a shop and bought a big piece of chalk.","Con sói đi đến một cửa hàng và mua một cục phấn lớn."],
+  ["He ate it, and his voice became soft.","Nó ăn cục phấn, và giọng nó trở nên nhẹ nhàng."],
+  ["He came back and knocked again. \"Open the door, children. It's your mother.\"","Nó quay lại và gõ cửa lần nữa. \"Mở cửa đi các con. Mẹ đây.\""],
+  ["But he put his black paw on the window.","Nhưng nó đặt cái chân đen lên cửa sổ."],
+  ["\"Our mother doesn't have black feet! You are the wolf!\"","\"Mẹ chúng tôi không có chân đen! Ông là con sói!\""],
+  ["So the wolf ran to the baker and put dough on his paw.","Thế là con sói chạy đến chỗ ông thợ làm bánh và trát bột nhào lên chân."],
+  ["Then he ran to the miller. \"Put white flour on my paw!\"","Rồi nó chạy đến chỗ ông thợ xay. \"Rắc bột mì trắng lên chân ta!\""],
+  ["The miller was afraid of the wolf, so he did it.","Ông thợ xay sợ con sói, nên ông làm theo."],
+  ["The wolf knocked a third time. \"Open the door, children.\"","Con sói gõ cửa lần thứ ba. \"Mở cửa đi các con.\""],
+  ["\"Show us your foot first,\" said the kids.","\"Cho chúng con xem chân trước đã,\" lũ dê con nói."],
+  ["He put his white paw on the window, and the kids believed him.","Nó đặt cái chân trắng lên cửa sổ, và lũ dê con tin nó."],
+  ["They opened the door, and the wolf came in!","Chúng mở cửa, và con sói xông vào!"],
+  ["The kids were very frightened, and they ran to hide.","Lũ dê con vô cùng hoảng sợ, và chúng chạy đi trốn."],
+  ["One hid under the table, one in the bed, and one in the oven.","Một con trốn dưới gầm bàn, một con trong giường, và một con trong lò nướng."],
+  ["One hid in the kitchen, one in the cupboard, and one under a bowl.","Một con trốn trong bếp, một con trong tủ, và một con dưới cái bát."],
+  ["The youngest hid in the big clock.","Con út trốn trong cái đồng hồ lớn."],
+  ["But the wolf found them and swallowed them, one after another.","Nhưng con sói tìm thấy chúng và nuốt chửng từng con một."],
+  ["He didn't find the youngest kid in the clock.","Nó không tìm thấy chú dê út trong chiếc đồng hồ."],
+  ["Then the wolf went outside, lay down under a tree and fell asleep.","Rồi con sói ra ngoài, nằm xuống dưới một gốc cây và ngủ thiếp đi."],
+  ["Soon the mother goat came home. The door was open, and the house was a terrible mess.","Chẳng bao lâu dê mẹ về nhà. Cửa mở toang, và căn nhà bừa bộn khủng khiếp."],
+  ["She called her children, but only the youngest answered. \"I'm in the clock, Mother!\"","Bà gọi các con, nhưng chỉ có con út trả lời. \"Con ở trong đồng hồ, mẹ ơi!\""],
+  ["He told her about the wolf, and she cried and cried.","Chú kể cho mẹ nghe về con sói, và bà khóc mãi không thôi."],
+  ["Then they went outside and found the wolf under the tree. He was snoring loudly.","Rồi họ ra ngoài và thấy con sói dưới gốc cây. Nó đang ngáy rất to."],
+  ["Something was moving in his big belly!","Có cái gì đó đang cựa quậy trong cái bụng to của nó!"],
+  ["\"Maybe my children are still alive,\" she thought.","\"Có lẽ các con mình vẫn còn sống,\" bà nghĩ."],
+  ["She took scissors, a needle and thread, and she cut open the wolf's belly.","Bà lấy kéo, kim và chỉ, rồi rạch bụng con sói."],
+  ["Out jumped the six little kids, and they were all alive!","Sáu chú dê con nhảy ra, và tất cả đều còn sống!"],
+  ["\"Now get some big stones,\" said the mother.","\"Giờ các con đi lấy mấy hòn đá to,\" dê mẹ nói."],
+  ["They put the stones in the wolf's belly, and the mother sewed it up again.","Chúng nhét đá vào bụng con sói, và dê mẹ khâu bụng nó lại."],
+  ["When the wolf woke up, he was very thirsty.","Khi tỉnh dậy, con sói thấy rất khát."],
+  ["He walked to the well, and the stones moved in his belly. Clunk, clunk!","Nó đi đến cái giếng, và những hòn đá lăn lóc trong bụng nó. Lộc cộc, lộc cộc!"],
+  ["He bent down to drink, but the stones were too heavy.","Nó cúi xuống uống nước, nhưng đá nặng quá."],
+  ["He fell into the well and drowned.","Nó ngã xuống giếng và chết đuối."],
+  ["\"The wolf is dead! The wolf is dead!\" shouted the seven kids.","\"Con sói chết rồi! Con sói chết rồi!\" bảy chú dê con reo lên."],
+  ["They danced around the well with their mother, and they were very happy.","Chúng nhảy múa quanh cái giếng cùng mẹ, và chúng vô cùng hạnh phúc."]
 ];
-const focusWords = 'goat flour clock belly goats mother went'.split(' ');
-const grammar = [["Số nhiều","số lượng + danh từ số nhiều","Sau số đếm lớn hơn một, danh từ đếm được ở số nhiều. Một số từ đổi hẳn dạng, như “mouse” thành “mice”.",1],["Xác định nơi chốn","giới từ + cụm danh từ","Tìm cụm chỉ địa điểm và thử trả lời câu hỏi “Where?” bằng cụm đó.",4]];
+const focusWords = ["belly","kids","clunk","clock","voice","stones","goat","open","knocked","wolf"];
+const grammar = [
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",28],
+  ["Câu điều kiện","if + mệnh đề","Tìm phần nêu điều kiện sau if, sau đó xác định điều gì xảy ra nếu điều kiện đó được đáp ứng.",4]
+];
 const questions = [
-  ["How did the wolf hide his black paw?",["With a bag","With flour","With a shoe"],1,4],
-  ["Trong truyện, “goat” có nghĩa gì?",["con dê","đồng hồ","đàn dê"],0,0],
-  ["Điền từ còn thiếu: The wolf put ___ on his paw and tried again.",["belly","clock","flour"],2,4]
+  ["What did the wolf want the miller to put on his paw?",["White flour","Black ink","Wet clay"],0,17],
+  ["“belly” có nghĩa là gì?",["dê con, trẻ nhỏ","bụng","tiếng cộc"],1,34],
+  ["Điền từ theo đúng lời truyện. Soon someone ___ on the door.",["belly","kids","knocked"],2,7],
+  ["Sự việc nào xảy ra trước trong truyện?",["He put his white paw on the window, and the kids believed him.","\"Don't worry, Mother,\" said the kids. Then she went away.","\"The wolf is dead! The wolf is dead!\" shouted the seven kids."],1,6]
 ];

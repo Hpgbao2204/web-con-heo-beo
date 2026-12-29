@@ -20,8 +20,8 @@ if(['az','level'].includes(params.get('sort')))sort.value=params.get('sort');
 // Add new stories at the top of catalog.js to show them first.
 function render(){
  const term=normalize(search.value);
- const list=catalog.filter(b=>normalize(b.title+' '+b.vi+' '+b.origin).includes(term))
- .map(b=>({...b,progress:read('heo.cotic.'+b.slug)})).filter(b=>
+ const list=catalog.filter(b=>normalize([b.title,b.vi,b.origin,b.alias].join(' ')).includes(term))
+ .map(b=>({...b,progress:read(progressKey(b))})).filter(b=>
   filter==='Tất cả'||filter===b.level||(filter==='Đã đọc'&&(b.progress.total||b.progress.result)));
  if(sort.value==='az')list.sort((a,b)=>a.title.localeCompare(b.title,'en'));
  if(sort.value==='level')list.sort((a,b)=>a.level.localeCompare(b.level));
@@ -32,7 +32,7 @@ function render(){
   const art=b.image?`<img src="${base+b.image}" alt="" width="360" height="360" loading="${i<8?'eager':'lazy'}">`:'';
   return `<section class="bookCard"><a href="${pathTo(b)}">
    <span class="art" style="${b.image?'background:none':cover(b)}">${art}<b>${b.level}</b></span>
-   <div class="label"><small>${b.origin} ${total?' · Câu '+(current+1)+'/'+total:''}</small>
+   <div class="label"><small>${b.origin} ${total?' · Đoạn '+(current+1)+'/'+total:''}</small>
    <h2 lang="en">${b.title}</h2><p>${b.vi}</p></div></a>
    <div class="links"><a href="${pathTo(b)}">${current?'Đọc tiếp':'Đọc truyện'} →</a>
    <a href="${pathTo(b)}#on-tap">Ôn tập ${result||''}</a></div></section>`;
