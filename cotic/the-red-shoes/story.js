@@ -1,17 +1,61 @@
 const sentences = [
-  ["A girl loved a pair of red shoes more than anything in the world.","Một cô gái yêu đôi giày đỏ hơn bất cứ thứ gì trên đời."],
-  ["At a dance she showed them to an old soldier.","Tại buổi khiêu vũ, cô khoe chúng với một người lính già."],
-  ["He touched the shoes and told them to keep dancing.","Ông chạm vào đôi giày và bảo chúng hãy cứ nhảy mãi."],
-  ["At first she laughed as her feet moved on their own.","Ban đầu cô bật cười khi đôi chân tự chuyển động."],
-  ["Then the music stopped, but her feet kept going.","Rồi nhạc tắt mà chân cô vẫn không dừng."],
-  ["The shoes carried her through the woods until she cried for help.","Đôi giày kéo cô đi xuyên rừng cho tới khi cô kêu cứu."],
-  ["A man freed her, and the empty shoes danced away into the night.","Một người giải thoát cho cô và đôi giày rỗng nhảy múa khuất vào màn đêm."],
-  ["For the first time she was happy to sit still.","Lần đầu tiên cô thấy hạnh phúc khi được ngồi yên."]
+  ["There was once a little girl called Karen, who was so poor that she had to go barefoot in summer and wear heavy wooden shoes in winter.","Ngày xưa có một cô bé tên là Karen, nghèo đến mức mùa hè phải đi chân đất còn mùa đông phải đi đôi guốc gỗ nặng nề."],
+  ["An old shoemaker's wife felt sorry for her and sewed her a little pair of shoes out of old pieces of red cloth.","Vợ một ông thợ giày già thấy thương cô bé và khâu cho cô một đôi giày nhỏ từ những mảnh vải đỏ cũ."],
+  ["They were rather clumsy, but they were made with love, and Karen wore them for the first time on the day her mother was buried.","Đôi giày khá vụng về, nhưng được làm bằng cả tấm lòng, và Karen mang chúng lần đầu tiên vào ngày mẹ cô được chôn cất."],
+  ["They were not the right colour for a funeral, but she had no others.","Màu ấy chẳng hợp với một đám tang, nhưng cô không có đôi nào khác."],
+  ["Just then, a large old carriage drove by, and in it sat a kind old lady who felt sorry for the girl.","Đúng lúc đó, một cỗ xe ngựa lớn cũ kỹ chạy ngang qua, trong xe là một bà cụ tốt bụng thấy thương cô bé."],
+  ["She took Karen home with her, gave her clean clothes and taught her to read and sew.","Bà đưa Karen về nhà, cho cô quần áo sạch sẽ và dạy cô đọc và may vá."],
+  ["Karen thought it was because of the red shoes that the old lady had chosen her, but the lady thought they were horrible and had them burned.","Karen nghĩ chính vì đôi giày đỏ mà bà cụ đã chọn mình, nhưng bà cụ thấy chúng thật xấu xí và cho đem đốt đi."],
+  ["Karen grew up, and the time came for her to be confirmed in church.","Karen lớn lên, và đã đến lúc cô làm lễ thêm sức ở nhà thờ."],
+  ["Once she had seen the queen's little daughter wearing beautiful red leather shoes, and she had never forgotten them.","Có lần cô đã thấy cô công chúa nhỏ của hoàng hậu mang đôi giày da đỏ tuyệt đẹp, và cô chưa bao giờ quên chúng."],
+  ["The old lady, whose eyes were very poor, took her to a shoemaker to buy new shoes for the occasion.","Bà cụ, vốn mắt đã rất kém, dẫn cô đến một ông thợ giày để mua giày mới cho dịp đó."],
+  ["Among the shoes stood a pair of red leather ones, exactly like the princess's.","Giữa những đôi giày là một đôi giày da đỏ, giống hệt đôi của cô công chúa."],
+  ["The old lady could not see that they were red, or she would never have allowed Karen to wear them to church.","Bà cụ không nhìn ra chúng màu đỏ, nếu không bà đã chẳng bao giờ cho phép Karen mang chúng đến nhà thờ."],
+  ["In church, everyone looked at her feet, but Karen thought only of her red shoes, even when she should have been praying.","Trong nhà thờ, mọi người đều nhìn xuống chân cô, nhưng Karen chỉ nghĩ đến đôi giày đỏ, ngay cả khi lẽ ra cô phải cầu nguyện."],
+  ["When the old lady heard what had happened, she told Karen that she must always wear black shoes to church in future.","Khi bà cụ nghe chuyện, bà dặn Karen từ nay phải luôn mang giày đen đến nhà thờ."],
+  ["But the next Sunday, Karen looked at the black shoes and then at the red ones, and she put on the red ones.","Nhưng Chủ nhật tuần sau, Karen nhìn đôi giày đen rồi nhìn đôi giày đỏ, và cô xỏ chân vào đôi màu đỏ."],
+  ["At the church door stood an old soldier with a crutch and a long, strange red beard.","Ở cửa nhà thờ có một người lính già chống nạng với bộ râu đỏ dài kỳ lạ."],
+  ["He bent down and tapped the soles of her shoes. \"What beautiful dancing shoes!\" he said. \"Stay on when you dance!\"","Ông cúi xuống gõ nhẹ vào đế giày của cô. \"Đôi giày khiêu vũ đẹp quá!\" ông nói. \"Hãy dính chặt khi nhảy nhé!\""],
+  ["After church, as Karen was getting into the carriage, her feet suddenly began to dance by themselves.","Sau buổi lễ, khi Karen đang bước lên xe ngựa, đôi chân cô bỗng tự nhảy múa."],
+  ["She danced around the corner of the church and could not stop.","Cô nhảy vòng quanh góc nhà thờ và không sao dừng lại được."],
+  ["The coachman had to run after her and catch her, and they pulled the shoes off her feet before her legs became still.","Người đánh xe phải chạy theo bắt lấy cô, và họ phải tuột đôi giày khỏi chân cô thì đôi chân mới chịu đứng yên."],
+  ["Soon afterwards, the old lady fell ill, and the doctors said she would not live long.","Ít lâu sau, bà cụ lâm bệnh, và các bác sĩ nói bà sẽ không sống được bao lâu nữa."],
+  ["She needed someone to look after her, and Karen was the one who should have done it.","Bà cần người chăm sóc, và lẽ ra Karen phải là người làm việc đó."],
+  ["But there was a grand ball in the town, and Karen looked at the red shoes and thought there could be no harm in it.","Nhưng trong thị trấn có một buổi dạ vũ lớn, và Karen nhìn đôi giày đỏ rồi nghĩ chắc cũng chẳng hại gì."],
+  ["She put them on and went to the ball, and as soon as she began to dance, the shoes took control.","Cô xỏ giày vào và đến dự dạ vũ, và ngay khi cô bắt đầu nhảy, đôi giày đã nắm quyền điều khiển."],
+  ["When she wanted to go right, they danced to the left, and when she wanted to go up the room, they danced down the stairs and out of the town.","Khi cô muốn sang phải, chúng nhảy sang trái, và khi cô muốn đi vào trong phòng, chúng lại nhảy xuống cầu thang và ra khỏi thị trấn."],
+  ["She danced through the dark forest, and she could not take the shoes off, because they had grown fast to her feet.","Cô nhảy xuyên qua khu rừng tối, và không thể tháo giày ra, vì chúng đã dính chặt vào chân cô."],
+  ["Day and night, over fields and through thorns, she had to dance, and it was horrible.","Ngày lẫn đêm, qua cánh đồng và bụi gai, cô phải nhảy múa, và điều đó thật khủng khiếp."],
+  ["She danced to the church, but an angel in long white robes stood in the doorway with a broad, shining sword.","Cô nhảy đến nhà thờ, nhưng một thiên thần trong bộ áo trắng dài đứng chắn ở cửa với một thanh gươm rộng sáng loáng."],
+  ["\"You shall dance in your red shoes until you are pale and cold,\" said the angel.","\"Ngươi sẽ phải nhảy trong đôi giày đỏ cho đến khi xanh xao và lạnh giá,\" thiên thần nói."],
+  ["\"You shall dance from door to door, so that proud and vain children may see you and be afraid.\"","\"Ngươi sẽ phải nhảy từ nhà này sang nhà khác, để những đứa trẻ kiêu căng, phù phiếm nhìn thấy ngươi mà sợ hãi.\""],
+  ["\"Mercy!\" cried Karen, but the shoes carried her away before she could hear the angel's answer.","\"Xin hãy thương xót!\" Karen kêu lên, nhưng đôi giày đã mang cô đi trước khi cô kịp nghe câu trả lời của thiên thần."],
+  ["Passing her own home, she saw a coffin being carried out, and she knew that the old lady had died.","Đi ngang qua nhà mình, cô thấy một chiếc quan tài đang được khiêng ra, và cô biết bà cụ đã qua đời."],
+  ["She felt abandoned by everyone and cursed by the angel of God.","Cô cảm thấy bị mọi người bỏ rơi và bị thiên thần của Chúa nguyền rủa."],
+  ["At last she danced to a lonely house where the executioner lived.","Cuối cùng cô nhảy đến một ngôi nhà hẻo lánh nơi đao phủ sinh sống."],
+  ["She knocked on the window and cried, \"Please come out! I cannot come in, because I must dance!\"","Cô gõ vào cửa sổ và kêu lên: \"Xin ông hãy ra đây! Tôi không vào được, vì tôi phải nhảy múa!\""],
+  ["\"Don't you know who I am?\" said the executioner. \"I cut off the heads of wicked people.\"","\"Cô không biết ta là ai sao?\" người đao phủ nói. \"Ta chặt đầu những kẻ độc ác.\""],
+  ["\"Don't cut off my head,\" said Karen, \"for then I could not repent. But please cut off my feet with the red shoes.\"","\"Xin đừng chặt đầu tôi,\" Karen nói, \"vì như thế tôi sẽ không thể sám hối. Nhưng xin hãy chặt chân tôi cùng đôi giày đỏ.\""],
+  ["She confessed all her sins, and the executioner did as she asked.","Cô thú nhận mọi tội lỗi của mình, và người đao phủ làm theo lời cô xin."],
+  ["The shoes danced away with her little feet across the fields and into the deep forest.","Đôi giày nhảy múa mang theo đôi bàn chân nhỏ của cô băng qua cánh đồng và vào sâu trong rừng."],
+  ["The executioner made her wooden feet and a pair of crutches, and taught her a hymn that sinners sing.","Người đao phủ làm cho cô đôi chân gỗ và một đôi nạng, và dạy cô một bài thánh ca mà những người có tội vẫn hát."],
+  ["Karen went to the parson's house and asked to work there as a servant, and she worked hard and was quiet and humble.","Karen đến nhà ông mục sư xin được làm người giúp việc, và cô làm việc chăm chỉ, trầm lặng và khiêm nhường."],
+  ["Several times she tried to go to church, but each time the red shoes danced in front of her, and she turned back in fear.","Nhiều lần cô định đến nhà thờ, nhưng lần nào đôi giày đỏ cũng nhảy múa trước mặt cô, và cô sợ hãi quay về."],
+  ["One Sunday, when the family went to church, she stayed alone in her little room with her hymn book.","Một Chủ nhật, khi cả nhà đi lễ, cô ở lại một mình trong căn phòng nhỏ với cuốn sách thánh ca."],
+  ["With tears in her eyes, she said, \"God, help me!\"","Với đôi mắt đẫm lệ, cô nói: \"Lạy Chúa, xin giúp con!\""],
+  ["Then the sun shone brightly, and the same angel stood before her, holding not a sword but a green branch full of roses.","Rồi mặt trời chiếu sáng rực rỡ, và thiên thần ấy đứng trước mặt cô, cầm không phải thanh gươm mà là một cành lá xanh đầy hoa hồng."],
+  ["The walls seemed to open, and she saw the church with its organ and the people singing, as if she were sitting among them.","Những bức tường như mở ra, và cô nhìn thấy nhà thờ với cây đàn organ và mọi người đang hát, như thể cô đang ngồi giữa họ."],
+  ["Her heart became so full of sunshine, peace and joy that it broke.","Trái tim cô tràn ngập ánh nắng, bình yên và niềm vui đến mức nó vỡ ra."],
+  ["Her soul flew on the sunshine to God, and there nobody asked about the red shoes.","Linh hồn cô bay theo ánh nắng về với Chúa, và ở đó chẳng ai hỏi đến đôi giày đỏ nữa."]
 ];
-const focusWords = 'world soldier dancing freed happy girl loved'.split(' ');
-const grammar = [["Mốc kết thúc","until + mốc thời gian hoặc mệnh đề","“Until” đánh dấu thời điểm hành động hoặc trạng thái kéo dài đến.",5],["Xác định nơi chốn","giới từ + cụm danh từ","Tìm cụm chỉ địa điểm và thử trả lời câu hỏi “Where?” bằng cụm đó.",0]];
+const focusWords = ["angel","executioner","lady","ones","wear","hymn","church","pair","danced","taught"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",18],
+  ["Quá khứ tiếp diễn","was / were + động từ đuôi -ing","Cấu trúc này miêu tả một hành động đang diễn ra tại một thời điểm trong quá khứ.",17]
+];
 const questions = [
-  ["What happened when the music stopped?",["Her feet kept dancing.","The shoes broke.","She went home."],0,4],
-  ["Trong truyện, “world” có nghĩa gì?",["đang nhảy múa","vui vẻ","thế giới"],2,0],
-  ["Điền từ còn thiếu: At a dance she showed them to an old ___.",["dancing","soldier","freed"],1,1]
+  ["What did the man tap?",["Her knees","The soles of her shoes","The door"],1,16],
+  ["“angel” có nghĩa là gì?",["đao phủ","quý bà","thiên thần"],2,27],
+  ["Điền từ theo đúng lời truyện. She danced around the corner of the ___ and could not stop.",["church","angel","executioner"],0,18],
+  ["Sự việc nào xảy ra trước trong truyện?",["She danced around the corner of the church and could not stop.","She felt abandoned by everyone and cursed by the angel of God.","Karen grew up, and the time came for her to be confirmed in church."],2,7]
 ];

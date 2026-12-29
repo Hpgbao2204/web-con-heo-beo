@@ -1,18 +1,63 @@
 const sentences = [
-  ["Three princes went in search of water that could save their sick father.","Ba hoàng tử lên đường tìm thứ nước có thể cứu vua cha lâm bệnh."],
-  ["The two older brothers were too proud to speak to a little man on the road.","Hai người anh quá kiêu ngạo nên không chịu nói chuyện với người tí hon bên đường."],
-  ["The youngest stopped and told him why he was in a hurry.","Người em út dừng lại kể vì sao mình vội vã."],
-  ["The man gave him two pieces of bread and a stick to open a magic gate.","Ông tặng chàng hai mẩu bánh mì cùng một cây gậy để mở cổng thần."],
-  ["Beyond the gate he gave the bread to two lions and filled a bottle at the spring.","Qua cổng, chàng cho hai con sư tử ăn bánh rồi hứng nước suối đầy chai."],
-  ["On the way home his brothers put sea water in his bottle and took the real water.","Trên đường về hai người anh đánh tráo nước trong chai bằng nước biển."],
-  ["The king drank the salt water and thought his youngest son wanted to hurt him.","Vua uống nước mặn và tưởng con út muốn hại mình."],
-  ["Only later did a princess from the castle tell him who had really found the spring.","Mãi sau một công chúa từ lâu đài mới kể cho ông người thực sự tìm ra suối nước."],
-  ["The king asked his son to come home and forgive him.","Nhà vua xin con trai về nhà và tha thứ cho mình."]
+  ["There was once a king who was so ill that nobody believed he would live.","Ngày xưa có một vị vua lâm bệnh nặng đến mức không ai tin ngài sẽ qua khỏi."],
+  ["His three sons were very sad, and they went down into the palace garden to weep.","Ba người con trai của ngài vô cùng buồn bã, và họ xuống vườn thượng uyển để khóc."],
+  ["There they met an old man, who asked them why they were so unhappy.","Ở đó họ gặp một ông lão, ông hỏi vì sao họ buồn như vậy."],
+  ["\"Our father is dying, and nothing can cure him,\" they said.","\"Cha chúng tôi sắp mất, và không gì chữa khỏi được ngài,\" họ nói."],
+  ["\"I know of one thing more,\" said the old man. \"It is the Water of Life. If he drinks it, he will become well again.\"","\"Ta biết còn một thứ nữa,\" ông lão nói. \"Đó là Nước Trường Sinh. Nếu ngài uống nó, ngài sẽ khỏe lại.\""],
+  ["\"But it is very hard to find.\"","\"Nhưng nó rất khó tìm.\""],
+  ["The eldest son wanted to go, thinking secretly that if he brought the water, his father would love him best and give him the kingdom.","Người con cả muốn đi, thầm nghĩ rằng nếu mang được nước về, cha sẽ thương mình nhất và trao vương quốc cho mình."],
+  ["He had not ridden far when a dwarf stood in his way and asked, \"Where are you going in such a hurry?\"","Chàng chưa đi được bao xa thì một chú lùn chặn đường và hỏi: \"Đi đâu mà vội thế?\""],
+  ["\"Stupid little man,\" said the prince proudly, \"that is none of your business,\" and he rode on.","\"Đồ lùn ngu ngốc,\" hoàng tử kiêu ngạo nói, \"chuyện đó chẳng liên quan đến ngươi,\" rồi cưỡi ngựa đi tiếp."],
+  ["The dwarf was angry and put a curse on him.","Chú lùn nổi giận và nguyền rủa chàng."],
+  ["Soon the prince rode into a mountain gorge, and the further he rode, the closer the mountains came together.","Chẳng bao lâu hoàng tử đi vào một hẻm núi, và chàng càng đi xa, núi non càng khép lại gần nhau."],
+  ["At last the road became so narrow that he could not go forward or turn his horse around, and he was stuck there.","Cuối cùng con đường hẹp đến mức chàng không thể tiến lên cũng không thể quay ngựa lại, và chàng bị mắc kẹt ở đó."],
+  ["The second son went next, but he also spoke rudely to the dwarf, and he too was trapped in the mountains.","Người con thứ hai đi tiếp theo, nhưng chàng cũng nói năng thô lỗ với chú lùn, và chàng cũng bị nhốt trong núi."],
+  ["When the second son did not return, the youngest asked to go, and the king finally let him.","Khi người con thứ hai không trở về, người con út xin được đi, và cuối cùng nhà vua cũng đồng ý."],
+  ["When he met the dwarf, he stopped and answered politely, \"I am looking for the Water of Life, because my father is ill.\"","Khi gặp chú lùn, chàng dừng lại và lễ phép trả lời: \"Tôi đang tìm Nước Trường Sinh, vì cha tôi đang bệnh.\""],
+  ["\"Because you have been polite, I will tell you how to find it,\" said the dwarf.","\"Vì cậu đã lễ phép, ta sẽ chỉ cho cậu cách tìm nó,\" chú lùn nói."],
+  ["\"It flows from a fountain in the courtyard of an enchanted castle.\"","\"Nó chảy ra từ một đài phun nước trong sân của một tòa lâu đài bị phù phép.\""],
+  ["\"Take this iron wand and these two loaves of bread. Strike the iron door three times with the wand, and it will open.\"","\"Hãy cầm cây gậy sắt và hai ổ bánh mì này. Gõ ba lần lên cánh cửa sắt bằng cây gậy, và nó sẽ mở ra.\""],
+  ["\"Inside, two lions will open their mouths, but if you throw them the bread, they will be quiet.\"","\"Bên trong, hai con sư tử sẽ há miệng, nhưng nếu cậu ném bánh cho chúng, chúng sẽ yên lặng.\""],
+  ["\"Then hurry and take the water before the clock strikes twelve, or the door will shut and you will be locked in.\"","\"Rồi hãy nhanh chóng lấy nước trước khi đồng hồ điểm mười hai giờ, nếu không cánh cửa sẽ đóng lại và cậu sẽ bị nhốt bên trong.\""],
+  ["The prince did everything as the dwarf had told him.","Hoàng tử làm đúng mọi điều chú lùn đã dặn."],
+  ["Inside the castle he found a beautiful princess, who was delighted that he had broken the spell.","Trong lâu đài chàng gặp một nàng công chúa xinh đẹp, nàng vui mừng vì chàng đã phá được lời nguyền."],
+  ["She said that if he came back in a year, they would be married.","Nàng nói rằng nếu một năm nữa chàng quay lại, họ sẽ cưới nhau."],
+  ["He filled a cup with the Water of Life and hurried out.","Chàng múc đầy một cốc Nước Trường Sinh và vội vã ra ngoài."],
+  ["Just as the clock struck twelve, the door slammed shut behind him and took a piece of his heel.","Đúng lúc đồng hồ điểm mười hai giờ, cánh cửa đóng sập sau lưng chàng và kẹp mất một mẩu gót chân."],
+  ["On his way home, the youngest asked the dwarf to free his brothers.","Trên đường về, người con út xin chú lùn thả các anh mình ra."],
+  ["\"Be careful of them,\" warned the dwarf. \"They have bad hearts.\" But he set them free.","\"Hãy cẩn thận với họ,\" chú lùn cảnh báo. \"Họ có tâm địa xấu.\" Nhưng ông vẫn thả họ ra."],
+  ["The three brothers rode home together, and on the way the youngest used his magic loaf and sword to save three kingdoms from war and hunger.","Ba anh em cùng cưỡi ngựa về, và trên đường người em út dùng ổ bánh và thanh gươm thần cứu ba vương quốc khỏi chiến tranh và nạn đói."],
+  ["Then they boarded a ship to cross the sea.","Rồi họ lên một con tàu để vượt biển."],
+  ["While the youngest was sleeping, his jealous brothers poured the Water of Life into their own bottle.","Trong lúc người em út đang ngủ, hai người anh ghen tị đổ Nước Trường Sinh vào chai của mình."],
+  ["In its place, they filled his cup with salty sea water.","Thay vào đó, họ đổ đầy nước biển mặn vào cốc của em."],
+  ["When they reached home, the youngest gave his father the cup, but the salt water only made the king sicker.","Khi về đến nhà, người em út đưa cốc cho cha, nhưng nước muối chỉ làm nhà vua ốm nặng hơn."],
+  ["Then the elder brothers gave him the real Water of Life, and he became as strong and healthy as in his youth.","Rồi hai người anh đưa cho ngài Nước Trường Sinh thật, và ngài trở nên khỏe mạnh cường tráng như thời trai trẻ."],
+  ["\"Your youngest son tried to poison you,\" they told the king, and he believed them.","\"Đứa con út của cha đã định đầu độc cha,\" họ nói với nhà vua, và ngài tin họ."],
+  ["The king was so angry that he secretly ordered his huntsman to take the young prince into the forest and shoot him.","Nhà vua tức giận đến mức bí mật ra lệnh cho người thợ săn đưa hoàng tử út vào rừng và bắn chết chàng."],
+  ["In the forest the huntsman looked so sad that the prince asked him what was wrong.","Trong rừng, người thợ săn trông buồn đến mức hoàng tử hỏi ông có chuyện gì."],
+  ["\"I cannot tell you, but I must do it,\" said the huntsman, and then he told him the truth.","\"Tôi không thể nói, nhưng tôi buộc phải làm,\" người thợ săn nói, rồi ông kể cho chàng nghe sự thật."],
+  ["\"Let me live,\" said the prince. \"Give me your plain clothes, and take my royal ones to the king.\"","\"Hãy để tôi sống,\" hoàng tử nói. \"Đưa tôi bộ quần áo giản dị của ông, và mang bộ y phục hoàng gia của tôi về cho nhà vua.\""],
+  ["\"I could never have shot you anyway,\" said the huntsman, and they exchanged clothes.","\"Đằng nào tôi cũng chẳng bao giờ bắn được cậu,\" người thợ săn nói, rồi họ đổi quần áo cho nhau."],
+  ["Later, gifts of gold arrived from the three kingdoms the youngest had saved, and the king began to wonder whether his son had been innocent after all.","Sau đó, quà tặng bằng vàng được gửi đến từ ba vương quốc mà người con út đã cứu, và nhà vua bắt đầu tự hỏi liệu con mình có thật sự vô tội không."],
+  ["\"If only he were still alive!\" he sighed. \"I am so sorry that I had him killed.\"","\"Giá mà nó vẫn còn sống!\" ngài thở dài. \"Ta thật hối hận vì đã sai người giết nó.\""],
+  ["\"He is alive,\" said the huntsman, and the king was overjoyed.","\"Cậu ấy vẫn còn sống,\" người thợ săn nói, và nhà vua vui mừng khôn xiết."],
+  ["Meanwhile, the princess had a road built up to her castle that was made of shining pure gold.","Trong khi đó, nàng công chúa cho xây một con đường dẫn lên lâu đài của mình bằng vàng ròng sáng lấp lánh."],
+  ["She told her guards, \"Whoever rides straight up the middle of the road is my true bridegroom. Anyone who rides beside it must not be let in.\"","Nàng dặn lính gác: \"Ai cưỡi ngựa thẳng lên giữa con đường là chú rể thật của ta. Ai đi bên lề thì không được cho vào.\""],
+  ["When the eldest brother came, he thought it would be a pity to ride on the gold, so he rode along the right side, and he was sent away.","Khi người anh cả đến, chàng nghĩ cưỡi ngựa lên vàng thì thật phí, nên chàng đi bên phải, và chàng bị đuổi về."],
+  ["The second brother rode along the left side, and he was sent away too.","Người anh thứ hai đi bên trái, và chàng cũng bị đuổi về."],
+  ["When the year was over, the youngest came, thinking only of the princess.","Khi một năm đã qua, người em út đến, trong đầu chỉ nghĩ đến nàng công chúa."],
+  ["He was so eager to see her that he did not even notice the golden road, and he rode straight up the middle.","Chàng nóng lòng gặp nàng đến mức không hề để ý đến con đường vàng, và chàng cưỡi ngựa thẳng lên giữa đường."],
+  ["The gate opened, and the princess welcomed him joyfully. The wedding took place the very same day.","Cổng mở ra, và công chúa vui mừng đón chàng. Đám cưới được tổ chức ngay trong ngày."],
+  ["When the old king learned the whole truth, he wanted to punish the two wicked brothers, but they had sailed away across the sea and never returned.","Khi vua cha biết toàn bộ sự thật, ngài muốn trừng phạt hai người con độc ác, nhưng họ đã giong buồm đi xa bên kia biển và không bao giờ trở lại."]
 ];
-const focusWords = 'princes proud pieces gate lions bottle drank'.split(' ');
-const grammar = [["Khả năng trong quá khứ","could + động từ nguyên mẫu","Sau “could”, động từ giữ nguyên dạng, không thêm “to” hay đuôi -s.",0],["Động từ nguyên mẫu có to","động từ + to + V","Hành động ở phía sau “to” giữ nguyên dạng. Hãy đọc lại cả cụm thay vì tách từng từ.",6]];
+const focusWords = ["huntsman","wand","rides","rode","road","kingdoms","dwarf","life","hurry","father"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",3],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",13]
+];
 const questions = [
-  ["What did the brothers put in the bottle?",["Rainwater","Sea water","Milk"],1,5],
-  ["Trong truyện, “princes” có nghĩa gì?",["những hoàng tử","các mảnh, miếng","những con sư tử"],0,0],
-  ["Điền từ còn thiếu: The two older brothers were too ___ to speak to a little man on the road.",["gate","pieces","proud"],2,1]
+  ["What did the brothers put in the cup?",["Salty sea water","Milk","Wine"],0,30],
+  ["“huntsman” có nghĩa là gì?",["đũa phép","thợ săn","cưỡi"],1,34],
+  ["Điền từ theo đúng lời truyện. The ___ was angry and put a curse on him.",["huntsman","wand","dwarf"],2,9],
+  ["Sự việc nào xảy ra trước trong truyện?",["She said that if he came back in a year, they would be married.","\"Our father is dying, and nothing can cure him,\" they said.","\"He is alive,\" said the huntsman, and the king was overjoyed."],1,3]
 ];

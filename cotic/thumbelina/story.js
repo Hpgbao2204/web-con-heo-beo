@@ -1,17 +1,59 @@
 const sentences = [
-  ["A flower opened and a girl no bigger than a thumb sat inside.","Một bông hoa nở ra, bên trong có cô bé không lớn hơn ngón tay cái."],
-  ["Her mother made a bed for her in a shell.","Mẹ làm cho cô một chiếc giường trong vỏ hạt."],
-  ["A toad took her to a river, but some fish helped her get away.","Một con cóc bắt cô tới bờ sông nhưng đàn cá đã giúp cô trốn thoát."],
-  ["She spent the winter with a field mouse.","Cô trú đông cùng một chú chuột đồng."],
-  ["Under the ground she found a swallow with a broken wing.","Dưới lòng đất cô tìm thấy một con chim én bị gãy cánh."],
-  ["She kept him warm and brought him water.","Cô giữ ấm và mang nước cho chim."],
-  ["When spring came, the swallow offered her a ride.","Khi xuân tới, chim én ngỏ ý chở cô đi."],
-  ["They flew to a land where tiny people lived in flowers just like hers.","Họ bay đến vùng đất nơi những người tí hon sống trong những bông hoa như của cô."]
+  ["There was once a woman who wanted a little child more than anything, but she didn't know where to find one.","Ngày xưa có một người phụ nữ mong có một đứa con hơn bất cứ điều gì, nhưng bà không biết tìm ở đâu."],
+  ["She went to an old witch, who gave her a barleycorn and told her to plant it in a flowerpot.","Bà tìm đến một bà phù thủy già, bà ta đưa cho bà một hạt lúa mạch và bảo bà trồng nó vào chậu hoa."],
+  ["Soon a large, beautiful flower grew, which looked like a tulip, but its petals were tightly closed.","Chẳng bao lâu một bông hoa to đẹp mọc lên, trông như hoa tulip, nhưng cánh hoa khép chặt."],
+  ["When the woman kissed it, the flower opened, and in the middle sat a tiny girl, no bigger than a thumb.","Khi người phụ nữ hôn lên nó, bông hoa nở ra, và ở giữa là một cô bé tí hon, không lớn hơn ngón tay cái."],
+  ["So she was called Thumbelina.","Thế là cô được gọi là Thumbelina, cô bé Tí Hon."],
+  ["Her bed was a polished walnut shell, her mattress was made of violet petals, and a rose petal was her blanket.","Giường của cô là một vỏ quả óc chó được đánh bóng, nệm làm từ cánh hoa violet, và chăn là một cánh hoa hồng."],
+  ["During the day she played on the table and sang in a voice so sweet that nobody had ever heard anything like it.","Ban ngày cô chơi đùa trên bàn và hát bằng giọng ngọt ngào đến mức chưa ai từng nghe thấy điều gì tương tự."],
+  ["One night, while she was asleep, an ugly toad hopped in through a broken window.","Một đêm, khi cô đang ngủ, một con cóc xấu xí nhảy vào qua ô cửa sổ vỡ."],
+  ["\"She would make a lovely wife for my son,\" she thought, and she carried Thumbelina away to the muddy stream.","\"Con bé sẽ là cô vợ đáng yêu cho con trai ta,\" mụ nghĩ, rồi mang Thumbelina đi đến con suối lầy lội."],
+  ["She put the little girl on a lily pad in the middle of the water so that she couldn't run away.","Mụ đặt cô bé lên một chiếc lá súng giữa dòng nước để cô không thể chạy trốn."],
+  ["Thumbelina cried and cried, because she didn't want to marry an ugly toad.","Thumbelina khóc mãi, vì cô không muốn lấy một con cóc xấu xí."],
+  ["The little fish who had heard everything felt sorry for her, and they bit through the stem of the leaf.","Những chú cá nhỏ đã nghe thấy tất cả thấy thương cô, và chúng cắn đứt cuống lá."],
+  ["The leaf floated away down the stream, and a white butterfly flew with her.","Chiếc lá trôi theo dòng suối, và một chú bướm trắng bay theo cô."],
+  ["Then a big cockchafer flew down, grabbed her round her waist and carried her up into a tree.","Rồi một con bọ cánh cứng to bay xuống, ôm lấy eo cô và mang cô lên một cái cây."],
+  ["But the other beetles said, \"She has only two legs, and no feelers. How ugly she is!\"","Nhưng những con bọ khác nói: \"Nó chỉ có hai chân, lại chẳng có râu. Xấu xí làm sao!\""],
+  ["So the cockchafer put her down on a daisy and flew away.","Thế là con bọ đặt cô xuống một bông cúc rồi bay đi."],
+  ["All summer, poor Thumbelina lived alone in the great forest.","Suốt mùa hè, Thumbelina tội nghiệp sống một mình trong khu rừng lớn."],
+  ["She wove herself a bed of grass, ate honey from the flowers and drank the dew from the leaves.","Cô tự đan một chiếc giường bằng cỏ, ăn mật hoa và uống sương trên lá."],
+  ["But then autumn came, and after it the long, cold winter.","Nhưng rồi mùa thu đến, và sau đó là mùa đông dài lạnh giá."],
+  ["The birds that had sung to her flew away, and her clothes were torn.","Những chú chim từng hát cho cô nghe đã bay đi, và quần áo cô rách tả tơi."],
+  ["When it began to snow, each snowflake was like a whole spadeful thrown on her, because she was so small.","Khi tuyết bắt đầu rơi, mỗi bông tuyết như cả một xẻng tuyết đổ lên người cô, vì cô bé xíu."],
+  ["At last she came to the door of a field mouse, who lived in a warm hole under a cornfield.","Cuối cùng cô đến trước cửa nhà một bà chuột đồng, sống trong một cái hang ấm áp dưới cánh đồng lúa."],
+  ["\"Poor little creature,\" said the field mouse. \"Come in and stay with me for the winter, if you clean my rooms and tell me stories.\"","\"Tội nghiệp sinh vật nhỏ bé,\" bà chuột đồng nói. \"Vào đây ở với ta qua mùa đông đi, nếu cháu dọn dẹp nhà cửa và kể chuyện cho ta nghe.\""],
+  ["Their neighbour was a mole, who was very rich and very clever, but who hated the sun and the flowers because he had never seen them.","Hàng xóm của họ là một ông chuột chũi rất giàu và rất thông thái, nhưng ghét mặt trời và hoa lá vì ông chưa bao giờ nhìn thấy chúng."],
+  ["When he heard Thumbelina sing, he fell in love with her, and the field mouse said she should marry him.","Khi nghe Thumbelina hát, ông phải lòng cô, và bà chuột đồng bảo cô nên lấy ông."],
+  ["One day the mole showed them a long tunnel he had dug, where a swallow was lying as if it were dead.","Một hôm ông chuột chũi dẫn họ đi xem một đường hầm dài ông đã đào, nơi có một chú chim én đang nằm như đã chết."],
+  ["\"That's what happens to birds,\" said the mole. \"All they can do is sing, and in winter they die of hunger.\"","\"Chim chóc là thế đấy,\" ông chuột chũi nói. \"Chúng chỉ biết hót, và mùa đông thì chết đói.\""],
+  ["But that night Thumbelina secretly went back and covered the swallow with a soft blanket of hay.","Nhưng đêm đó Thumbelina lén quay lại và đắp cho chú chim én một tấm chăn cỏ khô mềm mại."],
+  ["When she put her head on its chest, she heard its heart beating. It wasn't dead, only frozen!","Khi cô áp đầu lên ngực nó, cô nghe thấy tim nó đập. Nó chưa chết, chỉ bị lạnh cóng thôi!"],
+  ["All winter she looked after the swallow without telling the mole or the field mouse.","Suốt mùa đông cô chăm sóc chú chim én mà không cho ông chuột chũi hay bà chuột đồng biết."],
+  ["In spring, it was strong enough to fly away. \"Come with me,\" it said, but she felt she couldn't leave the field mouse.","Đến mùa xuân, nó đã đủ khỏe để bay đi. \"Đi cùng tôi nhé,\" nó nói, nhưng cô cảm thấy mình không thể bỏ bà chuột đồng."],
+  ["All summer, Thumbelina had to spin and weave for her wedding, because the mole wanted to marry her in the autumn.","Suốt mùa hè, Thumbelina phải kéo sợi và dệt vải chuẩn bị đám cưới, vì ông chuột chũi muốn cưới cô vào mùa thu."],
+  ["She didn't love the mole at all, and she would have to live deep under the ground with him for ever.","Cô chẳng hề yêu ông chuột chũi, và cô sẽ phải sống sâu dưới lòng đất cùng ông mãi mãi."],
+  ["On the wedding day, she went outside to say goodbye to the sun.","Vào ngày cưới, cô ra ngoài để chào từ biệt mặt trời."],
+  ["\"Farewell, bright sun,\" she said, and she put her arms around a little red flower.","\"Vĩnh biệt, mặt trời rực rỡ,\" cô nói, và vòng tay ôm lấy một bông hoa đỏ nhỏ."],
+  ["\"If you see the swallow, please give him my love.\"","\"Nếu ngươi gặp chú chim én, hãy gửi lời thương của ta đến chú nhé.\""],
+  ["At that very moment she heard \"Tweet, tweet!\" above her head. It was the swallow!","Đúng lúc đó cô nghe thấy tiếng \"Chíp, chíp!\" trên đầu. Là chú chim én!"],
+  ["When the swallow heard about the wedding, he said, \"Sit on my back, and I will take you to the warm countries.\"","Khi nghe chuyện đám cưới, chú chim én nói: \"Ngồi lên lưng tôi đi, tôi sẽ đưa cô đến những miền đất ấm áp.\""],
+  ["She climbed onto his back, and they flew high over forests, seas and snowy mountains.","Cô trèo lên lưng chú, và họ bay cao qua những cánh rừng, biển cả và núi tuyết."],
+  ["At last they came to a land where the sun shone brightly and the sky was always blue.","Cuối cùng họ đến một vùng đất nơi mặt trời chiếu rực rỡ và bầu trời lúc nào cũng xanh."],
+  ["The swallow put her down on a large white flower, and to her surprise, a tiny man was sitting in it.","Chú chim én đặt cô xuống một bông hoa trắng lớn, và cô ngạc nhiên thấy một chàng trai tí hon đang ngồi trong đó."],
+  ["He was as small as she was, and he wore a gold crown and had beautiful clear wings.","Chàng nhỏ bé như cô, đội một chiếc vương miện vàng và có đôi cánh trong suốt tuyệt đẹp."],
+  ["He was the prince of the flower people, and he thought she was the most beautiful girl he had ever seen.","Chàng là hoàng tử của dân tộc hoa, và chàng nghĩ cô là cô gái xinh đẹp nhất mà chàng từng gặp."],
+  ["He asked her to be his wife, and this time Thumbelina said yes with all her heart.","Chàng hỏi cưới cô, và lần này Thumbelina đồng ý bằng cả trái tim."],
+  ["She was given a pair of wings so that she could fly from flower to flower, and a new name: Maia.","Cô được tặng một đôi cánh để có thể bay từ hoa này sang hoa khác, và một cái tên mới: Maia."],
+  ["The swallow sang at their wedding, and later he flew back north and told the whole story to a man who writes fairy tales.","Chú chim én hát trong đám cưới của họ, và sau đó bay về phương bắc kể lại toàn bộ câu chuyện cho một người chuyên viết truyện cổ tích."]
 ];
-const focusWords = 'flower thumb shell toad river fish helped'.split(' ');
-const grammar = [["Nối hai sự việc","when + chủ ngữ + động từ","Mệnh đề với “when” cho biết sự việc còn lại xảy ra vào lúc nào.",6],["Xác định nơi chốn","giới từ + cụm danh từ","Tìm cụm chỉ địa điểm và thử trả lời câu hỏi “Where?” bằng cụm đó.",1]];
+const focusWords = ["mole","swallow","field","flower","petals","blanket","cockchafer","winter","wedding","mouse"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",9],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",10]
+];
 const questions = [
-  ["Which bird did the girl help?",["A swallow","An owl","A crow"],0,4],
-  ["Trong truyện, “flower” có nghĩa gì?",["vỏ cứng, vỏ hạt","sông","bông hoa"],2,0],
-  ["Điền từ còn thiếu: A flower opened and a girl no bigger than a ___ sat inside.",["shell","thumb","toad"],1,0]
+  ["Which bird was lying in the tunnel?",["A raven","A swallow","A nightingale"],1,25],
+  ["“mole” có nghĩa là gì?",["chim én","cánh đồng","chuột chũi"],2,23],
+  ["Điền từ theo đúng lời truyện. \"If you see the ___, please give him my love.\"",["swallow","mole","field"],0,35],
+  ["Sự việc nào xảy ra trước trong truyện?",["All summer, poor Thumbelina lived alone in the great forest.","On the wedding day, she went outside to say goodbye to the sun.","Thumbelina cried and cried, because she didn't want to marry an ugly toad."],2,10]
 ];

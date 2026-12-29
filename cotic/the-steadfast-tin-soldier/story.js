@@ -1,18 +1,60 @@
 const sentences = [
-  ["The last tin soldier had only one leg because there was no more tin.","Chú lính chì cuối cùng chỉ có một chân vì đã hết chì."],
-  ["Across the table he saw a paper girl dancing on one foot.","Bên kia bàn, chú thấy cô gái giấy múa trên một chân."],
-  ["He wanted to meet her, but a wind blew him out of the window.","Chú muốn làm quen với cô nhưng một cơn gió thổi chú ra khỏi cửa sổ."],
-  ["Two boys put him in a paper boat.","Hai cậu bé đặt chú vào thuyền giấy."],
-  ["The boat sank and a fish ate him.","Thuyền chìm và một con cá nuốt chú."],
-  ["A cook bought the fish and found the soldier inside.","Một người đầu bếp mua cá và tìm thấy chú lính bên trong."],
-  ["He was back in the very same room!","Chú đã trở về đúng căn phòng cũ!"],
-  ["A boy threw him into the fire and the wind carried the paper girl after him.","Một cậu bé ném chú vào lửa rồi gió cuốn cô gái giấy theo chú."],
-  ["In the ashes the cook found a tiny heart of tin.","Trong đống tro, người đầu bếp tìm thấy một trái tim nhỏ bằng chì."]
+  ["There were once twenty-five tin soldiers, who were all brothers, because they had been made from the same old tin spoon.","Ngày xưa có hai mươi lăm chú lính chì, tất cả đều là anh em, vì chúng được đúc từ cùng một chiếc thìa thiếc cũ."],
+  ["They wore splendid red and blue uniforms and carried guns on their shoulders.","Chúng mặc bộ quân phục đỏ xanh lộng lẫy và vác súng trên vai."],
+  ["The first thing they heard in this world was a little boy shouting, \"Tin soldiers!\" when he opened their box on his birthday.","Điều đầu tiên chúng nghe thấy trên đời là tiếng một cậu bé reo lên \"Lính chì!\" khi cậu mở hộp của chúng vào ngày sinh nhật."],
+  ["All the soldiers were exactly the same except one, who had only one leg.","Tất cả những chú lính đều giống hệt nhau, trừ một chú chỉ có một chân."],
+  ["He was the last to be made, and there hadn't been enough tin left.","Chú được đúc sau cùng, và lúc đó không còn đủ thiếc."],
+  ["But he stood as firmly on his one leg as the others did on two, and he is the one this story is about.","Nhưng chú đứng vững trên một chân không kém gì các anh đứng trên hai chân, và chú chính là nhân vật của câu chuyện này."],
+  ["On the table where the soldiers were placed, there were many other toys.","Trên chiếc bàn nơi các chú lính được đặt lên, có rất nhiều đồ chơi khác."],
+  ["The most beautiful was a paper castle, which stood beside a little mirror that looked like a lake.","Đẹp nhất là một tòa lâu đài bằng giấy, đứng cạnh một tấm gương nhỏ trông như một cái hồ."],
+  ["In the open doorway of the castle stood a lovely little dancer, who was also cut out of paper.","Ở ô cửa mở của lâu đài là một cô vũ nữ nhỏ xinh, cũng được cắt từ giấy."],
+  ["She wore a dress of fine white cloth with a blue ribbon, and a shining spangle as big as her whole face.","Cô mặc một chiếc váy vải trắng mịn với dải ruy băng xanh, và một chiếc kim tuyến lấp lánh to bằng cả khuôn mặt cô."],
+  ["She was holding both arms up, and she had lifted one leg so high behind her that the soldier couldn't see it.","Cô đang giơ cả hai tay lên, và cô nhấc một chân lên cao ra sau đến mức chú lính không thể nhìn thấy nó."],
+  ["\"She has only one leg, just like me,\" he thought. \"She would be the perfect wife for me.\"","\"Cô ấy cũng chỉ có một chân, giống hệt mình,\" chú nghĩ. \"Cô ấy sẽ là người vợ hoàn hảo của mình.\""],
+  ["\"But she lives in a castle, and I live in a box with twenty-four others. Still, I must try to get to know her.\"","\"Nhưng cô ấy sống trong lâu đài, còn mình sống trong một cái hộp với hai mươi tư người khác. Dù vậy, mình phải cố làm quen với cô ấy.\""],
+  ["At night, when the people in the house had gone to bed, the toys began to play.","Ban đêm, khi người trong nhà đã đi ngủ, các đồ chơi bắt đầu nô đùa."],
+  ["The nutcracker turned somersaults, and the pencil drew pictures on the slate.","Chú kẹp hạt dẻ nhào lộn, còn cây bút chì vẽ tranh lên tấm bảng đá."],
+  ["Only the tin soldier and the little dancer didn't move.","Chỉ có chú lính chì và cô vũ nữ nhỏ là không cử động."],
+  ["He stood on his one leg and never took his eyes off her.","Chú đứng trên một chân và không hề rời mắt khỏi cô."],
+  ["Suddenly the lid of a snuffbox sprang open, and out jumped a little black goblin.","Bỗng nắp một hộp thuốc hít bật mở, và một con yêu tinh nhỏ màu đen nhảy ra."],
+  ["\"Tin soldier, keep your eyes to yourself!\" said the goblin.","\"Lính chì kia, đừng có nhìn ngó lung tung!\" con yêu tinh nói."],
+  ["But the soldier pretended that he hadn't heard.","Nhưng chú lính giả vờ như không nghe thấy."],
+  ["\"Just you wait until tomorrow!\" said the goblin.","\"Cứ đợi đến mai mà xem!\" con yêu tinh nói."],
+  ["The next morning, the boy put the tin soldier on the windowsill.","Sáng hôm sau, cậu bé đặt chú lính chì lên bậu cửa sổ."],
+  ["Whether it was the goblin or the wind, the window suddenly flew open, and the soldier fell head first from the third floor.","Chẳng biết do con yêu tinh hay do gió, cửa sổ bỗng bật mở, và chú lính ngã cắm đầu từ tầng ba xuống."],
+  ["He landed with his bayonet stuck between two stones, and nobody could find him.","Chú rơi xuống với lưỡi lê cắm giữa hai hòn đá, và chẳng ai tìm thấy chú."],
+  ["Then it began to rain, and soon two street boys came along and found him.","Rồi trời bắt đầu mưa, và chẳng mấy chốc có hai cậu bé đường phố đi qua và tìm thấy chú."],
+  ["They made a boat out of newspaper, put the soldier in it, and let it sail down the gutter.","Chúng gấp một chiếc thuyền bằng giấy báo, đặt chú lính vào, và thả nó trôi dọc rãnh nước."],
+  ["The paper boat rocked up and down, and the soldier trembled, but he stayed calm and looked straight ahead.","Chiếc thuyền giấy chòng chành lên xuống, và chú lính run lên, nhưng chú vẫn bình tĩnh và nhìn thẳng về phía trước."],
+  ["Suddenly the boat went into a long, dark tunnel under the street.","Bỗng chiếc thuyền trôi vào một đường hầm dài, tối om dưới lòng đường."],
+  ["A big water rat who lived there shouted, \"Have you got a passport? Show me your passport!\"","Một con chuột cống to sống ở đó hét lên: \"Có hộ chiếu không? Đưa hộ chiếu đây!\""],
+  ["But the soldier said nothing and held his gun more tightly, and the boat rushed on.","Nhưng chú lính chẳng nói gì và nắm chặt khẩu súng hơn, và chiếc thuyền lao vút đi."],
+  ["At the end of the tunnel, the gutter poured into a wide canal.","Cuối đường hầm, rãnh nước đổ ra một con kênh rộng."],
+  ["The paper boat filled with water and began to sink, and the water closed over the soldier's head.","Chiếc thuyền giấy ngập nước và bắt đầu chìm, và nước trùm kín đầu chú lính."],
+  ["He thought of the pretty little dancer whom he would never see again.","Chú nghĩ đến cô vũ nữ nhỏ xinh mà chú sẽ không bao giờ gặp lại."],
+  ["At that moment, a big fish came and swallowed him.","Đúng lúc đó, một con cá lớn bơi tới và nuốt chửng chú."],
+  ["Oh, how dark it was inside! But he lay there as still as ever, with his gun on his shoulder.","Ôi, bên trong tối làm sao! Nhưng chú vẫn nằm im như mọi khi, súng vẫn trên vai."],
+  ["The fish was caught, taken to the market and sold, and it ended up in a kitchen, where the cook cut it open with a big knife.","Con cá bị bắt, mang ra chợ bán, và cuối cùng nằm trong một gian bếp, nơi bà đầu bếp mổ nó ra bằng một con dao to."],
+  ["\"The tin soldier!\" she cried, and she carried him into the living room.","\"Chú lính chì đây mà!\" bà kêu lên, rồi mang chú vào phòng khách."],
+  ["It was the very same house, the same boy, and the same table with the paper castle and the dancer!","Đó chính là ngôi nhà cũ, cậu bé cũ, và chiếc bàn cũ với tòa lâu đài giấy và cô vũ nữ!"],
+  ["The soldier looked at the dancer, and she looked at him, but neither of them said a word.","Chú lính nhìn cô vũ nữ, và cô nhìn chú, nhưng chẳng ai nói một lời."],
+  ["Then, for no reason at all, one of the little boys picked up the soldier and threw him into the stove.","Rồi, chẳng vì lý do gì cả, một trong mấy cậu bé nhặt chú lính lên và ném vào lò sưởi."],
+  ["Surely it was the goblin in the snuffbox who was to blame.","Chắc chắn là con yêu tinh trong hộp thuốc hít phải chịu tội."],
+  ["The soldier stood in the bright flames and felt a terrible heat, but he still stood firmly, with his gun on his shoulder.","Chú lính đứng giữa ngọn lửa rực sáng và cảm thấy cái nóng khủng khiếp, nhưng chú vẫn đứng vững, súng trên vai."],
+  ["He looked at the little dancer, and she looked at him, and he felt that he was melting.","Chú nhìn cô vũ nữ nhỏ, và cô nhìn chú, và chú cảm thấy mình đang tan chảy."],
+  ["Suddenly a door opened, and the wind caught the dancer.","Bỗng một cánh cửa mở ra, và cơn gió cuốn lấy cô vũ nữ."],
+  ["She flew like a fairy straight into the stove to the tin soldier, burst into flame, and was gone.","Cô bay như một nàng tiên thẳng vào lò sưởi đến bên chú lính chì, bùng cháy, rồi biến mất."],
+  ["The next morning, when the maid cleaned out the ashes, she found a little tin heart.","Sáng hôm sau, khi người hầu dọn tro, cô tìm thấy một trái tim nhỏ bằng thiếc."],
+  ["Of the dancer nothing was left but her spangle, and it was burned as black as coal.","Còn cô vũ nữ thì chẳng còn gì ngoài chiếc kim tuyến, và nó đã cháy đen như than."]
 ];
-const focusWords = 'paper foot boys sank cook very last'.split(' ');
-const grammar = [["Động từ nguyên mẫu có to","động từ + to + V","Hành động ở phía sau “to” giữ nguyên dạng. Hãy đọc lại cả cụm thay vì tách từng từ.",2],["Số nhiều","số lượng + danh từ số nhiều","Sau số đếm lớn hơn một, danh từ đếm được ở số nhiều. Một số từ đổi hẳn dạng, như “mouse” thành “mice”.",3]];
+const focusWords = ["paper","goblin","soldiers","dancer","boat","passport","spangle","snuffbox","tunnel","open"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",32],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",15]
+];
 const questions = [
-  ["What was left in the ashes?",["A fish","A tin heart","A paper boat"],1,8],
-  ["Trong truyện, “paper” có nghĩa gì?",["giấy","các cậu bé","đầu bếp, nấu ăn"],0,1],
-  ["Điền từ còn thiếu: Across the table he saw a paper girl dancing on one ___.",["sank","boys","foot"],2,1]
+  ["What did the maid find in the ashes?",["A little tin heart","A silver spoon","A golden button"],0,45],
+  ["“paper” có nghĩa là gì?",["yêu tinh","giấy","người lính"],1,7],
+  ["Điền từ theo đúng lời truyện. \"Just you wait until tomorrow!\" said the ___.",["paper","soldiers","goblin"],2,20],
+  ["Sự việc nào xảy ra trước trong truyện?",["At the end of the tunnel, the gutter poured into a wide canal.","He was the last to be made, and there hadn't been enough tin left.","Surely it was the goblin in the snuffbox who was to blame."],1,4]
 ];

@@ -1,17 +1,60 @@
 const sentences = [
-  ["A little girl tried to sell matches on a cold winter night.","Một cô bé cố bán diêm trong đêm đông lạnh giá."],
-  ["Nobody stopped to buy a box.","Không ai dừng lại mua một hộp nào."],
-  ["She sat by a wall and lit a match to warm her hands.","Cô ngồi cạnh bức tường và quẹt một que diêm để sưởi ấm đôi tay."],
-  ["In the light she saw a warm fire.","Trong ánh sáng ấy cô nhìn thấy một bếp lửa ấm áp."],
-  ["Another match showed her a table full of food.","Một que diêm khác cho cô thấy một bàn đầy thức ăn."],
-  ["Then she saw her grandmother and quickly lit all the matches.","Rồi cô nhìn thấy bà và vội thắp hết số diêm còn lại."],
-  ["In her last dream they flew together above the snow.","Trong giấc mơ cuối cùng hai bà cháu cùng bay trên tuyết."],
-  ["The next morning the people found that the little girl had died in the cold.","Sáng hôm sau mọi người thấy cô bé đã qua đời trong giá lạnh."]
+  ["It was terribly cold. Snow was falling, and it was getting dark.","Trời lạnh khủng khiếp. Tuyết đang rơi, và trời đang tối dần."],
+  ["It was the last evening of the year, New Year's Eve.","Đó là buổi tối cuối cùng của năm, đêm Giao thừa."],
+  ["In the cold and the dark, a poor little girl was walking through the streets.","Giữa giá lạnh và bóng tối, một cô bé nghèo đang lang thang trên các con phố."],
+  ["She had no hat on her head, and her feet were bare.","Cô bé không đội mũ, và đôi chân trần."],
+  ["When she left home, she was wearing slippers, but they were her mother's and much too big for her.","Khi rời nhà, cô có đi dép, nhưng đó là dép của mẹ và quá rộng so với cô."],
+  ["She lost them while she was running across the street, and a boy ran away with one of them.","Cô làm rơi mất khi đang chạy băng qua đường, và một cậu bé chạy mất với một chiếc."],
+  ["Now her little feet were red and blue with cold.","Giờ đôi chân bé nhỏ của cô đỏ ửng và tím tái vì lạnh."],
+  ["In her old apron she carried a lot of matches, and she held a bundle of them in her hand.","Trong chiếc tạp dề cũ, cô mang theo rất nhiều diêm, và cô cầm một bó trong tay."],
+  ["Nobody had bought any matches from her all day, and nobody had given her a single coin.","Cả ngày chẳng ai mua của cô que diêm nào, cũng chẳng ai cho cô lấy một đồng xu."],
+  ["She was hungry and cold, and she looked very sad.","Cô bé đói và lạnh, trông cô rất buồn."],
+  ["Lights were shining from all the windows, and there was a wonderful smell of roast goose in the street.","Ánh đèn hắt ra từ mọi ô cửa sổ, và cả con phố thơm lừng mùi ngỗng quay."],
+  ["In a corner between two houses, she sat down and pulled her little feet under her.","Ở một góc giữa hai ngôi nhà, cô ngồi xuống và co đôi chân nhỏ lại."],
+  ["But she was getting colder and colder.","Nhưng cô mỗi lúc một lạnh hơn."],
+  ["She didn't dare to go home, because she had sold no matches and had no money.","Cô không dám về nhà, vì cô chưa bán được que diêm nào và chẳng có đồng nào."],
+  ["Her father would hit her, and at home it was cold too, because the wind blew through the holes in the roof.","Cha sẽ đánh cô, mà ở nhà cũng lạnh, vì gió lùa qua những lỗ thủng trên mái."],
+  ["Her hands were almost frozen. \"One match would warm them,\" she thought.","Đôi tay cô gần như cóng lại. \"Một que diêm sẽ sưởi ấm chúng,\" cô nghĩ."],
+  ["She took out one match and struck it against the wall. Ritsch! How it burned!","Cô rút ra một que diêm và quẹt vào tường. Xoẹt! Nó cháy sáng làm sao!"],
+  ["It gave a warm, bright flame, like a little candle.","Nó tỏa ra một ngọn lửa ấm áp và sáng rực, như một cây nến nhỏ."],
+  ["The little girl felt as if she was sitting in front of a big iron stove with a lovely fire.","Cô bé cảm thấy như mình đang ngồi trước một chiếc lò sưởi lớn bằng sắt với ngọn lửa thật dễ chịu."],
+  ["She stretched out her feet to warm them, but then the flame went out.","Cô duỗi chân ra để sưởi, nhưng rồi ngọn lửa tắt."],
+  ["The stove disappeared, and she was holding only the burnt match in her hand.","Chiếc lò sưởi biến mất, và trong tay cô chỉ còn que diêm đã cháy."],
+  ["She struck another match. It burned brightly, and the wall became as clear as glass.","Cô quẹt một que diêm khác. Nó cháy sáng rực, và bức tường trở nên trong như kính."],
+  ["She could see into a room, where a table was covered with a white cloth.","Cô có thể nhìn vào một căn phòng, nơi có chiếc bàn trải khăn trắng."],
+  ["On it there was a roast goose, and suddenly it jumped down and walked towards her with a knife and fork in its back!","Trên đó có một con ngỗng quay, và bỗng nó nhảy xuống và bước về phía cô với dao nĩa cắm trên lưng!"],
+  ["But then the match went out, and there was only the cold, thick wall.","Nhưng rồi que diêm tắt, và chỉ còn lại bức tường dày lạnh lẽo."],
+  ["She lit a third match, and now she was sitting under a beautiful Christmas tree.","Cô châm que diêm thứ ba, và giờ cô đang ngồi dưới một cây thông Noel tuyệt đẹp."],
+  ["It was bigger and more beautiful than the tree she had seen through a rich man's window.","Nó to và đẹp hơn cả cái cây cô từng thấy qua cửa sổ nhà một người giàu."],
+  ["Thousands of candles were burning on its green branches.","Hàng nghìn ngọn nến đang cháy trên những cành cây xanh."],
+  ["She lifted her hands towards them, and the match went out.","Cô giơ tay về phía chúng, và que diêm tắt."],
+  ["The candles rose higher and higher, and she saw that they were the stars in the sky.","Những ngọn nến bay lên mỗi lúc một cao, và cô nhận ra chúng là những vì sao trên trời."],
+  ["One of them fell, leaving a long line of fire in the sky.","Một ngôi sao rơi xuống, để lại một vệt lửa dài trên bầu trời."],
+  ["\"Now someone is dying,\" said the little girl.","\"Có ai đó vừa qua đời,\" cô bé nói."],
+  ["Her old grandmother, the only person who had ever been kind to her, used to say that when a star falls, a soul goes up to God.","Người bà già của cô, người duy nhất từng đối xử tốt với cô, thường nói rằng khi một ngôi sao rơi, một linh hồn bay lên với Chúa."],
+  ["She struck another match, and in the light stood her old grandmother, bright and gentle and full of love.","Cô quẹt thêm một que diêm, và trong ánh sáng ấy là người bà già, rạng rỡ, hiền từ và tràn đầy yêu thương."],
+  ["\"Grandmother!\" cried the little girl. \"Oh, take me with you!\"","\"Bà ơi!\" cô bé kêu lên. \"Ôi, hãy mang cháu theo với!\""],
+  ["\"I know you will disappear when the match goes out, like the warm stove, the goose and the Christmas tree.\"","\"Cháu biết bà sẽ biến mất khi que diêm tắt, như chiếc lò sưởi ấm, con ngỗng và cây thông Noel.\""],
+  ["Quickly she struck all the rest of the matches, because she wanted to keep her grandmother there.","Cô vội quẹt hết số diêm còn lại, vì cô muốn giữ bà ở lại."],
+  ["The matches burned so brightly that it was lighter than in the middle of the day.","Những que diêm cháy sáng đến mức còn sáng hơn cả giữa ban ngày."],
+  ["Grandmother had never looked so tall and beautiful.","Bà chưa bao giờ trông cao lớn và đẹp đẽ đến thế."],
+  ["She took the little girl in her arms, and they flew together, high above the earth.","Bà ôm cô bé vào lòng, và họ cùng bay lên, cao vút trên mặt đất."],
+  ["There was no cold, no hunger and no fear any more. They were with God.","Không còn giá lạnh, không còn đói khát và không còn sợ hãi nữa. Họ đã ở bên Chúa."],
+  ["In the cold morning, the little girl was still sitting in the corner between the two houses.","Trong buổi sáng lạnh giá, cô bé vẫn ngồi ở góc giữa hai ngôi nhà."],
+  ["Her cheeks were red, and there was a smile on her lips.","Má cô ửng hồng, và trên môi nở một nụ cười."],
+  ["She had frozen to death on the last evening of the old year.","Cô đã chết cóng vào buổi tối cuối cùng của năm cũ."],
+  ["The New Year's sun rose over the little body, which was holding a bundle of burnt matches.","Mặt trời năm mới mọc lên trên thân hình bé nhỏ đang ôm một bó diêm đã cháy."],
+  ["\"She wanted to warm herself,\" people said.","\"Con bé muốn sưởi ấm,\" người ta nói."],
+  ["But nobody knew what beautiful things she had seen, or how happily she had gone with her grandmother into the joy of the New Year.","Nhưng không ai biết cô đã nhìn thấy những điều đẹp đẽ nhường nào, hay cô đã hạnh phúc ra sao khi cùng bà bước vào niềm vui của năm mới."]
 ];
-const focusWords = 'matches cold wall match light table full'.split(' ');
-const grammar = [["Động từ nguyên mẫu có to","động từ + to + V","Hành động ở phía sau “to” giữ nguyên dạng. Hãy đọc lại cả cụm thay vì tách từng từ.",0],["Xác định nơi chốn","giới từ + cụm danh từ","Tìm cụm chỉ địa điểm và thử trả lời câu hỏi “Where?” bằng cụm đó.",3]];
+const focusWords = ["matches","match","struck","bundle","colder","burnt","burned","warm","flame","feet"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",15],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",13]
+];
 const questions = [
-  ["Who appeared in the light of the matches?",["A soldier","Her grandmother","Her brother"],1,5],
-  ["Trong truyện, “matches” có nghĩa gì?",["những que diêm","bức tường","ánh sáng, thắp"],0,0],
-  ["Điền từ còn thiếu: A little girl tried to sell matches on a ___ winter night.",["match","wall","cold"],2,0]
+  ["Who told the girl what a falling star meant?",["Her grandmother","Her father","A stranger"],0,32],
+  ["“matches” có nghĩa là gì?",["que diêm","những que diêm","đã đánh, quẹt"],1,7],
+  ["Điền từ theo đúng lời truyện. But she was getting ___ and ___.",["matches","match","colder"],2,12],
+  ["Sự việc nào xảy ra trước trong truyện?",["She lifted her hands towards them, and the match went out.","It was terribly cold. Snow was falling, and it was getting dark.","\"Grandmother!\" cried the little girl. \"Oh, take me with you!\""],1,0]
 ];

@@ -1,18 +1,62 @@
 const sentences = [
-  ["Every night a golden apple disappeared from the garden of a king.","Mỗi đêm một quả táo vàng biến mất khỏi vườn của nhà vua."],
-  ["His youngest son stayed awake and saw a golden bird take one.","Con trai út thức canh và thấy một con chim vàng lấy táo."],
-  ["He followed the bird and met a fox who knew where it lived.","Chàng đuổi theo chim và gặp một con cáo biết nó sống ở đâu."],
-  ["“Take the bird, but leave the golden cage behind,” said the fox.","Cáo dặn, “Lấy chim thôi, hãy bỏ lại lồng vàng.”"],
-  ["The prince thought the bird would look better in the golden cage.","Hoàng tử nghĩ chim sẽ đẹp hơn trong lồng vàng."],
-  ["As soon as he touched it, the bird cried out and the guards caught him.","Chàng vừa chạm vào lồng thì chim kêu lên và lính canh bắt chàng."],
-  ["To win his freedom he had to bring the king a golden horse.","Để được tự do, chàng phải mang về cho vị vua ấy một con ngựa vàng."],
-  ["This time he listened to the fox and left the golden saddle behind.","Lần này chàng nghe lời cáo và bỏ lại yên vàng."],
-  ["He returned with both the horse and the bird.","Chàng trở về cùng cả ngựa lẫn chim."]
+  ["A king had a beautiful garden, and in it grew a tree that bore golden apples.","Một vị vua có khu vườn tuyệt đẹp, và trong vườn có một cái cây ra táo vàng."],
+  ["Every night, however, one of the apples disappeared, so the king ordered his three sons to keep watch.","Thế nhưng đêm nào cũng có một quả táo biến mất, nên nhà vua ra lệnh cho ba người con trai canh gác."],
+  ["The two eldest fell asleep, but the youngest stayed awake.","Hai người anh ngủ quên, nhưng người em út vẫn thức."],
+  ["At midnight, a bird whose feathers were made of pure gold flew down and took an apple.","Nửa đêm, một con chim có bộ lông bằng vàng ròng bay xuống và lấy một quả táo."],
+  ["The young man shot an arrow at it, but only one golden feather fell to the ground.","Chàng trai bắn một mũi tên vào nó, nhưng chỉ có một chiếc lông vàng rơi xuống đất."],
+  ["The feather was so valuable that the king declared he must have the whole bird.","Chiếc lông quý giá đến mức nhà vua tuyên bố ngài phải có được cả con chim."],
+  ["The eldest son set out to find it, confident that he would succeed.","Người con cả lên đường đi tìm, tin chắc rằng mình sẽ thành công."],
+  ["At the edge of a forest, he saw a fox and raised his gun to shoot it.","Ở bìa một khu rừng, chàng thấy một con cáo và giương súng định bắn."],
+  ["\"Don't shoot me,\" said the fox, \"and I will give you good advice.\"","\"Đừng bắn tôi,\" con cáo nói, \"rồi tôi sẽ cho anh một lời khuyên hay.\""],
+  ["\"In the next village there are two inns. Don't go into the bright, cheerful one, but stay in the poor one.\"","\"Ở làng bên có hai quán trọ. Đừng vào quán sáng sủa, vui vẻ, mà hãy nghỉ ở quán nghèo nàn kia.\""],
+  ["But the eldest son ignored the advice, and in the cheerful inn he forgot the bird, his father and all good manners.","Nhưng người con cả phớt lờ lời khuyên, và trong quán trọ vui vẻ chàng quên luôn con chim, cha mình và mọi phép lịch sự."],
+  ["The second son did exactly the same.","Người con thứ hai cũng làm y hệt như vậy."],
+  ["When the youngest came along, he did not shoot the fox, and he followed its advice.","Khi người em út đến, chàng không bắn con cáo, và chàng làm theo lời khuyên của nó."],
+  ["\"Sit on my tail,\" said the fox, and they raced away so fast that the wind whistled through the prince's hair.","\"Ngồi lên đuôi tôi đi,\" con cáo nói, và họ phóng đi nhanh đến mức gió rít qua tóc hoàng tử."],
+  ["The fox brought him to a castle where the golden bird was kept.","Con cáo đưa chàng đến một tòa lâu đài nơi con chim vàng được giữ."],
+  ["\"The soldiers will be asleep. Take the bird, but leave it in its plain wooden cage, and don't put it in the golden one.\"","\"Lính gác sẽ đang ngủ. Hãy lấy con chim, nhưng để nó trong chiếc lồng gỗ đơn sơ, đừng cho nó vào chiếc lồng vàng.\""],
+  ["But when he saw the beautiful golden cage, he thought it would be ridiculous to leave the bird in an ugly one.","Nhưng khi thấy chiếc lồng vàng tuyệt đẹp, chàng nghĩ để con chim trong cái lồng xấu xí kia thì thật lố bịch."],
+  ["As soon as he moved it, the bird screamed, the soldiers woke up, and he was thrown into prison.","Ngay khi chàng chuyển nó sang, con chim kêu thét lên, lính gác tỉnh dậy, và chàng bị tống vào ngục."],
+  ["He would be spared, said the king of that castle, only if he brought him the golden horse that ran faster than the wind.","Vua của lâu đài đó nói chàng chỉ được tha nếu mang về cho ông con ngựa vàng chạy nhanh hơn gió."],
+  ["The fox helped him again. \"Take the horse, but put the old leather saddle on it, not the golden one.\"","Con cáo lại giúp chàng. \"Hãy lấy con ngựa, nhưng thắng chiếc yên da cũ cho nó, đừng dùng chiếc yên vàng.\""],
+  ["Once again the prince could not resist the golden saddle, and once again he was caught.","Một lần nữa hoàng tử không cưỡng lại được chiếc yên vàng, và một lần nữa chàng bị bắt."],
+  ["This time he had to bring the beautiful princess of the golden castle.","Lần này chàng phải đưa về nàng công chúa xinh đẹp của lâu đài vàng."],
+  ["\"At midnight she goes to the bathhouse. Kiss her, and she will follow you,\" said the fox. \"But don't let her say goodbye to her parents.\"","\"Nửa đêm nàng sẽ đến nhà tắm. Hãy hôn nàng, và nàng sẽ đi theo anh,\" con cáo nói. \"Nhưng đừng để nàng chào tạm biệt cha mẹ.\""],
+  ["The princess begged him with tears to let her say goodbye, and he gave in.","Công chúa rưng rưng van xin chàng cho nàng được chào tạm biệt, và chàng mủi lòng đồng ý."],
+  ["As soon as she reached her father's bed, everyone woke up, and the prince was caught a third time.","Ngay khi nàng đến bên giường cha, mọi người tỉnh giấc, và hoàng tử bị bắt lần thứ ba."],
+  ["\"You may have my daughter only if you dig away the mountain in front of my window within eight days,\" said the king.","\"Ngươi chỉ được cưới con gái ta nếu ngươi đào bỏ được ngọn núi trước cửa sổ của ta trong vòng tám ngày,\" nhà vua nói."],
+  ["The prince dug and dug, but after seven days he had hardly made a hole.","Hoàng tử đào mãi đào mãi, nhưng sau bảy ngày chàng chỉ mới đào được một cái hố nhỏ."],
+  ["That evening the fox came. \"You don't deserve my help, but lie down and sleep, and I will do the work.\"","Tối hôm đó con cáo đến. \"Anh không đáng được tôi giúp, nhưng cứ nằm ngủ đi, tôi sẽ làm thay.\""],
+  ["In the morning the mountain had gone, and the king had to keep his word.","Sáng hôm sau ngọn núi đã biến mất, và nhà vua phải giữ lời hứa."],
+  ["With the fox's help, the prince won the golden horse and the golden bird as well.","Nhờ sự giúp đỡ của con cáo, hoàng tử giành được cả con ngựa vàng và con chim vàng."],
+  ["He gave the princess to the king of the golden horse, and when he said goodbye, he shook hands with everyone, leaving her for last.","Chàng trao công chúa cho vua của con ngựa vàng, và khi từ biệt, chàng bắt tay mọi người, để nàng sau cùng."],
+  ["Then he swung her up onto the horse and galloped away.","Rồi chàng bế nàng lên ngựa và phi nước đại đi mất."],
+  ["In the same way he tricked the king of the golden bird.","Bằng cách tương tự, chàng lừa được vua của con chim vàng."],
+  ["\"Now reward me,\" said the fox. \"When we come to the forest, shoot me and cut off my head and paws.\"","\"Giờ hãy đền ơn tôi,\" con cáo nói. \"Khi đến khu rừng, hãy bắn tôi và chặt đầu cùng các bàn chân của tôi.\""],
+  ["\"That would be a fine way to say thank you!\" said the prince. \"I could never do it.\"","\"Đền ơn kiểu gì thế!\" hoàng tử nói. \"Tôi không bao giờ làm được.\""],
+  ["\"Then I must leave you. But beware of two things: buy no gallows-meat, and never sit at the edge of a well.\"","\"Vậy tôi phải rời xa anh. Nhưng hãy coi chừng hai điều: đừng chuộc kẻ sắp lên giá treo cổ, và đừng bao giờ ngồi ở mép giếng.\""],
+  ["In a village, he found that two men were going to be hanged, and they were his own brothers, who had spent all their money.","Ở một ngôi làng, chàng thấy hai người đàn ông sắp bị treo cổ, và họ chính là hai anh trai chàng, những kẻ đã tiêu sạch tiền bạc."],
+  ["Forgetting the fox's warning, he paid to set them free.","Quên mất lời cảnh báo của con cáo, chàng trả tiền chuộc họ."],
+  ["On the way home, they rested in the forest, and he sat at the edge of a well without thinking.","Trên đường về, họ nghỉ chân trong rừng, và chàng vô tình ngồi ở mép một cái giếng."],
+  ["His jealous brothers pushed him in, took the princess, the horse and the bird, and went home to their father.","Hai người anh ghen tị đẩy chàng xuống giếng, cướp công chúa, con ngựa và con chim, rồi về nhà với cha."],
+  ["\"We have brought you everything,\" they boasted, but the horse would not eat, the bird would not sing, and the princess only wept.","\"Chúng con đã mang về cho cha mọi thứ,\" họ khoe khoang, nhưng con ngựa không chịu ăn, con chim không chịu hót, còn công chúa thì chỉ khóc."],
+  ["The fox found the youngest brother in the dry well and pulled him out by his tail.","Con cáo tìm thấy người em út trong cái giếng cạn và kéo chàng lên bằng đuôi của nó."],
+  ["Disguised as a poor beggar, the prince went to his father's castle.","Cải trang thành một kẻ ăn mày nghèo khổ, hoàng tử đến lâu đài của cha."],
+  ["The moment he arrived, the horse began to eat, the bird began to sing, and the princess stopped crying.","Ngay khi chàng đến, con ngựa bắt đầu ăn, con chim bắt đầu hót, và công chúa ngừng khóc."],
+  ["She told the king the whole truth, and the two wicked brothers were punished.","Nàng kể cho nhà vua nghe toàn bộ sự thật, và hai người anh độc ác bị trừng phạt."],
+  ["The youngest married the princess, and later he went back to the forest, where the fox asked him once more to shoot it.","Người em út cưới công chúa, và sau đó chàng quay lại khu rừng, nơi con cáo lại một lần nữa xin chàng bắn nó."],
+  ["This time, with a heavy heart, he did it, and he cut off its head and paws.","Lần này, với trái tim nặng trĩu, chàng làm theo, và chặt đầu cùng các bàn chân của nó."],
+  ["At that moment the fox turned into a man: he was the brother of the beautiful princess, freed at last from the spell that had held him.","Ngay khoảnh khắc ấy con cáo biến thành người: đó là anh trai của nàng công chúa xinh đẹp, cuối cùng đã được giải thoát khỏi lời nguyền."],
+  ["From then on, nothing was missing from their happiness for as long as they lived.","Từ đó trở đi, họ sống trọn đời trong hạnh phúc không thiếu thứ gì."]
 ];
-const focusWords = 'apple disappeared awake cage guards freedom listened'.split(' ');
-const grammar = [["Bổ sung thông tin về người","danh từ chỉ người + who + động từ","“Who” thay cho người vừa được nhắc đến và mở đầu phần mô tả người đó.",2],["Hai sự việc nối tiếp","as soon as + mệnh đề","“As soon as” cho biết việc sau xảy ra ngay khi việc trước diễn ra.",5]];
+const focusWords = ["shoot","advice","edge","saddle","paws","cheerful","horse","leave","bird","youngest"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",6],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",12]
+];
 const questions = [
-  ["What did the prince have to find to be free?",["A magic ring","A golden horse","A golden key"],1,6],
-  ["Trong truyện, “apple” có nghĩa gì?",["quả táo","thức, tỉnh táo","lính canh"],0,0],
-  ["Điền từ còn thiếu: Every night a golden apple ___ from the garden of a king.",["cage","awake","disappeared"],2,0]
+  ["What was the prince told to bring to save his life?",["A golden crown","A golden key","A golden horse"],2,18],
+  ["“shoot” có nghĩa là gì?",["bắn","lời khuyên","mép, rìa"],0,7],
+  ["Điền từ theo đúng lời truyện. Then he swung her up onto the ___ and galloped away.",["shoot","horse","advice"],1,31],
+  ["Sự việc nào xảy ra trước trong truyện?",["The fox brought him to a castle where the golden bird was kept.","This time he had to bring the beautiful princess of the golden castle.","Disguised as a poor beggar, the prince went to his father's castle."],0,14]
 ];

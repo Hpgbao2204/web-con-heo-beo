@@ -1,17 +1,57 @@
 const sentences = [
-  ["The smallest of seven brothers heard a plan to leave them in the woods.","Cậu út trong bảy anh em nghe được kế hoạch bỏ họ trong rừng."],
-  ["He filled his pockets with white stones and dropped them along the path.","Cậu nhét đầy sỏi trắng vào túi rồi thả dọc lối đi."],
-  ["The stones showed them the way home in the moonlight.","Ánh trăng chiếu lên sỏi dẫn họ về nhà."],
-  ["The next time he had only bread, and the birds ate it.","Lần sau cậu chỉ có bánh mì và bị chim ăn mất."],
-  ["The boys found a house where a hungry giant lived.","Anh em tìm được một căn nhà có gã khổng lồ đói bụng sống trong đó."],
-  ["They ran away at night, but the giant followed in magic boots.","Họ trốn đi lúc đêm nhưng gã đuổi theo bằng đôi hia thần."],
-  ["When he stopped to sleep, the little boy pulled off the boots.","Khi gã dừng lại ngủ, cậu bé tháo đôi hia của gã ra."],
-  ["They became small enough to fit him and carried him home in a few steps.","Đôi hia thu nhỏ vừa chân và đưa cậu về trong vài bước."]
+  ["Long ago, a poor woodcutter and his wife lived with their seven sons.","Ngày xửa ngày xưa, có hai vợ chồng tiều phu nghèo sống cùng bảy người con trai."],
+  ["The youngest boy was so tiny when he was born that everyone called him Little Thumb.","Cậu út lúc mới sinh bé xíu đến mức ai cũng gọi cậu là Tí Hon."],
+  ["He did not talk much, and people thought he was foolish, but he was the cleverest of them all.","Cậu ít nói, nên người ta tưởng cậu ngốc, nhưng thật ra cậu là người thông minh nhất trong số các anh em."],
+  ["One year the harvest was so bad that the family had nothing left to eat.","Một năm nọ mùa màng thất bát đến nỗi cả nhà chẳng còn gì để ăn."],
+  ["One night, when the children were in bed, the woodcutter spoke to his wife with a heavy heart.","Một đêm, khi bọn trẻ đã đi ngủ, người tiều phu nặng trĩu lòng nói với vợ."],
+  ["\"We cannot feed our children any longer,\" he said. \"Tomorrow we must leave them in the forest.\"","\"Chúng ta không thể nuôi các con được nữa,\" ông nói. \"Ngày mai mình phải bỏ chúng lại trong rừng.\""],
+  ["His wife cried bitterly, but in the end she agreed.","Người vợ khóc nức nở, nhưng cuối cùng bà cũng đồng ý."],
+  ["Little Thumb had heard everything from his hiding place under his father's stool.","Tí Hon đã nghe thấy hết từ chỗ nấp dưới chiếc ghế đẩu của cha."],
+  ["Early the next morning, Little Thumb went down to a stream and filled his pockets with small white pebbles.","Sáng sớm hôm sau, Tí Hon ra suối và nhặt đầy túi những viên sỏi trắng nhỏ."],
+  ["Later, as the family walked deep into the forest, he dropped the pebbles one by one along the path.","Sau đó, khi cả nhà đi sâu vào rừng, cậu thả từng viên sỏi xuống dọc đường đi."],
+  ["While the children were collecting sticks, their parents quietly slipped away.","Trong lúc lũ trẻ đang nhặt củi, cha mẹ chúng lặng lẽ bỏ đi."],
+  ["When the boys realised they were alone, they began to cry.","Khi các cậu bé nhận ra mình bị bỏ lại một mình, chúng bắt đầu khóc."],
+  ["\"Don't be afraid,\" said Little Thumb. \"I will take you home.\"","\"Đừng sợ,\" Tí Hon nói. \"Em sẽ đưa các anh về nhà.\""],
+  ["He followed the white pebbles, and they all reached home safely.","Cậu lần theo những viên sỏi trắng, và tất cả về đến nhà an toàn."],
+  ["But soon there was no more food, and the parents decided to take the children into the forest again.","Nhưng chẳng bao lâu lại hết thức ăn, và cha mẹ quyết định lại đưa lũ trẻ vào rừng."],
+  ["This time, the door was locked, so Little Thumb could not go out to collect pebbles.","Lần này cửa đã bị khóa, nên Tí Hon không thể ra ngoài nhặt sỏi."],
+  ["Instead, he dropped crumbs of his bread along the path.","Thay vào đó, cậu rắc vụn bánh mì của mình dọc đường đi."],
+  ["But when he looked for them later, he found that the birds had eaten every crumb.","Nhưng khi cậu tìm lại sau đó, cậu thấy lũ chim đã ăn sạch từng vụn bánh."],
+  ["The boys were completely lost, and night was falling.","Các cậu bé hoàn toàn lạc đường, và màn đêm đang buông xuống."],
+  ["Little Thumb climbed to the top of a tall tree and saw a tiny light far away.","Tí Hon trèo lên ngọn một cây cao và nhìn thấy một ánh đèn nhỏ ở đằng xa."],
+  ["The light came from a big house, and a woman opened the door.","Ánh sáng phát ra từ một ngôi nhà lớn, và một người phụ nữ ra mở cửa."],
+  ["\"Oh, you poor children!\" she said. \"Don't you know this is the house of an ogre who eats little boys?\"","\"Ôi, những đứa trẻ tội nghiệp!\" bà nói. \"Các cháu không biết đây là nhà của một con yêu tinh chuyên ăn thịt trẻ con sao?\""],
+  ["The boys were terrified, but it was raining and the wolves were howling in the forest.","Các cậu bé sợ chết khiếp, nhưng trời đang mưa và bầy sói đang tru trong rừng."],
+  ["So the kind woman let them in and hid them under the bed.","Thế là người phụ nữ tốt bụng cho chúng vào và giấu chúng dưới gầm giường."],
+  ["Soon the ogre came home, sniffing the air. \"I smell fresh meat!\" he roared.","Chẳng mấy chốc con yêu tinh về nhà, khịt khịt mũi. \"Ta ngửi thấy mùi thịt tươi!\" hắn gầm lên."],
+  ["He found the boys at once, but his wife persuaded him to wait until the morning.","Hắn tìm ra các cậu bé ngay lập tức, nhưng vợ hắn thuyết phục hắn đợi đến sáng."],
+  ["The boys were put to bed in the same room as the ogre's seven daughters, who each wore a small golden crown.","Các cậu bé được cho ngủ chung phòng với bảy cô con gái của yêu tinh, mỗi cô đội một chiếc vương miện vàng nhỏ."],
+  ["Little Thumb was afraid that the ogre would change his mind in the night.","Tí Hon sợ rằng con yêu tinh sẽ đổi ý trong đêm."],
+  ["So, very quietly, he took the golden crowns from the girls' heads and put them on his brothers' heads and his own.","Vì vậy, thật nhẹ nhàng, cậu lấy những chiếc vương miện vàng trên đầu các cô gái và đội lên đầu các anh và chính mình."],
+  ["Then he put the boys' caps on the sleeping girls.","Rồi cậu đội mũ của các cậu bé lên đầu các cô gái đang ngủ."],
+  ["In the middle of the night, the ogre crept into the dark room.","Nửa đêm, con yêu tinh rón rén lẻn vào căn phòng tối."],
+  ["He felt for the crowns and the caps, and in the dark he made a terrible mistake: he harmed his own daughters instead of the boys.","Hắn sờ soạng tìm vương miện và mũ, và trong bóng tối hắn đã phạm một sai lầm khủng khiếp: hắn làm hại chính các con gái mình thay vì các cậu bé."],
+  ["As soon as he heard the ogre snoring again, Little Thumb woke his brothers, and they ran out into the night.","Ngay khi nghe con yêu tinh ngáy trở lại, Tí Hon đánh thức các anh, và cả bọn chạy ra ngoài trong đêm tối."],
+  ["In the morning, the ogre was furious, and he pulled on his magic seven-league boots.","Sáng hôm sau, con yêu tinh giận điên lên, và hắn xỏ đôi hia bảy dặm thần kỳ vào."],
+  ["With these boots he could cross seven leagues — more than thirty kilometres — in a single step.","Với đôi hia này hắn có thể vượt qua bảy dặm – hơn ba mươi cây số – chỉ trong một bước chân."],
+  ["He searched everywhere, but after a while he grew tired and fell asleep on a rock.","Hắn lùng sục khắp nơi, nhưng một lúc sau hắn mệt và ngủ thiếp đi trên một tảng đá."],
+  ["The boys were hiding nearby, and Little Thumb told his brothers to run home.","Các cậu bé đang trốn gần đó, và Tí Hon bảo các anh chạy về nhà."],
+  ["Then he crept up to the sleeping ogre and gently pulled off his boots.","Rồi cậu rón rén đến gần con yêu tinh đang ngủ và nhẹ nhàng kéo đôi hia ra."],
+  ["They were magic boots, so they shrank to fit his tiny feet perfectly.","Đó là đôi hia thần kỳ, nên chúng co lại vừa khít đôi chân bé xíu của cậu."],
+  ["With the boots, Little Thumb went straight to the king's court.","Với đôi hia, Tí Hon đi thẳng tới triều đình nhà vua."],
+  ["The king needed a fast messenger to carry news to his army, which was far away.","Nhà vua đang cần một người đưa tin nhanh để mang tin tức tới đạo quân đang ở rất xa."],
+  ["Little Thumb could go there and back in a single day, so the king paid him very well.","Tí Hon có thể đi và về chỉ trong một ngày, nên nhà vua trả công cậu rất hậu."],
+  ["After some time, he returned home with enough money to look after his whole family.","Sau một thời gian, cậu trở về nhà với đủ tiền để lo cho cả gia đình."],
+  ["His parents were overjoyed to see him, and the family never went hungry again.","Cha mẹ cậu mừng rỡ khôn xiết khi gặp lại cậu, và từ đó cả nhà không bao giờ phải chịu đói nữa."]
 ];
-const focusWords = 'plan path moonlight brothers filled white stones'.split(' ');
-const grammar = [["Nối hai sự việc","when + chủ ngữ + động từ","Mệnh đề với “when” cho biết sự việc còn lại xảy ra vào lúc nào.",6],["Số nhiều","số lượng + danh từ số nhiều","Sau số đếm lớn hơn một, danh từ đếm được ở số nhiều. Một số từ đổi hẳn dạng, như “mouse” thành “mice”.",0]];
+const focusWords = ["pebbles","boots","ogre","thumb","family","boys","caps","parents","woodcutter","tiny"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",27],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",2]
+];
 const questions = [
-  ["What first showed the boys the way home?",["Flowers","White stones","Bread"],1,2],
-  ["Trong truyện, “plan” có nghĩa gì?",["kế hoạch","ánh trăng","đã đổ đầy"],0,0],
-  ["Điền từ còn thiếu: He filled his pockets with white stones and dropped them along the ___.",["brothers","moonlight","path"],2,1]
+  ["What did Little Thumb collect at the stream?",["White pebbles","Shells","Sticks"],0,8],
+  ["“pebbles” có nghĩa là gì?",["đôi ủng, đôi hia","sỏi","yêu tinh ăn thịt người"],1,8],
+  ["Điền từ theo đúng lời truyện. Then he put the ___' caps on the sleeping girls.",["pebbles","boots","boys"],2,29],
+  ["Sự việc nào xảy ra trước trong truyện?",["The light came from a big house, and a woman opened the door.","\"Don't be afraid,\" said Little Thumb. \"I will take you home.\"","In the middle of the night, the ogre crept into the dark room."],1,12]
 ];

@@ -1,11 +1,11 @@
 'use strict';
-const storeKey='heo.cotic.'+slug;
+const storeKey=progressKey(book);
 let prefs=read(storeKey);
 function remember(){write(storeKey,prefs)}
 const words=[];
 const lines=sentences.map(([en,translation])=>{
  const first=words.length;
- const html=en.replace(/(“?)([a-z]+)([.,!?”]*)/gi,(_,before,word,after)=>{
+ const html=en.replace(/([“"']?)([a-z]+(?:'[a-z]+)?)([.,!?:;”"']*)/gi,(_,before,word,after)=>{
   const i=words.push(word.toLowerCase())-1;
   return '<span class="unit">'+before+'<button class="token" data-word="'+i+'">'+word+'</button>'+after+'</span>';
  });
@@ -30,7 +30,7 @@ $('main').outerHTML=`<main class="wrap">
 <div class="timeline"><time id="at">0:00</time><input type="range" id="seek" min="0" max="${duration}" step="0.01" value="0" aria-label="Tua truyện"><time id="end">${time(Math.round(duration))}</time></div>
 <div class="row options"><button id="rate" title="Tốc độ đọc" aria-label="Tốc độ đọc">1×</button><button id="loop" data-icon="repeat" aria-label="Lặp câu" aria-pressed="false" title="Lặp câu"></button></div>
 </div></footer>
-<audio id="voice" preload="auto" src="story.wav"></audio>
+<audio id="voice" preload="auto" src="${book.audio||'story.wav'}"></audio>
 `;
 icons();
 const voice=$('#voice'),content=$('#content');
@@ -62,7 +62,7 @@ function updatePlay(){
 }
 function focusLine(scroll){
  $$('.line').forEach(el=>el.classList.toggle('current',+el.dataset.n===current));
- $('#partProgress').textContent='Câu '+(current+1)+'/'+lines.length;
+ $('#partProgress').textContent='Đoạn '+(current+1)+'/'+lines.length;
  $('[data-resume]').hidden=current===0;
  $('.meter div').style.width=((current+1)*100/lines.length)+'%';
  const row=$('.line.current');

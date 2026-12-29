@@ -1,17 +1,63 @@
 const sentences = [
-  ["The emperor heard about a bird whose song made people cry.","Hoàng đế nghe kể về một con chim có tiếng hót khiến người ta rơi lệ."],
-  ["A girl from the kitchen led him to a small brown nightingale.","Một cô bé làm việc trong bếp dẫn ông tới một chú họa mi nhỏ màu nâu."],
-  ["Its song brought tears to his eyes.","Tiếng hót khiến ông xúc động rơi nước mắt."],
-  ["Then he received a golden bird that could sing the same tune all day.","Rồi ông nhận được con chim vàng có thể hát mãi một giai điệu suốt ngày."],
-  ["Everyone forgot the real bird until the golden one broke.","Mọi người quên mất chim thật cho đến khi chim vàng hỏng."],
-  ["One night the emperor lay sick, alone in his bed.","Một đêm hoàng đế nằm bệnh một mình trên giường."],
-  ["The nightingale returned to his window and sang until the sun rose.","Họa mi quay lại cửa sổ và hót cho đến khi mặt trời mọc."],
-  ["He felt better and promised to let the bird come and go as it pleased.","Ông thấy khỏe hơn và hứa để họa mi tự do đến rồi đi tùy thích."]
+  ["In China, as you probably know, the emperor is Chinese, and everyone around him is Chinese too.","Ở Trung Hoa, như bạn có lẽ đã biết, hoàng đế là người Trung Hoa, và mọi người quanh ngài cũng là người Trung Hoa."],
+  ["His palace was the most splendid in the world, made entirely of fine porcelain, so fragile that you had to be careful not to touch anything.","Cung điện của ngài lộng lẫy nhất thế gian, làm hoàn toàn bằng sứ tinh xảo, mỏng manh đến mức phải cẩn thận để không chạm vào thứ gì."],
+  ["In the garden grew the most wonderful flowers, and silver bells were tied to the finest of them so that nobody could walk past without noticing.","Trong vườn mọc những bông hoa kỳ diệu nhất, và những chiếc chuông bạc được buộc vào những bông đẹp nhất để không ai có thể đi ngang qua mà không để ý."],
+  ["The garden stretched so far that even the gardener did not know where it ended.","Khu vườn trải dài đến mức ngay cả người làm vườn cũng không biết nó kết thúc ở đâu."],
+  ["Beyond it lay a lovely forest that went right down to the deep blue sea.","Bên kia khu vườn là một khu rừng xinh đẹp trải dài xuống tận biển xanh thẳm."],
+  ["In that forest lived a nightingale whose song was so beautiful that even a poor, busy fisherman stopped his work to listen.","Trong khu rừng ấy có một chú chim họa mi với tiếng hót đẹp đến mức ngay cả người đánh cá nghèo bận rộn cũng dừng tay để lắng nghe."],
+  ["Travellers from every country came to admire the emperor's city, but when they heard the nightingale, they all said, \"That is the best of all!\"","Du khách từ khắp nơi đến chiêm ngưỡng kinh thành của hoàng đế, nhưng khi nghe tiếng họa mi, họ đều nói: \"Đó mới là điều tuyệt nhất!\""],
+  ["The travellers wrote books about it, and one of these books finally reached the emperor himself.","Du khách viết sách về nó, và một trong những cuốn sách ấy cuối cùng đã đến tay chính hoàng đế."],
+  ["\"What is this?\" he cried. \"There is a nightingale in my own garden, and I have never heard of it?\"","\"Chuyện gì thế này?\" ngài kêu lên. \"Có một con họa mi ngay trong vườn của ta, mà ta chưa từng nghe nói đến?\""],
+  ["He ordered his chief courtier to bring the bird to the palace that very evening.","Ngài ra lệnh cho viên quan đứng đầu phải mang con chim đến cung điện ngay tối hôm đó."],
+  ["Nobody at court had ever heard of it, until a little girl who worked in the kitchen said she knew the nightingale well.","Không ai trong triều từng nghe nói đến nó, cho đến khi một cô bé làm việc trong bếp nói rằng cô biết rõ chú họa mi."],
+  ["Half the court followed her into the forest.","Một nửa triều đình đi theo cô vào rừng."],
+  ["When a cow began to moo, a courtier cried, \"There it is! What a powerful voice for such a small creature!\"","Khi một con bò bắt đầu rống, một viên quan kêu lên: \"Nó đây rồi! Giọng hay mạnh mẽ làm sao với một sinh vật nhỏ bé như vậy!\""],
+  ["\"No, that's a cow,\" said the little girl, and she had to explain the same thing about some frogs.","\"Không, đó là con bò,\" cô bé nói, rồi cô lại phải giải thích y như vậy về mấy con ếch."],
+  ["At last she pointed to a little grey bird on a branch. \"That's it!\"","Cuối cùng cô chỉ vào một chú chim xám nhỏ trên cành cây. \"Nó đấy!\""],
+  ["\"Is it possible? It looks so plain,\" said the courtier. \"It must have lost its colour from seeing so many important people.\"","\"Có thể nào? Trông nó tầm thường quá,\" viên quan nói. \"Hẳn nó đã bạc màu vì gặp quá nhiều người quan trọng.\""],
+  ["That evening, the whole palace was polished and decorated, and the little bird sat on a golden perch in the great hall.","Tối hôm đó, cả cung điện được lau chùi bóng loáng và trang hoàng, còn chú chim nhỏ đậu trên một chiếc cành vàng giữa đại sảnh."],
+  ["The nightingale sang so beautifully that tears came into the emperor's eyes and rolled down his cheeks.","Chú họa mi hót hay đến mức nước mắt dâng lên trong mắt hoàng đế và lăn dài trên má ngài."],
+  ["He wanted to give it his golden slipper to wear around its neck, but the bird said it had been rewarded enough.","Ngài muốn tặng nó chiếc dép vàng để đeo quanh cổ, nhưng chú chim nói rằng nó đã được ban thưởng đủ rồi."],
+  ["\"I have seen tears in the emperor's eyes, and that is the greatest treasure for me.\"","\"Tôi đã thấy nước mắt trong mắt hoàng đế, và đó là báu vật lớn nhất đối với tôi.\""],
+  ["From then on, the nightingale had to stay at court in its own cage.","Từ đó trở đi, chú họa mi phải ở lại triều đình trong chiếc lồng riêng của nó."],
+  ["Twice a day and once at night it was allowed to fly out, but twelve servants held silk ribbons tied to its leg.","Mỗi ngày hai lần và một lần vào ban đêm nó được bay ra ngoài, nhưng mười hai người hầu giữ những sợi ruy băng lụa buộc vào chân nó."],
+  ["There was no pleasure at all in flying like that.","Bay như thế chẳng có chút niềm vui nào."],
+  ["One day a large parcel arrived, a present from the emperor of Japan.","Một ngày nọ, một gói quà lớn được gửi đến, đó là quà của hoàng đế Nhật Bản."],
+  ["Inside lay a mechanical nightingale covered in diamonds, rubies and sapphires.","Bên trong là một chú họa mi máy được nạm đầy kim cương, hồng ngọc và lam ngọc."],
+  ["When it was wound up, it could sing one of the real bird's songs, while its tail moved up and down and glittered with silver and gold.","Khi được lên dây cót, nó có thể hót một trong những bài hát của chú chim thật, trong khi cái đuôi nhấp nhô và lấp lánh ánh vàng bạc."],
+  ["Everybody was delighted with it, and it had to sing the same tune thirty-three times without becoming tired.","Ai cũng mê mẩn nó, và nó phải hót đi hót lại cùng một giai điệu ba mươi ba lần mà không hề biết mệt."],
+  ["When they turned to ask the real nightingale to sing, they discovered that it had flown out of an open window back to the forest.","Khi họ quay sang yêu cầu chú họa mi thật hót, họ mới phát hiện ra nó đã bay qua một ô cửa sổ mở để về rừng."],
+  ["\"What an ungrateful creature!\" said the courtiers, and the real bird was banished from the empire.","\"Đồ vô ơn!\" các quan nói, và chú chim thật bị trục xuất khỏi đế quốc."],
+  ["The music master praised the artificial bird, explaining that with it you always knew exactly what would come next.","Viên nhạc trưởng ca ngợi chú chim nhân tạo, giải thích rằng với nó, người ta luôn biết chính xác điều gì sẽ đến tiếp theo."],
+  ["But a year later, as it was singing one evening, something inside it went \"whirr\", the springs broke, and the music stopped.","Nhưng một năm sau, vào một buổi tối khi nó đang hót, có cái gì đó bên trong kêu \"rè rè\", lò xo gãy, và tiếng nhạc tắt lịm."],
+  ["The watchmaker managed to repair it, but from then on it could only be played once a year.","Người thợ đồng hồ đã sửa được nó, nhưng từ đó trở đi nó chỉ được cho hót mỗi năm một lần."],
+  ["Five years later, the emperor fell so ill that everyone believed he would die.","Năm năm sau, hoàng đế lâm bệnh nặng đến mức ai cũng tin rằng ngài sẽ băng hà."],
+  ["A new emperor had already been chosen, and the courtiers hurried off to greet him.","Một vị hoàng đế mới đã được chọn, và các quan vội vã đi chào đón người đó."],
+  ["The old emperor lay cold and pale in his magnificent bed, alone.","Vị hoàng đế già nằm lạnh lẽo và nhợt nhạt trên chiếc giường lộng lẫy, một mình."],
+  ["He could hardly breathe, because Death was sitting on his chest, wearing his golden crown and holding his sword.","Ngài gần như không thở nổi, vì Thần Chết đang ngồi trên ngực ngài, đội vương miện vàng và cầm thanh gươm của ngài."],
+  ["From the folds of the curtains, strange faces looked at him; they were all the good and bad things he had done in his life.","Từ những nếp gấp của rèm, những gương mặt kỳ lạ nhìn ngài; đó là tất cả những điều tốt và xấu ngài đã làm trong đời."],
+  ["\"Music! Music!\" cried the emperor. \"Sing, little golden bird, sing!\"","\"Nhạc đi! Nhạc đi!\" hoàng đế kêu lên. \"Hót đi, chú chim vàng nhỏ, hót đi!\""],
+  ["But the mechanical bird was silent, for there was nobody to wind it up.","Nhưng chú chim máy vẫn im lặng, vì chẳng có ai lên dây cót cho nó."],
+  ["Suddenly the most beautiful song came through the window: the real nightingale had heard of the emperor's illness and had come to bring him comfort and hope.","Bỗng tiếng hót đẹp nhất vọng vào qua cửa sổ: chú họa mi thật đã nghe tin hoàng đế lâm bệnh và đến để mang lại cho ngài sự an ủi và hy vọng."],
+  ["As it sang, the faces grew paler and the emperor's blood flowed faster.","Khi nó hót, những gương mặt nhạt dần và máu trong người hoàng đế chảy nhanh hơn."],
+  ["Even Death listened and said, \"Go on, little nightingale, go on!\"","Ngay cả Thần Chết cũng lắng nghe và nói: \"Hót tiếp đi, họa mi nhỏ, hót tiếp đi!\""],
+  ["The bird agreed to sing only if Death gave back the crown, then the sword, then the banner.","Chú chim chỉ đồng ý hót tiếp nếu Thần Chết trả lại vương miện, rồi thanh gươm, rồi lá cờ."],
+  ["It sang of the quiet churchyard where white roses grow, until Death longed for his own garden and floated out of the window like a cold mist.","Nó hót về nghĩa trang yên tĩnh nơi những bông hồng trắng mọc, cho đến khi Thần Chết nhớ khu vườn của mình và bay ra ngoài cửa sổ như một làn sương lạnh."],
+  ["\"Thank you, heavenly little bird,\" said the emperor. \"I banished you, and yet you have saved my life.\"","\"Cảm ơn ngươi, chú chim nhỏ thiêng liêng,\" hoàng đế nói. \"Ta đã trục xuất ngươi, vậy mà ngươi lại cứu mạng ta.\""],
+  ["\"I cannot live in a palace,\" said the nightingale, \"but let me come when I wish.\"","\"Tôi không thể sống trong cung điện,\" chú họa mi nói, \"nhưng hãy để tôi đến khi tôi muốn.\""],
+  ["\"I will sing to you about the good and the evil that are hidden around you.\"","\"Tôi sẽ hót cho ngài nghe về những điều tốt và xấu đang ẩn giấu quanh ngài.\""],
+  ["\"Only promise me one thing: tell no one that you have a little bird who tells you everything.\"","\"Chỉ xin ngài hứa với tôi một điều: đừng nói với ai rằng ngài có một chú chim nhỏ kể cho ngài nghe mọi chuyện.\""],
+  ["The next morning, the servants came in to look at their dead emperor, and there they stood, astonished.","Sáng hôm sau, những người hầu bước vào để nhìn hoàng đế đã băng hà của mình, và họ đứng sững sờ."],
+  ["\"Good morning!\" said the emperor.","\"Chào buổi sáng!\" hoàng đế nói."]
 ];
-const focusWords = 'brown nightingale tears eyes received felt pleased'.split(' ');
-const grammar = [["Khả năng trong quá khứ","could + động từ nguyên mẫu","Sau “could”, động từ giữ nguyên dạng, không thêm “to” hay đuôi -s.",3],["Mốc kết thúc","until + mốc thời gian hoặc mệnh đề","“Until” đánh dấu thời điểm hành động hoặc trạng thái kéo dài đến.",4]];
+const focusWords = ["music","courtier","chinese","court","garden","nightingale","sing","real","travellers","books"];
+const grammar = [
+  ["Động từ khuyết thiếu","can / could / would / should / must / may / might + động từ nguyên mẫu","Sau động từ khuyết thiếu, động từ chính giữ nguyên dạng. Hãy tìm hành động mà nhân vật có thể, nên hoặc phải làm.",32],
+  ["Phủ định ở quá khứ","did not / didn’t + động từ nguyên mẫu","Did đã mang nghĩa quá khứ nên động từ chính không chia thêm lần nữa.",3]
+];
 const questions = [
-  ["What helped the sick emperor?",["The real bird singing","A golden cage","A new bed"],0,6],
-  ["Trong truyện, “brown” có nghĩa gì?",["nước mắt","đã nhận được","màu nâu"],2,1],
-  ["Điền từ còn thiếu: A girl from the kitchen led him to a small brown ___.",["tears","nightingale","eyes"],1,1]
+  ["What did the bird promise to sing about?",["The weather","Good and evil","The emperor’s clothes"],1,46],
+  ["“music” có nghĩa là gì?",["cận thần","thuộc Trung Quốc","âm nhạc"],2,29],
+  ["Điền từ theo đúng lời truyện. Half the ___ followed her into the forest.",["court","music","courtier"],0,11],
+  ["Sự việc nào xảy ra trước trong truyện?",["From then on, the nightingale had to stay at court in its own cage.","The old emperor lay cold and pale in his magnificent bed, alone.","At last she pointed to a little grey bird on a branch. \"That's it!\""],2,14]
 ];

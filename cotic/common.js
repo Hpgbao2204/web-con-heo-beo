@@ -23,6 +23,8 @@ const slug=document.body.dataset.story;
 const book=catalog.find(b=>b.slug===slug);
 const base=slug?'../':'./';
 const pathTo=b=>base+b.slug+'/'+(location.protocol==='file:'?'index.html':'');
+// The full texts use different paragraph numbers and quizzes than the short versions.
+const progressKey=b=>'heo.cotic.'+b.slug+(b.edition?'.'+b.edition:'');
 const cover=b=>b.image?'background-image:url('+base+b.image+');background-size:cover':'background-position:'+(b.tile%3)*50+'% '+Math.floor(b.tile/3)*100+'%';
 document.body.insertAdjacentHTML('afterbegin',`<header><div class="wrap row">
 <a class="brand" aria-label="Về trang chủ – Hôm nay học gì nhỉ?" href="${base}../${location.protocol==='file:'?'index.html':''}"><svg viewBox="0 0 54 48" width="47" aria-hidden="true">

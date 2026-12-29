@@ -8,11 +8,13 @@ $format = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000, 16, 
 $null = New-Item -ItemType Directory -Path words -Force
 try {
   $all = foreach ($story in Get-ChildItem -Path '.\*\story.js') {
+    # Audio and cues for the MP3 editions are published together.
+    if (Test-Path -LiteralPath (Join-Path $story.DirectoryName 'story.mp3')) { continue }
     $source = Get-Content -LiteralPath $story.FullName -Raw -Encoding UTF8
     $data = [regex]::Match($source, '(?s)const sentences = (\[.*?\]);').Groups[1].Value
-    $lines = foreach ($s in (ConvertFrom-Json $data)) { $s[0] -replace '[\u201c\u201d]', '' }
+    $lines = foreach ($s in (ConvertFrom-Json $data)) { $s[0] -replace '[-"\u2014\u201c\u201d]', ' ' }
     $scriptText = $lines -join [Environment]::NewLine
-    $words = [regex]::Matches($scriptText, '[a-zA-Z]+')
+    $words = [regex]::Matches($scriptText, "[a-zA-Z]+(?:'[a-zA-Z]+)?")
     $folder = $story.DirectoryName
     $voice.SetOutputToWaveFile((Join-Path $folder 'story.wav'), $format)
     $null = Register-ObjectEvent $voice SpeakProgress -SourceIdentifier BookProgress
