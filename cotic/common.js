@@ -25,7 +25,7 @@ const base=slug?'../':'./';
 const pathTo=b=>base+b.slug+'/'+(location.protocol==='file:'?'index.html':'');
 const cover=b=>b.image?'background-image:url('+base+b.image+');background-size:cover':'background-position:'+(b.tile%3)*50+'% '+Math.floor(b.tile/3)*100+'%';
 document.body.insertAdjacentHTML('afterbegin',`<header><div class="wrap row">
-<a class="brand" href="${base}index.html"><svg viewBox="0 0 54 48" width="47" aria-hidden="true">
+<a class="brand" aria-label="Về trang chủ – Hôm nay học gì nhỉ?" href="${base}../${location.protocol==='file:'?'index.html':''}"><svg viewBox="0 0 54 48" width="47" aria-hidden="true">
 <g stroke="#b33e6b" stroke-width="2.2" fill="#ffadbf" stroke-linejoin="round">
 <path d="M6 23Q-1-5 17 8L23 14M48 23Q55-5 37 8L31 14"/>
 <path d="M5 26C5 1 49 1 49 26Q50 43 27 43T5 26Z" fill="#ffccda"/>
