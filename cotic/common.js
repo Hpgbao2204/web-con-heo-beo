@@ -33,7 +33,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header><div class="wrap row">
 <path d="M5 26C5 1 49 1 49 26Q50 43 27 43T5 26Z" fill="#ffccda"/>
 <ellipse cx="27" cy="31" rx="10" ry="7" fill="#ff9db9"/></g>
 <g fill="#692b48"><circle cx="18" cy="22" r="2.3"/><circle cx="36" cy="22" r="2.3"/><ellipse cx="23.5" cy="31" rx="1.4" ry="2.4"/><ellipse cx="30.5" cy="31" rx="1.4" ry="2.4"/></g>
-<path d="M11 28h3m26 0h3" stroke="#ff82a6" stroke-width="4" stroke-linecap="round"/></svg>Heo đọc truyện</a>
+<path d="M11 28h3m26 0h3" stroke="#ff82a6" stroke-width="4" stroke-linecap="round"/></svg>${document.body.dataset.brand||'Heo đọc truyện'}</a>
 <div class="row actions"><button id="size" aria-label="Đổi cỡ chữ" title="Đổi cỡ chữ">Aa</button><button id="due" class="chip" hidden></button><button id="notes" class="pill" data-icon="bookmark">Sổ từ <b id="count">0</b></button></div>
 </div></header>
 
@@ -51,7 +51,9 @@ function icons(){
 icons();
 $('#size').hidden=!book;
 const popup=$('#popup'), sounds=$('#sounds');
-const storageKey='heo.cotic.words.1';
+const storageKey=document.body.dataset.notebook||'heo.cotic.words.1';
+// A lesson can use distinct keys for two senses of the same written word.
+const wordLabel=w=>dictionary[w]?.[4] || (w==='i'?'I':w);
 function read(key){
  try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}
 }
@@ -77,10 +79,10 @@ function updateNotes(){
 }
 function speakWord(w){
  pauseStory();
- sounds.src=base+'words/'+w+'.wav';
+ sounds.src=dictionary[w]?.[5] || base+'words/'+w+'.wav';
  sounds.play().catch(e=>{if(e.name!=='AbortError')message('Không mở được âm thanh của từ này.')});
 }
-function soundButton(w){return '<button class="icon" aria-label="Nghe '+w+'" data-sound="'+w+'">'+icon('sound')+'</button>'}
+function soundButton(w){return '<button class="icon" aria-label="Nghe '+wordLabel(w)+'" data-sound="'+w+'">'+icon('sound')+'</button>'}
 function saveButton(w){return '<button data-save="'+w+'" class="chip">'+(notebookData[w]?'Đã lưu ✓':'Lưu từ')+'</button>'}
 function showDialog(title,body){
  popup.innerHTML='<div class="row"><h2 id="heading">'+title+'</h2><button class="icon" aria-label="Đóng" data-close>'+icon('close')+'</button></div>'+body;
@@ -92,16 +94,16 @@ function wordDetails(w){
  const [ipa,type,meaning,example]=dictionary[w];
  return `<div class="phonetics">/${ipa}/ ${soundButton(w)} <small>${type}</small></div>
  <p class="meaning">${meaning}</p><small>Ví dụ</small>
- <p class="example" lang="en">${example.replace(new RegExp('\\b'+w+'\\b','i'),'<b>$&</b>')}</p>`;
+ <p class="example" lang="en">${example.replace(new RegExp('\\b'+wordLabel(w)+'\\b','i'),'<b>$&</b>')}</p>`;
 }
 function wordInfo(w){
- showDialog(w==='i'?'I':w,wordDetails(w)+'<div class="row">'+saveButton(w)+'<button class="chip" data-notes>Sổ từ →</button></div>');
+ showDialog(wordLabel(w),wordDetails(w)+'<div class="row">'+saveButton(w)+'<button class="chip" data-notes>Sổ từ →</button></div>');
  speakWord(w);
 }
 const quick=$('#quick');
 function quickLookup(button,w){
  if(!quick.showPopover){wordInfo(w);return}
- quick.innerHTML=`<div class="row"><h2>${w==='i'?'I':w}</h2>
+ quick.innerHTML=`<div class="row"><h2>${wordLabel(w)}</h2>
  <button class="icon" aria-label="Đóng" popovertarget="quick" popovertargetaction="hide">${icon('close')}</button></div>
  ${wordDetails(w)}${saveButton(w)}`;
  quick.showPopover();
@@ -130,9 +132,9 @@ function notebook(){
  ${due?'<button class="primary" data-review="due">Ôn '+due+' từ đến hạn</button>':''}
  ${list.length?'<button class="chip" data-review="all">Ôn tất cả</button>':''}
  <button class="chip" data-remind>Nhắc hằng ngày</button></div>
- ${list.map(w=>`<div class="row savedRow"><button data-entry="${w}">${w}</button>
+ ${list.map(w=>`<div class="row savedRow"><button data-entry="${w}">${wordLabel(w)}${dictionary[w]?.[6]||''}</button>
  <small>${notebookData[w].due<=Date.now()?'Đến hạn':dateText(notebookData[w].due)}</small>
- <button class="icon" title="Bỏ lưu" aria-label="Bỏ lưu ${w}" data-remove="${w}">${icon('close')}</button></div>`).join('')||'<p class="hint">Chạm vào từ trong truyện rồi chọn “Lưu từ”.</p>'}`);
+ <button class="icon" title="Bỏ lưu" aria-label="Bỏ lưu ${wordLabel(w)}" data-remove="${w}">${icon('close')}</button></div>`).join('')||'<p class="hint">Chạm vào từ trong truyện rồi chọn “Lưu từ”.</p>'}`);
 }
 let queue=[],card=0;
 function flash(reveal=false){
@@ -143,7 +145,7 @@ function flash(reveal=false){
   return;
  }
  showDialog('Ôn từ · '+(card+1)+' / '+queue.length,`
- <h3 class="flash">${w} ${soundButton(w)}</h3>
+ <h3 class="flash">${wordLabel(w)} ${soundButton(w)}</h3>
  ${reveal?wordDetails(w)+'<div class="row"><button class="chip" data-recall="0">Chưa nhớ</button><button class="primary" data-recall="1">Đã nhớ</button></div>':'<button class="primary" data-reveal>Xem nghĩa</button>'}`);
 }
 function grade(ok){

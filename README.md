@@ -1,6 +1,6 @@
 # Web con heo béo
 
-[Trang chủ](https://hpgbao2204.github.io/web-con-heo-beo/) · [Heo học IELTS](https://hpgbao2204.github.io/web-con-heo-beo/hoc-ielts/) · [Góc cổ tích](https://hpgbao2204.github.io/web-con-heo-beo/cotic/)
+[Trang chủ](https://hpgbao2204.github.io/web-con-heo-beo/) · [Heo học IELTS](https://hpgbao2204.github.io/web-con-heo-beo/hoc-ielts/) · [Góc cổ tích](https://hpgbao2204.github.io/web-con-heo-beo/cotic/) · [Heo học từ vựng](https://hpgbao2204.github.io/web-con-heo-beo/tu-vung/)
 
 ## Thêm tính năng
 
