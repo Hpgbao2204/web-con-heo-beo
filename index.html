@@ -33,7 +33,7 @@
       border: 1px solid #ffd6e1;
     }
     .notebook:hover { background: #ffe4ed; }
-    main { margin: 0 auto; width: min(966px, 92%); padding: clamp(36px, 8vh, 92px) 0 52px; }
+    main { margin: 0 auto; width: min(1152px, 92%); padding: clamp(36px, 8vh, 92px) 0 52px; }
     h1 {
       font-size: clamp(32px, 4.4vw, 48px);
       line-height: 1.23;
@@ -44,7 +44,8 @@
     }
     h1 span { position: relative; color: var(--pink); white-space: nowrap; }
     h1 svg { position: absolute; width: 95%; left: 1%; top: 94%; }
-    nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px, 2.5vw, 30px); }
+    nav { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(16px, 2vw, 26px); }
+    .card.vocab { --accent: #237869; --tint: #e1f8f1; --line: #bae7dd; }
     .card {
       --accent: #cd3767;
       --tint: #fff0f4;
@@ -81,6 +82,12 @@
       .label { padding: 13px 18px 16px; }
       h2 { font-size: 23px; }
       p { font-size: 14px; }
+    }
+    @media (min-width:701px) and (max-width:1050px) {
+      .label { padding: 16px 13px; gap: 4px; }
+      .arrow { width: 32px; height: 32px; }
+      h2 { font-size: clamp(17px,2.25vw,22px); }
+      p { font-size: 13px; }
     }
     @media (max-width:700px) {
       main { max-width: 440px; padding: 26px 0 36px; }
@@ -137,7 +144,14 @@
       <a class="card stories" href="./cotic/">
         <img src="./home/stories.svg" width="480" height="250" alt="">
         <div class="label">
-          <div><h2>Góc cổ tích</h2><p>Nghe và đọc truyện song ngữ Anh – Việt.</p></div>
+          <div><h2>Góc cổ tích</h2><p>Nghe và đọc truyện Anh – Việt.</p></div>
+          <span class="arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="card vocab" href="./tu-vung/">
+        <img src="./home/vocab.svg" width="480" height="250" alt="">
+        <div class="label">
+          <div><h2>Heo học từ vựng</h2><p>Đọc truyện, nối nghĩa và luyện chép từ.</p></div>
           <span class="arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
         </div>
       </a>
