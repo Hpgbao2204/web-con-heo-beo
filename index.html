@@ -157,5 +157,17 @@
       </a>
     </nav>
   </main>
+  <script>
+    // A local file URL opens a directory listing unless it includes index.html.
+    if (location.protocol === 'file:') {
+      for (const link of document.querySelectorAll('a[href]')) {
+        const url = new URL(link.href);
+        if (url.pathname.endsWith('/')) {
+          url.pathname += 'index.html';
+          link.href = url.href;
+        }
+      }
+    }
+  </script>
 </body>
 </html>
