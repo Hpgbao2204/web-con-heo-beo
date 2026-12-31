@@ -44,7 +44,8 @@
     }
     h1 span { position: relative; color: var(--pink); white-space: nowrap; }
     h1 svg { position: absolute; width: 95%; left: 1%; top: 94%; }
-    nav { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(16px, 2vw, 26px); }
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px, 2vw, 26px); }
+    .card.hsk { --accent: #b23e3c; --tint: #fff2dc; --line: #ffd0b8; }
     .card.vocab { --accent: #237869; --tint: #e1f8f1; --line: #bae7dd; }
     .card {
       --accent: #cd3767;
@@ -104,7 +105,22 @@
       h2 { font-size: 22px; }
       p { font-size: 13px; margin-top: 1px; }
     }
-      .syncBox {margin: 24px auto 0; max-width: 550px; text-align: center; line-height: 1.5;}
+    @media (min-width: 701px) and (max-width: 1199px) {
+      main { max-width: 880px; padding-top: 30px; }
+      h1 { margin-bottom: 34px; }
+      .label { padding: 13px 17px; }
+      h2 { font-size: 22px; }
+    }
+    @media (min-width: 1200px) {
+      .bar, main { max-width: 1390px; width: 94%; }
+      nav { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.4vw; }
+      .label { padding: 19px 5%; gap: 5px; }
+      h2 { font-size: clamp(19px,1.56vw,23px); }
+      .label p { font-size: clamp(13px,1vw,15px); text-wrap: balance; }
+      .arrow { width: 34px; height: 34px; }
+      .arrow svg { width: 19px; }
+    }
+    .syncBox {margin: 24px auto 0; max-width: 550px; text-align: center; line-height: 1.5;}
     #heoSync {border: 1px solid #f8dfe6; background:white; border-radius: 20px; padding: 12px 18px;}
     #heoSync summary {color:#aa2053; font-weight:750; cursor:pointer;}
     #heoSync p, #heoSync form {text-align:left; font-size:15px;}
@@ -161,8 +177,15 @@
       <a class="card vocab" href="./tu-vung/">
         <img src="./home/vocab.svg" width="480" height="250" alt="">
         <div class="label">
-          <div><h2>Heo học từ vựng</h2><p>Đọc truyện, nối nghĩa và luyện chép từ.</p></div>
+          <div><h2>Heo học từ vựng</h2><p>Đọc truyện, nối nghĩa và luyện chép.</p></div>
           <span class="arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="card hsk" href="./hsk1/">
+        <img src="./home/hsk1.svg" width="480" height="250" alt="">
+        <div class="label">
+          <div><h2>Tiếng Trung HSK1 2.0</h2><p>Học 15 bài, ôn thẻ và thi thử.</p></div>
+          <span class="arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
         </div>
       </a>
     </nav>

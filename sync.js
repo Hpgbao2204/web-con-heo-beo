@@ -3,14 +3,14 @@
 'use strict';
 const panel=document.querySelector('#heoSync');
 if(location.protocol!=='https:' && location.hostname!=='localhost'){
-  if(panel)panel.textContent='Để đồng bộ, hãy mở trang GitHub Pages bằng trình duyệt đã dùng để học.';
+  if(panel)panel.innerHTML='<summary>Đồng bộ tiến độ</summary><p>Để đồng bộ, hãy mở <a href="https://hpgbao2204.github.io/web-con-heo-beo/#heoSync">trang GitHub Pages</a> bằng trình duyệt đã dùng để học.</p>';
   return;
 }
 const session='heo.sync.v1', backup='heo.backup.v1', last='heo.resume';
 const root=new URL('.',document.currentScript.src);
 const route=()=>location.pathname.slice(root.pathname.length)+location.search+location.hash;
-const validRoute=r=>typeof r==='string' && /^(hoc-ielts\/|tu-vung\/(?:\?truyen=\d+)?|cotic\/[a-z0-9-]+\/)(?:#[^<>]*)?$/.test(r);
-const allowed=k=>k==='heo-ielts-ch1'||k===last||/^heo\.(cotic|tuvung)\.[a-z0-9.-]+$/i.test(k);
+const validRoute=r=>typeof r==='string' && /^(hsk1\/|hoc-ielts\/|tu-vung\/(?:\?truyen=\d+)?|cotic\/[a-z0-9-]+\/)(?:#[^<>]*)?$/.test(r);
+const allowed=k=>k==='vivu.hsk1.v2'||k==='heo-ielts-ch1'||k===last||/^heo\.(cotic|tuvung)\.[a-z0-9.-]+$/i.test(k);
 const json=JSON.stringify;
 const object=x=>x!==null && typeof x==='object' && !Array.isArray(x);
 function snapshot(){
@@ -165,7 +165,8 @@ try{
     const local=snapshot();
     panel.querySelector('p').textContent='Máy này có '+Object.keys(local['heo-ielts-ch1']?.done||{}).length+
       ' bài IELTS hoàn thành, '+Object.keys(local).filter(k=>k.startsWith('heo.cotic.')&&local[k].total).length+
-      ' truyện đã đọc và '+Object.keys(local).filter(k=>k.startsWith('heo.tuvung.lesson.')).length+' bài từ vựng.';
+      ' truyện đã đọc và '+Object.keys(local).filter(k=>k.startsWith('heo.tuvung.lesson.')).length+' bài từ vựng. HSK1 đã xong '+
+      Object.values(local['vivu.hsk1.v2']?.steps||{}).filter(Boolean).length+'/75 phần.';
     panel.querySelector('form').hidden=!!account;
     panel.querySelector('#renew').onclick=()=>{
       panel.querySelector('form').hidden=false;

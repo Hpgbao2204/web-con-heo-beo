@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" stroke="#653b47" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs>
+  <g id="shine" fill="#ffdf72" stroke-width="2.5"><path d="M0-15Q1-2 11 0Q2 2 0 15Q-2 2-11 0Q-1-2 0-15Z"/></g>
+  <path id="ear" d="M-76-2Q-100-68-40-35L-22-20" fill="#ffa6ad"/>
+  <g id="pig">
+    <use href="#ear"/><use href="#ear" transform="scale(-1 1)"/>
+    <path d="M-70-7Q-84-45-52-26M70-7Q84-45 52-26" fill="#ef7d90" stroke="none"/>
+    <path d="M-85 34Q-83-35-4-35Q70-38 84 27C97 84 48 88 0 88C-53 88-91 80-85 34Z" fill="#ffbdc3"/>
+    <path d="M-82 27Q-76-32 0-33Q62-34 79 22Q82 70 4 73Q-69 78-82 27Z" fill="#ffced0" stroke="none"/>
+    <g stroke="none" fill="#fb8e9d"><ellipse cx="-53" cy="45" rx="15" ry="9"/><ellipse cx="53" cy="45" rx="15" ry="9"/></g>
+    <path d="M-58 42l-2 4m10-4-2 4m101-4-2 4m11-4-2 4" stroke="#ffe6db" stroke-width="2"/>
+    <g fill="#482e3c" stroke="none">
+      <ellipse cx="-33" cy="28" rx="5.5" ry="8"/><ellipse cx="33" cy="28" rx="5.5" ry="8"/>
+      <circle cx="-35" cy="25" r="1.9" fill="#fff"/><circle cx="31" cy="25" r="1.9" fill="#fff"/>
+    </g>
+    <path d="M-8 63Q0 73 8 63"/>
+    <ellipse cy="42" rx="22" ry="15" fill="#ff98a9"/>
+    <path d="M-8 40v5m16-5v5" stroke-width="5"/>
+  </g>
+  <g id="lantern" stroke-width="3">
+    <path d="M0-76V65m-5-15v20m10-20v20" stroke="#be4553"/>
+    <rect x="-14" y="-38" width="28" height="77" rx="4" fill="#ffce62"/>
+    <rect x="-34" y="-30" width="68" height="61" rx="27" fill="#ef5761"/>
+    <ellipse rx="18" ry="30" fill="#ff7971"/>
+    <path d="M-24-12q-4 5-4 13" stroke="#ffccc0" stroke-width="5"/>
+    <circle cy="44" r="5" fill="#ffcc5c"/>
+  </g>
+</defs>
+<rect width="480" height="250" fill="#ffe4bb" stroke="none"/>
+<circle cx="230" cy="153" r="137" fill="#ffb78d" stroke="none"/>
+<g stroke="#fff7de" stroke-width="9">
+  <path d="M-12 101h80a12 12 0 1 0-12-12m-6 25h57a8 8 0 1 0-8-8M333 45h53a9 9 0 1 0-9-9m-28 22h32"/>
+</g>
+<path d="M0 180Q60 114 134 164T283 158T480 127V250H0Z" fill="#f29889" stroke="none"/>
+<use href="#lantern" transform="translate(53 36) scale(.8)"/>
+<use href="#lantern" transform="translate(425 57)"/>
+<g transform="translate(231 68)">
+  <rect x="-78" y="60" width="156" height="103" rx="54" fill="#f85962"/>
+  <path d="M-45 83L14 131L44 83M14 131V157" stroke="#ffda72" stroke-width="9"/>
+  <use href="#pig"/>
+  <path d="M-72-12Q-52-56 0-51T72-12Q0-30-72-12Z" fill="#ea475a"/>
+  <path d="M-74-15Q0-35 74-15L75-3Q0-20-75-3Z" fill="#643549"/>
+  <circle cy="-53" r="9" fill="#ffcf62"/>
+  <circle cy="-18" r="8" fill="#ffcf62"/>
+</g>
+<path d="M-5 179H485V260H-5Z" fill="#ee9f65"/>
+<ellipse cx="231" cy="223" rx="190" ry="17" fill="#cc7352" stroke="none" opacity=".52"/>
+<path d="M123 162H346L373 229H95Z" fill="#fffbed"/>
+<g fill="#ffd064">
+  <rect width="18" height="86" rx="8" transform="translate(120 151) rotate(22)"/>
+  <rect width="18" height="86" rx="8" transform="translate(328 158) rotate(-22)"/>
+</g>
+<g stroke-width="2" stroke="#efb7aa" stroke-dasharray="5 4">
+  <path d="M201 168V222M268 168V222M156 196H310M234 166V225"/>
+</g>
+<!-- The greeting 你好 on the practice scroll. -->
+<g stroke-width="4.4" stroke="#583849">
+  <path d="M190 174Q185 185 175 193M183 187L182 217M203 175L194 189M200 182L222 181L218 189M208 187L207 216L201 213M198 195L191 207M216 195L223 206"/>
+  <path d="M255 174L245 202L263 211M244 188L263 186Q261 205 245 217M269 179L286 178L277 188Q284 198 279 216L273 214M266 197L292 194"/>
+</g>
+<g transform="translate(141 153) rotate(-26)">
+  <rect x="-7" y="-79" width="14" height="103" rx="6" fill="#ffc651"/>
+  <path d="M-7 17H7V30H-7Z" fill="#674052"/>
+  <path d="M-6 30Q-15 46 3 58Q0 49 7 40L6 30Z" fill="#513548"/>
+</g>
+<ellipse cx="145" cy="153" rx="23" ry="19" fill="#ffced0"/>
+<ellipse cx="314" cy="161" rx="23" ry="17" fill="#ffced0"/>
+<path d="M400 190V168L410 162H430L440 168V190Q420 198 400 190Z" fill="#624255"/>
+<ellipse cx="420" cy="165" rx="17" ry="6" fill="#422639"/>
+<use href="#shine" transform="translate(112 52)"/>
+<use href="#shine" transform="translate(359 98)"/>
+<use href="#shine" transform="translate(66 144) scale(.75)"/>
+</svg>
