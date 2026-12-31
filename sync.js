@@ -1,4 +1,4 @@
-// One private GitHub file, shared by the three study sections on this origin.
+// One private GitHub file, shared by the study sections on this origin.
 (()=>{
 'use strict';
 const panel=document.querySelector('#heoSync');
@@ -9,8 +9,8 @@ if(location.protocol!=='https:' && location.hostname!=='localhost'){
 const session='heo.sync.v1', backup='heo.backup.v1', last='heo.resume';
 const root=new URL('.',document.currentScript.src);
 const route=()=>location.pathname.slice(root.pathname.length)+location.search+location.hash;
-const validRoute=r=>typeof r==='string' && /^(hsk[12]\/|hoc-ielts\/|tu-vung\/(?:\?truyen=\d+)?|cotic\/[a-z0-9-]+\/)(?:#[^<>]*)?$/.test(r);
-const allowed=k=>k==='vivu.hsk1.v2'||k==='vivu.hsk2.3'||k==='heo-ielts-ch1'||k===last||/^heo\.(cotic|tuvung)\.[a-z0-9.-]+$/i.test(k);
+const validRoute=r=>typeof r==='string' && /^(grammar\/|hsk[12]\/|hoc-ielts\/|tu-vung\/(?:\?truyen=\d+)?|cotic\/[a-z0-9-]+\/)(?:#[^<>]*)?$/.test(r);
+const allowed=k=>k==='heo.grammar.essential'||k==='vivu.hsk1.v2'||k==='vivu.hsk2.3'||k==='heo-ielts-ch1'||k===last||/^heo\.(cotic|tuvung)\.[a-z0-9.-]+$/i.test(k);
 const json=JSON.stringify;
 const object=x=>x!==null && typeof x==='object' && !Array.isArray(x);
 function snapshot(){
@@ -167,7 +167,8 @@ try{
       ' bài IELTS hoàn thành, '+Object.keys(local).filter(k=>k.startsWith('heo.cotic.')&&local[k].total).length+
       ' truyện đã đọc và '+Object.keys(local).filter(k=>k.startsWith('heo.tuvung.lesson.')).length+' bài từ vựng. HSK1 đã xong '+
       Object.values(local['vivu.hsk1.v2']?.steps||{}).filter(Boolean).length+'/75 phần. HSK2 đã xong '+
-      Object.values(local['vivu.hsk2.3']?.steps||{}).filter(Boolean).length+'/75 phần.';
+      Object.values(local['vivu.hsk2.3']?.steps||{}).filter(Boolean).length+'/75 phần. Ngữ pháp đã xong '+
+      Object.values(local['heo.grammar.essential']?.lessons||{}).filter(x=>x.done).length+'/115 bài.';
     panel.querySelector('form').hidden=!!account;
     panel.querySelector('#renew').onclick=()=>{
       panel.querySelector('form').hidden=false;

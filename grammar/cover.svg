@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 410" stroke="#643349" stroke-width="3" fill="none"><defs>
+  <g id="shine" fill="#ffdf72" stroke-width="2.5"><path d="M0-15Q1-2 11 0Q2 2 0 15Q-2 2-11 0Q-1-2 0-15Z"/></g>
+  <path id="ear" d="M-76-2Q-100-68-40-35L-22-20" fill="#ffa6ad"/>
+  <g id="pig">
+    <use href="#ear"/><use href="#ear" transform="scale(-1 1)"/>
+    <path d="M-70-7Q-84-45-52-26M70-7Q84-45 52-26" fill="#ef7d90" stroke="none"/>
+    <path d="M-85 34Q-83-35-4-35Q70-38 84 27C97 84 48 88 0 88C-53 88-91 80-85 34Z" fill="#ffbdc3"/>
+    <path d="M-82 27Q-76-32 0-33Q62-34 79 22Q82 70 4 73Q-69 78-82 27Z" fill="#ffced0" stroke="none"/>
+    <g stroke="none" fill="#fb8e9d"><ellipse cx="-53" cy="45" rx="15" ry="9"/><ellipse cx="53" cy="45" rx="15" ry="9"/></g>
+    <path d="M-58 42l-2 4m10-4-2 4m101-4-2 4m11-4-2 4" stroke="#ffe6db" stroke-width="2"/>
+    <g fill="#482e3c" stroke="none">
+      <ellipse cx="-33" cy="28" rx="5.5" ry="8"/><ellipse cx="33" cy="28" rx="5.5" ry="8"/>
+      <circle cx="-35" cy="25" r="1.9" fill="#fff"/><circle cx="31" cy="25" r="1.9" fill="#fff"/>
+    </g>
+    <path d="M-8 63Q0 73 8 63"/>
+    <ellipse cy="42" rx="22" ry="15" fill="#ff98a9"/>
+    <path d="M-8 40v5m16-5v5" stroke-width="5"/>
+  </g>
+
+ <g id="prof" stroke="#653b47" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="-69" y="60" width="138" height="90" rx="39" fill="#63b9a7"/>
+   <path d="M-44 79L0 143L44 79" fill="#fffdf2"/>
+   <use href="#pig"/>
+   <g stroke="#48384b">
+    <circle cx="-34" cy="29" r="26"/><circle cx="34" cy="29" r="26"/>
+    <path d="M-8 29q8-7 16 0m-68-5-22-6m142 6 22-6"/>
+    <path d="M-38 10l-10 9m78-9-9 9" stroke="#fff"/>
+    <path d="M-51-24v-24h102v24q-51-16-102 0Z" fill="#227976"/>
+    <path d="M-86-54L-2-82L86-54L0-36Z" fill="#40978a"/>
+    <path d="M1-56l70 9v25" stroke="#ffcc62" stroke-width="5"/>
+    <ellipse cy="-57" rx="7" ry="4" fill="#ffda62"/>
+    <path d="M70-23q-7 4-7 24h15q0-19-8-24Z" fill="#ffca55"/>
+   </g>
+   <path d="M0 96Q-35 72-29 94Q-36 121 0 100Q33 122 29 96Q32 75 0 96Z" fill="#ee6885"/>
+   <rect x="-8" y="89" width="16" height="17" rx="6" fill="#ffad9e"/>
+   <path d="M-109 148L-85 110Q-29 107 0 126Q43 108 84 112L108 149L0 160Z" fill="#fffdf1"/>
+   <path d="M-108 148L-105 158L0 168L105 157L108 149L0 155Z" fill="#f48882"/>
+   <path d="M0 126V155M-49 129L-16 134M16 134L49 129" stroke="#c49d82"/>
+   <ellipse cx="-69" cy="115" rx="22" ry="16" fill="#ffc7cf" transform="rotate(12 -69 115)"/>
+   <ellipse cx="69" cy="115" rx="22" ry="16" fill="#ffc7cf" transform="rotate(-12 69 115)"/>
+ </g>
+</defs>
+ <rect x="3" y="10" width="310" height="397" rx="14" fill="#fff8d9"/>
+ <path d="M18 398H312" stroke="#d8ac70"/>
+ <rect x="3" y="3" width="310" height="388" rx="13" fill="#fa8f98"/>
+ <path d="M22 4V390" stroke="#c5546f" stroke-width="6"/>
+ <rect x="38" y="19" width="257" height="355" rx="8" stroke="#ffe2c1"/>
+ <circle cx="167" cy="233" r="92" stroke="none" fill="#ffda95"/>
+ <use href="#prof" transform="translate(167 202) scale(.77)"/>
+ <g font-family="Georgia,serif" text-anchor="middle" font-weight="bold" fill="#492439" stroke="none">
+  <text x="167" y="55" font-size="19" letter-spacing="3">ESSENTIAL</text>
+  <text x="167" y="98" font-size="46">Grammar</text>
+  <text x="167" y="133" font-size="35" font-style="italic">in Use</text>
+  <text x="167" y="359" font-size="18">Raymond Murphy</text>
+ </g>
+ <use href="#shine" x="70" y="148"/><use href="#shine" x="264" y="283"/><use href="#shine" x="254" y="180"/>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" stroke="#653b47" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs>
+  <g id="shine" fill="#ffdf72" stroke-width="2.5"><path d="M0-15Q1-2 11 0Q2 2 0 15Q-2 2-11 0Q-1-2 0-15Z"/></g>
+  <path id="ear" d="M-76-2Q-100-68-40-35L-22-20" fill="#ffa6ad"/>
+  <g id="pig">
+    <use href="#ear"/><use href="#ear" transform="scale(-1 1)"/>
+    <path d="M-70-7Q-84-45-52-26M70-7Q84-45 52-26" fill="#ef7d90" stroke="none"/>
+    <path d="M-85 34Q-83-35-4-35Q70-38 84 27C97 84 48 88 0 88C-53 88-91 80-85 34Z" fill="#ffbdc3"/>
+    <path d="M-82 27Q-76-32 0-33Q62-34 79 22Q82 70 4 73Q-69 78-82 27Z" fill="#ffced0" stroke="none"/>
+    <g stroke="none" fill="#fb8e9d"><ellipse cx="-53" cy="45" rx="15" ry="9"/><ellipse cx="53" cy="45" rx="15" ry="9"/></g>
+    <path d="M-58 42l-2 4m10-4-2 4m101-4-2 4m11-4-2 4" stroke="#ffe6db" stroke-width="2"/>
+    <g fill="#482e3c" stroke="none">
+      <ellipse cx="-33" cy="28" rx="5.5" ry="8"/><ellipse cx="33" cy="28" rx="5.5" ry="8"/>
+      <circle cx="-35" cy="25" r="1.9" fill="#fff"/><circle cx="31" cy="25" r="1.9" fill="#fff"/>
+    </g>
+    <path d="M-8 63Q0 73 8 63"/>
+    <ellipse cy="42" rx="22" ry="15" fill="#ff98a9"/>
+    <path d="M-8 40v5m16-5v5" stroke-width="5"/>
+  </g>
+
+ <g id="prof" stroke="#653b47" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="-69" y="60" width="138" height="90" rx="39" fill="#63b9a7"/>
+   <path d="M-44 79L0 143L44 79" fill="#fffdf2"/>
+   <use href="#pig"/>
+   <g stroke="#48384b">
+    <circle cx="-34" cy="29" r="26"/><circle cx="34" cy="29" r="26"/>
+    <path d="M-8 29q8-7 16 0m-68-5-22-6m142 6 22-6"/>
+    <path d="M-38 10l-10 9m78-9-9 9" stroke="#fff"/>
+    <path d="M-51-24v-24h102v24q-51-16-102 0Z" fill="#227976"/>
+    <path d="M-86-54L-2-82L86-54L0-36Z" fill="#40978a"/>
+    <path d="M1-56l70 9v25" stroke="#ffcc62" stroke-width="5"/>
+    <ellipse cy="-57" rx="7" ry="4" fill="#ffda62"/>
+    <path d="M70-23q-7 4-7 24h15q0-19-8-24Z" fill="#ffca55"/>
+   </g>
+   <path d="M0 96Q-35 72-29 94Q-36 121 0 100Q33 122 29 96Q32 75 0 96Z" fill="#ee6885"/>
+   <rect x="-8" y="89" width="16" height="17" rx="6" fill="#ffad9e"/>
+   <path d="M-109 148L-85 110Q-29 107 0 126Q43 108 84 112L108 149L0 160Z" fill="#fffdf1"/>
+   <path d="M-108 148L-105 158L0 168L105 157L108 149L0 155Z" fill="#f48882"/>
+   <path d="M0 126V155M-49 129L-16 134M16 134L49 129" stroke="#c49d82"/>
+   <ellipse cx="-69" cy="115" rx="22" ry="16" fill="#ffc7cf" transform="rotate(12 -69 115)"/>
+   <ellipse cx="69" cy="115" rx="22" ry="16" fill="#ffc7cf" transform="rotate(-12 69 115)"/>
+ </g>
+</defs>
+ <rect width="480" height="250" fill="#ffe5a2" stroke="none"/>
+ <g stroke="#fff5cc" stroke-width="2"><path d="M0 28H480M0 65H480M0 102H480M0 139H480M0 176H480M35 0V195M74 0V195M113 0V195M152 0V195M191 0V195M230 0V195M269 0V195M308 0V195M347 0V195M386 0V195M425 0V195M464 0V195"/></g>
+ <path d="M0 188H480V260H0Z" fill="#f6bf83"/>
+ <ellipse cx="241" cy="223" rx="204" ry="16" fill="#e09a65" stroke="none"/>
+ <g transform="translate(78 99) rotate(-9)">
+  <rect x="-50" y="-59" width="104" height="82" rx="9" fill="#fff9e8"/>
+  <rect x="-43" y="-52" width="90" height="68" rx="5" fill="#67af9d"/>
+  <path d="M-27-3l11-32L-4-3m-19-11H-8M24-23v19M23-20C6-36 2 5 23-8" stroke="#fff9e0" stroke-width="5"/>
+ </g>
+ <g fill="#fff9de">
+  <rect x="32" y="151" width="74" height="17" rx="5" stroke="#c25f79"/>
+  <rect x="40" y="169" width="76" height="18" rx="5" stroke="#6588b2"/>
+  <rect x="22" y="188" width="91" height="18" rx="5" stroke="#417873"/>
+  <path d="M62 177V199L71 193L79 200V177Z" fill="#fc8a93"/>
+ </g>
+ <g transform="translate(403 128) rotate(12)">
+  <path d="M-18-68L-18 14L-2 14V-68L-10-83Z" fill="#ff8b98"/>
+  <path d="M18-70L9 10L26 12L34-68L27-83Z" fill="#6bc0b5"/>
+  <path d="M-34 2H41L33 69H-24Z" fill="#fff4cd"/>
+  <path d="M3 51C-36 27-4 14 3 28C17 14 40 31 3 51Z" fill="#fb7790"/>
+ </g>
+ <use href="#shine" x="133" y="44"/><use href="#shine" x="347" y="85"/><use href="#shine" x="455" y="120"/>
+ <use href="#prof" transform="translate(234 86) scale(.91)"/>
+</svg>

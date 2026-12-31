@@ -45,6 +45,7 @@
     h1 span { position: relative; color: var(--pink); white-space: nowrap; }
     h1 svg { position: absolute; width: 95%; left: 1%; top: 94%; }
     nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px, 2vw, 26px); }
+    .card.grammar { --accent:#996323; --tint:#fff5d5; --line:#f2d99e; }
     .card.hsk2 { --accent:#21719f; --tint:#e4f6ff; --line:#bde4fa; }
     .card.hsk { --accent: #b23e3c; --tint: #fff2dc; --line: #ffd0b8; }
     .card.vocab { --accent: #237869; --tint: #e1f8f1; --line: #bae7dd; }
@@ -108,22 +109,21 @@
     }
     @media (min-width:701px) and (max-width:999px) {
       main { max-width: 810px; padding-top: 28px; }
-      .card:last-child { grid-column: 1 / -1; width: calc((100% - max(16px,2vw))/2); justify-self: center; }
     }
-    @media (min-width:1000px) and (max-width:1399px) {
-      main { max-width: 1010px; padding-top: 24px; }
-      h1 { margin-bottom: 30px; font-size: 38px; }
-      nav { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 20px; }
-      .card { grid-column: span 2; }
-      .card:nth-child(4) { grid-column: 2 / span 2; }
+    @media (min-width:1000px) {
+      main { max-width: 1130px; padding: clamp(22px,3.6vh,48px) 0 38px; }
+      h1 { margin-bottom: 32px; font-size: clamp(36px,4.8vh,48px); }
+      nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
     }
-    @media (min-width:1400px) {
-      .bar, main { max-width: 1590px; width: 95%; }
-      nav { grid-template-columns: repeat(5,minmax(0,1fr)); gap: min(1.3vw,23px); }
+    @media (min-width:1000px) and (max-height:850px) {
+      .bar { min-height: 62px; }
+      main { max-width: 980px; padding-top:18px; }
+      h1 { font-size: 34px; margin-bottom:24px; }
+      nav { gap:20px; }
     }
     @media (min-width:701px) {
       .label { padding: 16px 5%; gap: 6px; }
-      h2 { font-size: clamp(19px,1.33vw,22px); }
+      h2 { font-size: clamp(20px,1.65vw,25px); }
       .label p { font-size: clamp(13px,.95vw,15px); text-wrap: balance; }
       .arrow { width: 32px; height: 32px; }
       .arrow svg { width: 18px; }
@@ -200,6 +200,13 @@
         <img src="./home/hsk2.svg" width="480" height="250" alt="">
         <div class="label">
           <div><h2>Tiếng Trung HSK2 3.0</h2><p>Luyện hội thoại, ngữ pháp và đề ôn.</p></div>
+          <span class="arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="card grammar" href="./grammar/">
+        <img src="./home/grammar.svg" width="480" height="250" alt="">
+        <div class="label">
+          <div><h2>Ngữ pháp tiếng Anh</h2><p>Học theo sách, luyện câu và ôn bài.</p></div>
           <span class="arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
         </div>
       </a>
