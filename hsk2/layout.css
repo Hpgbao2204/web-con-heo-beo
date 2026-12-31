@@ -1,0 +1,80 @@
+/* Han characters also occur alongside Vietnamese in notes and headings. */
+@font-face {
+  font-family: "HSK Kai";
+  src: local("KaiTi"), local("楷体"), local("Kaiti SC"), local("STKaiti");
+  unicode-range: U+3007, U+3400-9FFF, U+F900-FAFF;
+}
+body,button,input,textarea,select {
+  font-family: "HSK Kai", "LXGW WenKai", system-ui, sans-serif;
+}
+a.brand { text-decoration: none; color: #136996; }
+.brand img { width: 43px; }
+.top { padding-block: 14px; }
+.nav button { border-radius: 22px; }
+button, select, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #376fb1; outline-offset: 2px; }
+button:hover:not(.primary, .active, .on) { border-color: #88bfd8; background-color: #eaf7ff; }
+button.primary { background-color: #126e9e; }
+button.primary:hover { background-color: #0f527a; }
+.hero .cn { color: #134f7d; }
+.hero h1 { text-wrap: balance; }
+.hero .muted { max-width: 90%; }
+.nav button, .tabs button, .lesson { min-height: 42px; }
+.lesson { overflow-wrap: anywhere; }
+.tabs { scrollbar-width: thin; }
+.tabs button { padding-inline: 8px; }
+[hidden] { display: none !important; }
+.pageStatus { padding: 25px; color: #215378; background: #e8f6ff; text-align: center; }
+.pageStatus label { display: block; margin: 20px 0 0; }
+.pageStatus a { font-weight: 650; color: #125f93; margin-right: 10px; }
+.pageStatus input { display: block; max-width: 100%; margin: 8px auto; }
+.rail, .paper, .panel, #modal, .box, .line, .word { overflow-wrap: anywhere; min-width: 0; }
+#mobile { font-size: 16px; }
+input, textarea { font-size: 16px; }
+@media(max-width: 940px) {
+  .nav { gap: 3px; }
+  .nav button { padding-inline: 9px; }
+}
+@media(max-width: 820px) {
+  .top { gap: 8px; padding-block: 9px 6px; }
+  .nav { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .nav button { padding-inline: 2px; font-size: clamp(11px,3.2vw,14px); }
+  .brand { font-size: 19px; }
+  .hero>div { width: 60%; }
+  .hero .art { width: 52%; right: -3%; }
+  .word .row { max-width: 110px; }
+  .tools .row { gap: 4px; }
+}
+@media(max-width: 500px) {
+  .hero .art { width: 56%; right: -5%; }
+  .hero h1 { font-size: 24px; }
+  .hero .muted { width: 96%; }
+  .hero .label { letter-spacing: .6px; }
+  .tabs button { padding-inline: 2px; }
+  .brand img { width: 37px; }
+  .tools button { padding-inline: 6px; }
+}
+.brand img { height:auto; }
+.pageStatus { border-radius:14px; margin: 10px 0; }
+.hero { background:linear-gradient(115deg,#e0f6ff,#b6e5ff); padding-right:0; }
+.hero .art { width:48%; max-height:none; right:0; mask-image:linear-gradient(90deg, transparent, black 19%); }
+.hero>div { width:54%; }
+.hero .muted { max-width:100%; }
+.hero h1 { font-size:clamp(25px,2.6vw,39px); }
+.hero .cn { font-size:clamp(24px,2.25vw,32px); }
+#scrolls { max-height:76dvh; }
+#scrolls #scan { width:100%; }
+.brand, .nav { min-width:0; }
+#textpanel .bubble, .jump span, .entry, .spread>div { min-width:0; overflow-wrap:anywhere; }
+input.lookup { width:100%; }
+@media(max-width:600px){
+ .hero {padding:18px 16px 0;display:block;background:#c2eaff;}
+ .hero>div {width:100%;}
+ .hero .muted {width:100%;}
+ .hero .art {position:relative;display:block;width:calc(100% + 32px);margin:0 -16px;max-width:none;mask-image:linear-gradient(transparent,#000 12%);}
+ .hero h1 {margin-bottom:6px;}
+ .hero .cn {font-size:22px;}
+ .answerRow {flex-wrap:wrap;}
+ .tabs button {font-size:13px;}
+ .nav button {padding-inline:0;}
+}

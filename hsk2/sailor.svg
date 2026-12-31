@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-92 -92 184 184"><g id="sailor" stroke="#523952" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ff9daf" d="M-74-2Q-103-70-37-33L-28-12M74-2Q103-70 37-33L28-12"/>
+  <path fill="#ee8095" stroke="none" d="M-69-9Q-88-53-45-26M69-9Q88-53 45-26"/>
+  <path fill="#ffb9c8" d="M-83 23C-83-57 79-65 83 22Q94 77 0 77Q-94 77-83 23Z"/>
+  <path fill="#ffd2d7" stroke="none" d="M-80 18C-71-50 73-54 80 20Q84 63 0 65Q-83 65-80 18Z"/>
+  <g fill="#ff90a0" stroke="none"><ellipse cx="-52" cy="39" rx="16" ry="9"/><ellipse cx="52" cy="39" rx="16" ry="9"/></g>
+  <path stroke="#fff4df" stroke-width="2.4" d="M-57 36l-2 4m11-4-2 4m100-4-2 4m11-4-2 4"/>
+  <ellipse cx="-34" cy="21" rx="6" ry="9" fill="#442940" stroke="none"/>
+  <circle cx="-36" cy="18" r="2.2" fill="white" stroke="none"/>
+  <path d="M24 23q9-14 18-1" fill="none" stroke-width="5"/>
+  <path d="M-12 49q11 25 24 0Z" fill="#f1778b"/>
+  <ellipse cy="36" rx="22" ry="15" fill="#ff99aa"/>
+  <path d="M-8 34v5m16-5v5" stroke-width="5"/>
+  <g transform="rotate(-10 0 -31)">
+    <path fill="#fffef5" d="M-45-27L-59-56Q-10-89 55-59L43-28Z"/>
+    <path fill="#548fd0" d="M-46-36Q0-49 46-36L45-21Q0-32-45-21Z"/>
+    <path d="M-44-24Q-9-32 44-24Q39-10 6-12Q-29-11-44-24Z" fill="#fffef5"/>
+    <path d="M-3-67L1-60L9-59L3-53L5-45L-3-49L-11-45L-9-53L-15-59L-7-60Z" fill="#ffdb74" stroke-width="2.4"/>
+  </g>
+</g></svg>

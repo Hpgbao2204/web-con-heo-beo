@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" stroke="#503952" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <g id="spark"><path d="M0-14Q2-1 11 0Q2 2 0 14Q-2 2-11 0Q-2-1 0-14Z" fill="#ffe682" stroke-width="2.5"/></g>
+  <g id="wave"><path d="M0 0q9 7 18 0q9 7 18 0" stroke="#fff" stroke-width="4"/></g>
+  <path id="cloud" d="M-60 0Q-57-14-39-14Q-26-42-4-27Q25-60 40-15Q58-15 60 0Z" fill="#fffdf6" stroke="none"/>
+  <g id="sailor" stroke="#523952" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ff9daf" d="M-74-2Q-103-70-37-33L-28-12M74-2Q103-70 37-33L28-12"/>
+  <path fill="#ee8095" stroke="none" d="M-69-9Q-88-53-45-26M69-9Q88-53 45-26"/>
+  <path fill="#ffb9c8" d="M-83 23C-83-57 79-65 83 22Q94 77 0 77Q-94 77-83 23Z"/>
+  <path fill="#ffd2d7" stroke="none" d="M-80 18C-71-50 73-54 80 20Q84 63 0 65Q-83 65-80 18Z"/>
+  <g fill="#ff90a0" stroke="none"><ellipse cx="-52" cy="39" rx="16" ry="9"/><ellipse cx="52" cy="39" rx="16" ry="9"/></g>
+  <path stroke="#fff4df" stroke-width="2.4" d="M-57 36l-2 4m11-4-2 4m100-4-2 4m11-4-2 4"/>
+  <ellipse cx="-34" cy="21" rx="6" ry="9" fill="#442940" stroke="none"/>
+  <circle cx="-36" cy="18" r="2.2" fill="white" stroke="none"/>
+  <path d="M24 23q9-14 18-1" fill="none" stroke-width="5"/>
+  <path d="M-12 49q11 25 24 0Z" fill="#f1778b"/>
+  <ellipse cy="36" rx="22" ry="15" fill="#ff99aa"/>
+  <path d="M-8 34v5m16-5v5" stroke-width="5"/>
+  <g transform="rotate(-10 0 -31)">
+    <path fill="#fffef5" d="M-45-27L-59-56Q-10-89 55-59L43-28Z"/>
+    <path fill="#548fd0" d="M-46-36Q0-49 46-36L45-21Q0-32-45-21Z"/>
+    <path d="M-44-24Q-9-32 44-24Q39-10 6-12Q-29-11-44-24Z" fill="#fffef5"/>
+    <path d="M-3-67L1-60L9-59L3-53L5-45L-3-49L-11-45L-9-53L-15-59L-7-60Z" fill="#ffdb74" stroke-width="2.4"/>
+  </g>
+</g>
+ </defs>
+ <rect width="480" height="250" fill="#c2eaff" stroke="none"/>
+ <circle cx="380" cy="60" r="36" fill="#fff3b0" stroke="none"/>
+ <use href="#cloud" x="421" y="83"/>
+ <use href="#cloud" x="38" y="74"/>
+ <use href="#cloud" transform="translate(134 104) scale(.59)"/>
+ <path fill="#96c8ec" stroke="none" d="M0 162L0 125Q55 95 91 127Q135 68 193 143Q266 95 311 127Q365 77 407 131Q468 93 480 122V162Z"/>
+ <path fill="#87c2dc" stroke="none" d="M0 144Q51 103 138 150Q182 126 299 143Q384 100 480 148V185H0Z"/>
+ <path d="M0 156H480V250H0Z" fill="#85d8ee" stroke="none"/>
+ <path stroke="#548daf" stroke-width="2" d="M0 156H480"/>
+ <path d="M44 157l9-54h28l8 54" fill="#fffef8"/>
+ <path d="M47 138l2-14h36l2 14" fill="#f28190"/>
+ <path d="M53 107V92H81V107M45 109H89M66 92V104" fill="#ffe690"/>
+ <path d="M47 92L67 77L88 92Z" fill="#fd8698"/>
+ <path d="M15 159q18-14 34-9q12 4 23 0q23-8 43 9Z" fill="#6bb3b4" stroke="#456680"/>
+ <path d="M110 35q11-4 16 6q3-11 14-11M312 56q9-3 14 5q3-10 11-9" stroke-width="3"/>
+ <ellipse cx="242" cy="224" rx="153" ry="13" fill="#4bb1dc" stroke="none"/>
+ <path d="M102 142L237 111L378 142L245 216Z" fill="#85a7df"/>
+ <path fill="#4087ca" d="M171 175Q168 116 238 113Q314 113 310 175"/>
+ <g transform="translate(241 85) rotate(6) scale(.95)"><use href="#sailor"/></g>
+ <path fill="#fffdf4" d="M99 142L240 187L382 142L316 222H168Z"/>
+ <path d="M99 142L168 222L240 187Z" fill="#e5f2ff"/>
+ <path d="M382 142L316 222L240 187Z" fill="#c8def8"/>
+ <path d="M168 222L240 187L316 222Z" fill="#fff7e2"/>
+ <g fill="#ffced5"><ellipse cx="177" cy="161" rx="20" ry="15" transform="rotate(14 177 161)"/><ellipse cx="301" cy="163" rx="20" ry="15" transform="rotate(-14 301 163)"/></g>
+ <path d="M339 151V92" />
+ <path d="M339 93Q366 85 392 103L339 117Z" fill="#ff899d"/>
+ <path d="M0 211Q39 190 75 210T153 211Q218 241 261 219T360 217Q431 184 480 209V250H0Z" fill="#65bee8" stroke="none"/>
+ <use href="#wave" x="78" y="182"/><use href="#wave" x="389" y="176"/><use href="#wave" x="31" y="224"/><use href="#wave" x="316" y="229"/>
+ <use href="#spark" x="124" y="82"/><use href="#spark" x="425" y="120"/><use href="#spark" x="161" y="203"/>
+ <path d="M111 195h25m266 28h46m-270 13h37m-195-60h26" stroke="#b8f2ff"/>
+</svg>
