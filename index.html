@@ -104,6 +104,16 @@
       h2 { font-size: 22px; }
       p { font-size: 13px; margin-top: 1px; }
     }
+      .syncBox {margin: 24px auto 0; max-width: 550px; text-align: center; line-height: 1.5;}
+    #heoSync {border: 1px solid #f8dfe6; background:white; border-radius: 20px; padding: 12px 18px;}
+    #heoSync summary {color:#aa2053; font-weight:750; cursor:pointer;}
+    #heoSync p, #heoSync form {text-align:left; font-size:15px;}
+    #heoSync input {box-sizing:border-box; width:100%; font:inherit; margin:10px 0; border:1px solid #ea91af; padding:10px; border-radius:12px;}
+    #heoSync a, #heoContinue {color:#a91c50; font-weight:700;}
+    #heoSync button {padding:10px 14px; margin:4px 2px; cursor:pointer; border:0; border-radius:14px; background:#ffedf3; color:#942048; font:inherit; font-weight:700;}
+    #heoSync button:first-of-type {background:#bc255e; color:white;}
+    #heoSync output {display:block; font-size:14px; color:#982048;}
+    #heoContinue:not([hidden]) {display:inline-block; padding:10px;}
   </style>
 </head>
 <body>
@@ -156,7 +166,35 @@
         </div>
       </a>
     </nav>
+    <div class="syncBox">
+      <a id="heoContinue" hidden>Học tiếp bài gần nhất →</a>
+      <details id="heoSync">
+        <summary>Đồng bộ tiến độ</summary>
+        <p></p>
+        <form hidden>
+          <strong>Thiết lập trên laptop trước</strong>
+          <br>Mở đúng trình duyệt đã học và kiểm tra số bài ở trên. Chỉ dùng trên thiết bị cá nhân.
+          <ol>
+            <li><a href="https://github.com/settings/personal-access-tokens/new?name=Heo+hoc&amp;contents=write" target="_blank" rel="noopener noreferrer">Tạo khóa GitHub riêng</a> · Chọn Only select repositories → heo-tien-do.</li>
+            <li>Trong Permissions, chọn Contents → Read and write. Tạo khóa và giữ trong trình quản lý mật khẩu.</li>
+            <li>Dán khóa ở đây. Khóa lưu trong trình duyệt này. Trên điện thoại, dùng cùng khóa và chọn nhận bản đã lưu.</li>
+          </ol>
+          <label>Khóa riêng cho heo-tien-do
+            <input required type="password" pattern="github_pat_[A-Za-z0-9_]+" placeholder="github_pat_…" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </label>
+          <button value="seed">Dùng laptop này làm chuẩn</button>
+          <button value="join">Nhận bản đã lưu</button>
+        </form>
+        <div class="linked" hidden>
+          <button id="syncNow">Đồng bộ ngay</button>
+          <button id="renew">Thay khóa</button>
+          <button id="detach">Ngắt kết nối</button>
+        </div>
+        <output aria-live="polite"></output>
+      </details>
+    </div>
   </main>
+  <script src="sync.js"></script>
   <script>
     // A local file URL opens a directory listing unless it includes index.html.
     if (location.protocol === 'file:') {

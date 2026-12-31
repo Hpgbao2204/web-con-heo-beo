@@ -24,6 +24,9 @@
     layout.rel = 'stylesheet';
     layout.href = './layout.css?v=chapters';
     document.head.append(layout);
+    const sync = document.createElement('script');
+    sync.src = '../sync.js';
+    document.body.append(sync);
   }catch(e){document.getElementById('m').textContent='Không mở được trang. Heo cập nhật trình duyệt rồi thử lại nha.'}
 })();
 </script></body></html>

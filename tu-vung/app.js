@@ -66,7 +66,11 @@ function library(){
 function showLesson(b){
   document.title=b.title+' · Heo học từ vựng';
   const progress=read(keyFor(b));
-  const mark=k=>{progress[k]=true;write(keyFor(b),progress)};
+  function checkpoint(key,value){
+    if(value===undefined)delete progress[key];else progress[key]=value;
+    write(keyFor(b),progress);
+  }
+  const mark=k=>checkpoint(k,true);
   mark('read');
   const {terms}=b;
   const next=catalog[Number(b.no)];
@@ -110,21 +114,22 @@ function showLesson(b){
   if(progress.quiz||location.hash==='#notebook')openNotes();
   $('#openNotes').onclick=openNotes;
   $('.jumps a[href="#notebook"]').onclick=openNotes;
-  matching(terms,()=>{mark('quiz');openNotes()});
-  typing(terms,()=>mark('done'));
+  matching(terms,()=>{mark('quiz');openNotes()},progress.pairs,pairs=>checkpoint('pairs',pairs));
+  typing(terms,()=>mark('done'),progress.practice,state=>checkpoint('practice',state));
   $('#practice').onclick=()=>go('#chep');
   if(['#quiz','#notebook','#chep'].includes(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView());
 }
 
 // Short rounds keep both columns in reach on a phone.
-function matching(terms,onComplete){
+function matching(terms,onComplete,saved,save){
   const quiz=$('#quiz');
   const groups=Math.ceil(terms.length/5);
   const size=Math.ceil(terms.length/groups);
-  let count=0,wrong=0;
+  const matched=new Set(terms.filter(t=>saved?.includes(t.key)).map(t=>t.key));
+  let count=matched.size,wrong=0;
   const colors=['#cc326e','#287863','#6652b2','#ab5816','#276aa3'];
   function round(){
-    const offset=count;
+    const offset=count-count%size;
     const left=terms.slice(offset,offset+size);
     const right=shuffle(left);
     if(left.every((t,i)=>t===right[i]))right.push(right.shift());
@@ -146,6 +151,18 @@ function matching(terms,onComplete){
     }
     const watcher=new ResizeObserver(draw);
     watcher.observe(board);
+    function connect(a,b){
+      const color=colors[pairs.length];
+      for(const el of [a,b]){
+        el.disabled=true;
+        el.style.setProperty('--pair',color);
+      }
+      pairs.push([a,b,color]);
+    }
+    left.forEach((t,i)=>{
+      if(matched.has(t.key))connect(board.children[0].children[i],board.children[2].children[right.indexOf(t)]);
+    });
+    draw();
     let first=null;
     board.onclick=e=>{
       const btn=e.target.closest('button');
@@ -164,12 +181,9 @@ function matching(terms,onComplete){
         for(const el of [a,b])el.animate([{background:'#ffd8df'},{background:'#fff'}],450);
         return;
       }
-      const color=colors[pairs.length];
-      for(const el of [a,b]){
-        el.disabled=true;
-        el.style.setProperty('--pair',color);
-      }
-      pairs.push([a,b,color]);
+      connect(a,b);
+      matched.add(a.dataset.key);
+      save(matched.size===terms.length?undefined:[...matched]);
       draw();count++;progress();
       if(pairs.length<left.length)return;
       const final=count===terms.length;
@@ -179,28 +193,39 @@ function matching(terms,onComplete){
         watcher.disconnect();
         if(!final){round();go('#quiz');return}
         quiz.innerHTML=`<h2>Mini Quiz</h2><p class="accent" role="status">Đã nối đúng ${count}/${count} cặp · ${wrong?'Thử lại '+wrong+' lần':'Đúng ngay lần đầu!'}</p><button class="chip">Nối lại</button>`;
-        $('#quiz button').onclick=()=>{count=wrong=0;round()};
+        $('#quiz button').onclick=()=>{count=wrong=0;matched.clear();round()};
         if(!popup.open)go('#notebook');
       },650);
     };
   }
   round();
 }
-function typing(terms,onComplete){
+function typing(terms,onComplete,saved,save){
   const source=$('#source'),kind=$('#kind'),amount=$('#amount'),deck=$('#deck');
   const normalizeAnswer=s=>s.toLowerCase().trim().replace(/\s+/g,' ').replace(/[–—‑]/g,'-');
-  function start(){
+  function start(resume=false){
+    if(resume===true){
+      source.value=saved.source;kind.value=saved.kind;amount.value=saved.amount;
+    }else if(saved){save(undefined);saved=null}
     const pool=terms.filter(t=>(source.value==='story'||notebookData[t.key])&&(!kind.value||t.part===kind.value));
     if(!pool.length){
       deck.innerHTML='<p class="hint">Chưa có từ phù hợp trong truyện này.</p><button class="chip">Chép tất cả từ</button>';
       $('#deck button').onclick=()=>{source.value='story';kind.value='';amount.value='0';start()};
       return;
     }
-    const queue=shuffle(pool).slice(0,+amount.value||pool.length);
-    const total=queue.length,missed=new Set();
+    const find=key=>pool.find(t=>t.key===key);
+    const pending=saved?.queue?.map(find).filter(Boolean);
+    const queue=pending?.length?pending:shuffle(pool).slice(0,+amount.value||pool.length);
+    const total=pending?.length?saved.total:queue.length,missed=new Set(saved?.missed.map(find).filter(Boolean));
+    function rememberDeck(){
+      saved=queue.length?{source:source.value,kind:kind.value,amount:amount.value,total,
+        queue:queue.map(t=>t.key),missed:[...missed].map(t=>t.key)}:undefined;
+      save(saved);
+      if(!queue.length&&total===terms.length)onComplete();
+    }
     function next(){
       if(!queue.length){
-        if(total===terms.length)onComplete();
+
         deck.innerHTML=`<div class="practice"><h3>Đã chép xong ${total} từ!</h3><p>Đúng ngay lần đầu ${total-missed.size}/${total} từ.</p>
         ${missed.size?'<p class="hint">Từ đã luyện lại · '+[...missed].map(t=>t.word).join(', ')+'</p>':''}<button class="primary">Chép lượt nữa</button></div>`;
         $('#deck button').onclick=start;return;
@@ -240,6 +265,7 @@ function typing(terms,onComplete){
         }
         ok=true;field.readOnly=true;queue.shift();
         if(copy)queue.splice(Math.min(3,queue.length),0,item);
+        rememberDeck();
         $('#deck .accent').textContent='Đã chép '+(total-queue.length)+'/'+total+' từ';
         mask.textContent=answer;
         $('#hint').hidden=$('#reveal').hidden=true;
@@ -254,6 +280,6 @@ function typing(terms,onComplete){
   document.addEventListener('click',e=>{
     if(source.value==='saved'&&e.target.closest('[data-save],[data-remove]'))start();
   });
-  start();
+  start(!!saved);
 }
 if(lesson)showLesson(lesson);else library();
