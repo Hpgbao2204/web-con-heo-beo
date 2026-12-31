@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; connect-src https://api.github.com; font-src 'self' file:; img-src 'self' file: data:; style-src 'self' file:; object-src 'none'; base-uri 'none'">
 <title>Ngữ pháp tiếng Anh · Web con heo béo</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header><div class="wrap between">
@@ -21,40 +21,17 @@
           <g fill="#692b48"><circle cx="18" cy="22" r="2.3"/><circle cx="36" cy="22" r="2.3"/><ellipse cx="23.5" cy="31" rx="1.4" ry="2.4"/><ellipse cx="30.5" cy="31" rx="1.4" ry="2.4"/></g>
           <path d="M11 28h3m26 0h3" stroke="#ff82a6" stroke-width="4" stroke-linecap="round"/>
         </svg>Heo học ngữ pháp</a>
-<button type="button" data-page="4" class="soft">Sách gốc</button>
+<a href="#" class="soft">Tủ sách</a>
 </div></header>
 <main class="wrap" id="app"></main>
-<dialog id="reader" aria-label="Đọc sách gốc">
-  <div class="between tools">
-    <select id="jump" aria-label="Chuyển phần"></select>
-    <div class="row">
-      <button id="prev" aria-label="Trang trước">←</button>
-      <label><input type="number" id="number" min="1" max="318" aria-label="Trang PDF"> / 318</label>
-      <button id="next" aria-label="Trang sau">→</button>
-      <button id="close" aria-label="Đóng sách">✕</button>
-    </div>
-  </div>
-  <div class="spread">
-    <div id="paper"><div id="loading" role="status"></div><img id="scan" hidden alt=""></div>
-    <aside>
-      <div class="between"><b id="pageLabel"></b><button id="zoom" class="soft">Phóng to</button></div>
-      <p class="muted" id="guide"></p>
-      <label for="answers">Câu trả lời của mình</label>
-      <textarea id="answers" rows="6" placeholder="Ghi theo số câu rồi mở đáp án để so sánh…"></textarea>
-      <div id="switchPage" class="row"></div>
-      <div id="connection" hidden>
-        <a href="../#heoSync" class="pill">Kết nối đồng bộ</a>
-        <p>Hoặc chọn Essential Grammar.pdf trên máy để mở trong trình đọc PDF của thiết bị.</p>
-        <input id="pick" aria-label="Chọn PDF" type="file" accept="application/pdf,.pdf">
-        <a id="openPdf" target="_blank" rel="noopener" hidden>Mở PDF trên máy ↗</a>
-      </div>
-    </aside>
-  </div>
-</dialog>
 <div id="notice" role="status"></div>
 <script src="essential.js"></script>
-<script src="app.js"></script>
-<script src="reader.js"></script>
+<script src="be.js"></script>
+<script src="workbook.js"></script>
+<script src="practice.js"></script>
+<script src="extra.js"></script>
+<script src="app.js?v=2"></script>
+
 <script src="../sync.js"></script>
 </body>
 </html>
