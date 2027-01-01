@@ -62,7 +62,7 @@ function book(){
     '<div class="between heading"><div>'+heroTitle('Raymond Murphy · 115 bài','Essential Grammar in Use')+'</div>'+
     navLink(unitLink(nextStudy()),(state.last?'Học tiếp bài ':'Bắt đầu bài ')+pad(nextStudy())+' →','primary')+'</div>'+
     '<div class="meter">'+progress()+'</div>'+
-    '<div class="row">'+navLink('#review','Ôn theo chủ điểm →','soft')+navLink('#extra','35 bài bổ sung','pill')+navLink('#reference','Bảng tra nhanh','pill')+'</div>'+
+    '<div class="row">'+navLink('#review','Ôn theo chủ điểm →','soft')+navLink('#extra','35 bài bổ sung','pill')+navLink('#reference','7 phụ lục','pill')+'</div>'+
     '<div class="between finder"><input id="search" type="search" placeholder="Tìm bài, ví dụ: hiện tại, have, 24" aria-label="Tìm bài">'+
     '<select id="topic" aria-label="Chủ điểm"><option value="0">Tất cả chủ điểm</option>'+topics.map(([n,t])=>'<option value="'+n+'">'+t+'</option>').join('')+'</select></div>'+
     '<div id="filters" class="row">'+Object.entries(filters).map(([id,name])=>'<button class="pill" data-filter="'+id+'">'+name+'</button>').join('')+'</div>'+
@@ -84,7 +84,7 @@ function list(){
     if(group&&group!==id)return;
     if(filter==='started'&&(!s.started||s.done))return;
     if(!['all','started'].includes(filter)&&!s[filter])return;
-    if(term&&(/^\d+$/.test(term)?Number(term)!==n:!normalize([title,pattern,explanation,units[i][3],units[i][7],section,en,'bài '+n,'unit '+n].join(' ')).includes(term)))return;
+    if(term&&(/^\d+$/.test(term)?Number(term)!==n:!normalize([title,pattern,explanation,units[i][3],units[i][7],section,en,guide[n]?.flat().join(' '),'bài '+n,'unit '+n].join(' ')).includes(term)))return;
     if(id!==heading){
       if(heading)html+='</div>';
       html+='<h2>'+section+'</h2><div class="unitList">';
@@ -101,6 +101,11 @@ function shuffle(items){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   return a;
 }
+function relatedReferences(n){
+  const ids=n===114?[6,7]:n===115?[7,6]:[21,22].includes(n)?[1,2]:[5,11,23,66,86,87,90].includes(n)?[5,2]:
+    (n>=10&&n<=24)?[2,3]:n<51||n===64?[4]:[];
+  return ids.length?'<div class="row resources">'+ids.map(i=>navLink('#reference/'+i,'Tra · '+appendixTitles[i-1],'soft')).join('')+'</div>':'';
+}
 function lesson(n){
   const title=n===1?'Am, is, are · Giới thiệu với be':units[n-1][0];
   const pinText=()=>part(n).saved?'★ Đã ghim':'☆ Ghim bài';
@@ -110,7 +115,7 @@ function lesson(n){
   app.innerHTML='<div class="between">'+navLink('#essential','← Mục lục','back')+'<button id="pin" class="soft">'+pinText()+'</button></div>'+
     heroTitle('Bài '+pad(n)+' / 115 · '+topic(n)[1],title)+
     '<div class="row jump"><button class="primary" id="resume"></button><small id="savedStatus"></small></div>'+
-    '<section class="card explain">'+theory(n)+'</section>'+
+    '<section class="card explain">'+theory(n)+relatedReferences(n)+'</section>'+
     '<section class="card" id="practice"></section>'+
     '<details><summary>Ghi chú của mình</summary><textarea id="notes" aria-label="Ghi chú" placeholder="Thử viết một câu về chính bạn…" rows="4"></textarea></details>'+
     '<div class="between pager">'+navLink(n>1?unitLink(n-1):'#essential',n>1?'← Bài '+pad(n-1):'← Mục lục','back')+
@@ -160,8 +165,8 @@ function render(){
   if(path.startsWith('essential/')&&Number.isInteger(n)&&units[n-1])lesson(n);
   else if(path==='essential')book();
   else if(path==='review')review();
-  else if(path==='extra')extra();
-  else if(path==='reference')reference();
+  else if(['extra','quick'].includes(path.split('/')[0]))extra(n,path.split('/')[0]==='quick');
+  else if(path.split('/')[0]==='reference')reference(n);
   else library();
   window.scrollTo(0,0);
 }

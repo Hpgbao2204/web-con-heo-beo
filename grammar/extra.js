@@ -37,25 +37,47 @@ const extraSets = [
   ["Tên riêng và mạo từ","Viết lại cụm, thêm the nếu cần.","Asia → [Asia]","United States → [the United States]","River Thames → [the River Thames]","Oxford Street → [Oxford Street]"],
   ["Giới từ tổng hợp","Điền giới từ chỉ thời gian, nơi chốn hoặc phương tiện.","[at] six o'clock","[on] Sunday","arrive [in] Italy","travel [by] train"],
 ];
-function extra(){
-  document.title='Bài tập bổ sung · Essential Grammar in Use';
-  app.innerHTML=navLink('#essential','← Mục lục','back')+heroTitle('Essential Grammar in Use','Bài tập bổ sung')+
-    '<select id="reviewTopic" aria-label="Chọn bộ bài tập"></select><section class="card" id="practice"></section>';
+const extraTopics=[
+  [2,1,2],[3,3,4],[4,5,7],[7,1,2,5,7,9,9],[9,3,8],[13,10,12],
+  [14,11,14],[15,3,14],[18,15,19],[22,18,20],[23,3,20],[27,21,22],
+  [28,25,28],[29,3,20,25,28],[31,3,22,25,28,52,52,54,54,98,98,105,105],
+  [32,51,55,105,105,112,112],[34,65,65,69,73],[35,103,108,111,111]
+];
+function extra(num,quick=false){
+  const data=quick?extraSets:additional;
+  const bucket=quick?'extra':'additional';
+  const recent=quick?'recentExtra':'lastAdditional';
+  const start=Number.isInteger(num)&&data[num-1]?num-1:state[recent]||0;
+  const route=i=>(quick?'#quick/':'#extra/')+(i+1);
+  const done=i=>data[i].slice(2).every((_,j)=>state[bucket]?.[i]?.['0.'+j]?.result==='ok');
+  const label=i=>pad(i+1)+' · '+data[i][0]+(done(i)?' ✓':'');
+  document.title=label(start)+' · Bài tập bổ sung';
+  app.innerHTML=navLink('#essential','← Mục lục','back')+heroTitle('Additional exercises · 35 bài','Bài tập bổ sung')+
+    '<div class="row">'+navLink('#extra','Luyện theo sách',quick?'pill':'primary')+navLink('#quick','Ôn nhanh',quick?'primary':'pill')+
+    '<small id="extraDone"></small></div><select id="reviewTopic" aria-label="Chọn bộ bài tập"></select>'+
+    '<div class="row" id="units"></div><section class="card" id="practice"></section><div class="between pager" id="adjacent"></div>';
   const select=$('reviewTopic');
-  extraSets.forEach(([name],i)=>select.add(new Option(pad(i+1)+' · '+name,i)));
-  select.value=state.recentExtra||0;
-  select.onchange=()=>{
-    const i=Number(select.value);
-    mountExercises($('practice'),[extraSets[i]],state.extra?.[i],({work,done})=>{
-      state.extra??={};
-      state.extra[i]=work;
-      state.recentExtra=i;
-      select.options[i].textContent=pad(i+1)+' · '+extraSets[i][0]+(done?' ✓':'');
-      save();
-    });
-  };
-  extraSets.forEach((set,i)=>{
-    if(set.slice(2).every((_,j)=>state.extra?.[i]?.['0.'+j]?.result==='ok'))select.options[i].textContent+=' ✓';
+  data.forEach((_,i)=>select.add(new Option(label(i),i)));
+  select.value=start;
+  select.onchange=()=>location.hash=route(+select.value);
+  if(!quick){
+    const [, ...ranges]=extraTopics.find(([end])=>start<end);
+    const links=[];
+    for(let j=0;j<ranges.length;j+=2){
+      const a=ranges[j],b=ranges[j+1];
+      links.push(navLink(unitLink(a),'Bài '+a+(a===b?'':'–'+b),'soft'));
+    }
+    $('units').innerHTML='<small>Ôn kiến thức</small>'+links.join('');
+  }
+  const meter=()=>{$('extraDone').textContent=data.filter((_,i)=>done(i)).length+' / 35 bài đã xong'};
+  meter();
+  mountExercises($('practice'),[data[start]],state[bucket]?.[start],({work})=>{
+    state[bucket]??={};
+    state[bucket][start]=work;
+    state[recent]=start;
+    select.options[start].textContent=label(start);
+    meter();save();
   });
-  select.onchange();
+  $('adjacent').innerHTML=(start?navLink(route(start-1),'← Bài '+pad(start),'back'):'')+
+    (start<34?navLink(route(start+1),'Bài '+pad(start+2)+' →') : navLink('#essential','Về mục lục'));
 }

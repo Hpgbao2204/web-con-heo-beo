@@ -172,3 +172,27 @@ mark{background:#ffe29b;color:#84371a;border-radius:5px;padding:1px 4px;box-deco
  #groups{gap:4px}
  .jump small{font-size:13px}
 }
+.point{border-top:1px dashed #ecc9d8;margin-top:24px;overflow-wrap:anywhere}
+.point h3 span{display:inline-grid;place-content:center;background:var(--soft);color:var(--rose);border-radius:50%;width:30px;height:30px;margin-right:10px;font-size:17px}
+.sample{border-left:4px solid #73cbb7;padding:10px 15px;background:#f1fbf8;border-radius:0 12px 12px 0}
+.sample div{color:#486862;font-size:15px}
+.resources,#reference .lines{margin-top:18px}
+#reference .lines b{color:var(--rose)}
+#reference .lines>div:nth-child(even){background:#f6faf9}
+#verbQuery,#reviewTopic{width:100%}
+.verbs{width:100%;border-collapse:collapse;table-layout:fixed;overflow-wrap:anywhere;text-align:left}
+.verbs td,.verbs th{padding:9px 6px;border-bottom:1px solid var(--line)}
+.verbs th{background:var(--soft);color:var(--rose)}
+.verbs tr:nth-child(even){background:#f2faf8}
+#practice{scroll-margin-top:12px}
+@media(max-width:500px){
+ .verbs td,.verbs th{font-size:13px;padding:8px 2px}
+ .point h3{font-size:21px}
+}
+#units:not(:empty),#reference>.row{margin-bottom:18px}
+#units .soft{min-height:34px}
+.point h3{display:flex;align-items:baseline;gap:8px}
+.point h3 span{flex-shrink:0;margin:0}
+#sheet .checkOne{font-size:14px;font-weight:600;color:var(--rose);padding:7px 0 3px;text-decoration:underline;text-underline-offset:3px}
+#sheet [data-result=ok] .checkOne{display:none}
+#sheet .comment{overflow-wrap:anywhere}
