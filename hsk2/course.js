@@ -8,7 +8,7 @@ function toast(t){clearTimeout(timer);$('msg').textContent=t;$('msg').style.disp
 function say(t,speed=S.rate){t=t.replace(/8230415[56]/g,n=>[...n].map(v=>'零幺二三四五六七八九'[v]).join(' ')).replaceAll('2011年','二零一一年');if(!window.speechSynthesis)return toast('Trình duyệt chưa hỗ trợ đọc. Hãy mở phần lời để tự luyện.');speechSynthesis.cancel();let a=new SpeechSynthesisUtterance(t),voices=speechSynthesis.getVoices().sort((a,b)=>Number(b.localService)-Number(a.localService)),v=voices.find(v=>/^(zh[-_]CN|cmn[-_]CN)/i.test(v.lang))||voices.find(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|yue/i.test(v.lang));a.lang='zh-CN';if(v)a.voice=v;a.rate=Number(speed);a.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('Máy chưa đọc được tiếng Trung. Hãy cài giọng Phổ thông hoặc mở lời thoại.')};speechSynthesis.speak(a)}
 window.speechSynthesis?.getVoices();
 function audio(z){return '<button class="speak" aria-label="Nghe tiếng Trung" title="Nghe giọng tổng hợp" data-t="'+esc(z)+'" onclick="say(this.dataset.t)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>'}
-const section=(t,body,extra='')=>'<div class="panel '+extra+'">'+(t?'<h2>'+t+'</h2>':'')+body+'</div>',label=t=>'<span class="label">'+t+'</span>',muted=t=>'<div class="muted">'+t+'</div>',row=t=>'<div class="row">'+t+'</div>',btw=t=>'<div class="between">'+t+'</div>',box=(t,c='')=>'<div class="box '+c+'">'+t+'</div>',h3=t=>'<h3>'+t+'</h3>',pr=(n,d)=>'<progress value="'+n+'" max="'+(d||1)+'"></progress>',qline=v=>'<div>'+cn(v.zh)+' '+audio(v.zh)+'</div>'+(S.py?'<div class="py">'+v.py+'</div>':'')+(v.vi&&S.vi?'<div>'+v.vi+'</div>':''),go=(i,t=0)=>{S.lesson=i;S.tab=t;mode='lesson';dialogIndex=0;wi=gi=0;practiceRole='';quiz=[];resetDeck();render();topScroll()},change=m=>{mode=m;wi=gi=0;practiceRole='';quiz=[];filter=m==='review'&&all.some(due)?'due':'all';resetDeck();render();topScroll()},count=i=>tabs.filter((_,j)=>S.steps[i+'-'+j]).length;
+const section=(t,body,extra='')=>'<div class="panel '+extra+'">'+(t?'<h2>'+t+'</h2>':'')+body+'</div>',label=t=>'<span class="label">'+t+'</span>',muted=t=>'<div class="muted">'+t+'</div>',row=t=>'<div class="row">'+t+'</div>',btw=t=>'<div class="between">'+t+'</div>',box=(t,c='')=>'<div class="box '+c+'">'+t+'</div>',h3=t=>'<h3>'+t+'</h3>',pr=(n,d)=>'<progress value="'+n+'" max="'+(d||1)+'"></progress>',qline=v=>'<div>'+cn(v.zh)+' '+audio(v.zh)+'</div>'+(S.py?'<div class="py">'+v.py+'</div>':'')+(v.vi&&S.vi?'<div>'+v.vi+'</div>':''),go=(i,t=0)=>{S.lesson=i;S.tab=t;mode='lesson';dialogIndex=S.parts?.['dialog'+i]||0;gi=S.parts?.['grammar'+i]||0;practiceRole='';quiz=[];resetDeck();render();topScroll()},change=m=>{mode=m;wi=gi=0;practiceRole='';quiz=[];filter=m==='review'&&all.some(due)?'due':'all';resetDeck();render();topScroll()},count=i=>tabs.filter((_,j)=>S.steps[i+'-'+j]).length;
 function next(){S.steps[S.lesson+'-'+S.tab]=true;if(S.tab<4)go(S.lesson,S.tab+1);else if(S.lesson<14)go(S.lesson+1);else change('exam')}
 function render(persist=true){
  window.speechSynthesis?.cancel();l=L[S.lesson];S.mode=mode;if(persist)save();
@@ -18,7 +18,7 @@ function render(persist=true){
  let mobile='<select aria-label="Chọn bài học" id="mobile" onchange="go(+this.value)">'+L.map((x,i)=>'<option value="'+i+'" '+(i===S.lesson?'selected':'')+'>'+num(i+1)+' · '+x.title+' ('+count(i)+'/5)</option>').join('')+'</select>';
  let content=mode==='lesson'?lesson():mode==='ref'?ref():mode==='review'?review():examPage();
  draw('main',mobile+content+'<div class="foot">'+btw(muted(local?(localStorage.getItem('heo.sync.v1')?'Đã kết nối đồng bộ tiến độ.':'Tiến độ lưu trên trình duyệt này.'):'Trình duyệt chặn lưu tiến độ. Hãy tải bản sao.')+row(btn('backup()','Sao lưu','flat')+btn("$('file').click()",'Khôi phục','flat')+btn('info()','Trợ giúp','flat')))+'<input hidden id="file" type="file" accept=".json" onchange="restore(this)"></div>');
- if($('deck'))deckView();if($('q'))showQ();if($('wordlist'))findWords();if($('paper'))paper();if($('gbox'))showGram();if($('textpanel'))story()
+ if($('deck'))deckView();if($('q')){if(mode==='lesson'&&quiz===l.quiz){ans=S.quick?.[l.id]?.ans||[];qi=S.quick?.[l.id]?.qi||0}showQ()}if($('wordlist'))findWords();if($('gbox'))showGram();if($('textpanel'))story()
 }
 function lesson(){
  let i=S.lesson,t=S.tab;
@@ -54,9 +54,10 @@ function showQ(){
  let instruct=test?['Đối chiếu hình với từ','Đọc câu và chọn hình','Chọn lời đáp','Điền từ'][Math.floor(qi/5)]:x.kind;
  draw('q',btw(label(instruct)+muted((qi+1)+' / '+total))+pr(done,total)+'<h3 class="end wrap" style="font-size:21px">'+mix(x.prompt)+'</h3>'+row(x.options.map((o,i)=>'<button '+(reveal?'disabled':'')+' onclick="pick('+i+')" class="quizopt '+(reveal?(o===x.answer?'success':res===o?'fail':''):res===o?'active':'')+'"><span class="key">'+String.fromCharCode(i+65)+'</span><span style="font-size:'+(o.length<4?26:16)+'px">'+mix(o)+'</span></button>').join(''))+'<div class="end">'+(reveal?box('<b>'+(correct?'Đúng rồi!':'Đáp án đúng • '+mix(x.answer))+'</b><div>'+mix(x.reason)+'</div>',correct?'mint':'peach'):'')+btw((qi?btn('qi--;showQ()','← Trước'):'<span></span>')+(res?btn('advance()',qi+1<total?'Tiếp theo →':test?'Nộp bài':'Xem kết quả','primary'):muted('Chọn một đáp án')))+ '</div>')
 }
-function pick(i){ans[qi]=quiz[qi].options[i];showQ()}
-function advance(){qi++;showQ()}
-function retry(missed){{quiz=missed?quiz.filter((x,i)=>x.answer!==ans[i]):mode==='lesson'?l.quiz:quiz;ans=[]}qi=0;showQ()}
+function storeQuick(){if(mode==='lesson'&&quiz===l.quiz){S.quick??={};S.quick[l.id]={ans,qi};save()}}
+function pick(i){ans[qi]=quiz[qi].options[i];storeQuick();showQ()}
+function advance(){qi++;storeQuick();showQ()}
+function retry(missed){{quiz=missed?quiz.filter((x,i)=>x.answer!==ans[i]):mode==='lesson'?l.quiz:quiz;ans=[]}qi=0;storeQuick();showQ()}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({key,state:S})],{type:'application/json'}));a.download='Tien-do-HSK2-3.0.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 async function restore(f){try{let x=JSON.parse(await f.files[0].text()),s=x.state;if(x.key!==key||!Number.isInteger(s.lesson)||!L[s.lesson]||!Number.isInteger(s.tab)||!tabs[s.tab]||![.85,.65].includes(s.rate)||!Array.isArray(s.exam)||s.exam.length>20||!s.steps||!s.cards||!s.wb||!s.note||!s.responses||!Object.values(s.responses).every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isInteger)))throw Error();if(confirm('Khôi phục tiến độ HSK2 từ bản sao? Thay đổi sẽ đồng bộ nếu đã kết nối.')){S=s;change('lesson')}}catch{toast('Tệp chưa đúng định dạng sao lưu.')}}
 function docpage(k){let p=parseInt(k.slice(1));return (k[0]==='t'?'Textbook · tr. '+(p-14):k[0]==='w'?'Workbook · tr. '+(p-7):'Ngữ pháp bổ sung')+' · PDF '+p}
@@ -68,9 +69,6 @@ function drawScan(){
 }
 function zoom(d){scale=Math.min(350,Math.max(75,scale+d));$('scan').style.width=scale+'%'}
 function view(a,title='Xem bản in'){return btn('openSet('+esc(JSON.stringify(a))+')',title+' ↗','soft')}
-function pages(a,t,show=false,id=''){
- return '<details class="sources" '+(show?'open':'')+'><summary>'+t+'</summary><div class="paperbody">'+a.map((k,i)=>'<div class="refline">'+muted(docpage(k))+view([k],'Phóng to')+'</div><img class="repro" alt="'+docpage(k)+'" loading="lazy" onclick="openSet([\''+k+'\'])" data-page="'+k+'">').join('')+'</div></details>'
-}
 const gAll=Array.from({length:44},(_,i)=>'g'+(i+1))
 function library(){
  const a=[...l.warm,...l.dialogs.flatMap((x,i)=>[...x.source,...(l.grammar[i]?.source||[])]),...l.practice]
@@ -80,11 +78,12 @@ function library(){
 function intro(){
  return section('',label('Thử thách giao tiếp')+'<h2>'+l.goal+'</h2>'+row([l.words.length+' thẻ từ','3 hội thoại · 1 bài đọc','3 điểm ngữ pháp','17 câu Workbook'].map((s,i)=>btn('go('+S.lesson+','+(i+1)+')',s+' →','soft')).join('')))+
  section('Hôm nay học gì?',l.grammar.map((x,i)=>'<button class="jump" onclick="go('+S.lesson+',3);gi='+i+';showGram()"><b>'+num(i+1)+'</b><span>'+mix(x.title)+'</span><span>→</span></button>').join(''))+
- pages(l.warm,'Khởi động theo tranh · xem trang sách',true)+section('Ghi chú đầu bài',note('start'+l.id))
+ Study.warm()+section('Ghi chú đầu bài',note('start'+l.id))
 }
 function dialogues(){return '<div id="textpanel"></div>'}
 // Track the selected section within a lesson, including when returning from another device.
 function rememberPart(part,index){
+ S.parts??={};S.parts[part+S.lesson]=index;
  if(S.part?.name===part&&S.part.index===index&&S.part.lesson===S.lesson)return;
  S.part={name:part,index,lesson:S.lesson};
  save();
@@ -99,53 +98,28 @@ function story(){
  '<div class="chats">'+d.lines.map((x,i)=>{let hidden=!!practiceRole&&practiceRole===x.who
  return '<div class="chat '+(act&&names.indexOf(x.who)%2===1?'alt':'')+'">'+(x.who?'<b lang="zh">'+x.who+'</b>':'')+'<div class="bubble">'+(hidden?'<details><summary>Đến lượt bạn · mở lời gốc</summary>':'') +cn(x.zh)+(x.zh==='……'?'':audio(x.zh))+(S.py&&x.zh!=='……'?'<div class="py">'+esc(x.py)+'</div>':'')+(hidden?'</details>':'')+(S.vi?'<div class="trans">'+mix(x.vi)+'</div>':'<details><summary>Xem nghĩa</summary>'+mix(x.vi)+'</details>')+'</div></div>'}).join('')+'</div>'+
  btw(muted('Nghĩa Việt diễn giải theo từng lượt.')+(act?btn('dialogIndex++;practiceRole=\'\';story();anchor("textpanel")',dialogIndex===2?'Sang bài đọc →':'Hội thoại tiếp →','primary'):btn('go('+S.lesson+',3)','Sang ngữ pháp →','primary'))))+
- (!act?section('Tự kiểm tra',h3(l.question)+'<details><summary>Gợi ý trả lời</summary>'+mix(l.response)+'</details>'):'')+
- pages(d.source,'Bản in · pinyin, bản dịch và câu hỏi đọc hiểu')+section('Trả lời câu hỏi trong sách',note('dialog'+l.id+'_'+dialogIndex)))
+ Study.dialogue(dialogIndex)+section('Ghi chú của mình',note('dialog'+l.id+'_'+dialogIndex)))
 }
 function anchor(id){$(id)?.scrollIntoView({block:'start'})}
 function grammar(){return '<div id="gbox"></div>'}
 function showGram(){
  rememberPart('grammar',gi);
  let g=l.grammar[gi],q=g.check
- draw('gbox',section('',label('Ngữ pháp · '+num(g.id)+' / 45')+row(l.grammar.map((x,i)=>btn('gi='+i+';showGram()',(i+1)+' · '+mix(x.title),gi===i?'active':'')).join(''))+'<div class="end"><h2>'+mix(g.title)+'</h2></div><div class="formula">'+mix(g.formula)+'</div><p>'+mix(g.explain)+'</p>'+view(g.source,'Giải thích và ví dụ trong sách'))+
- section('Điền vào chỗ trống',muted(q.prompt.split('　')[0])+'<p class="testline">'+cn(q.prompt.split('　')[1])+'</p>'+row(q.options.map((x,i)=>btn('answerGram('+i+')',cn(x),'gopt')).join(''))+'<div id="solution"></div>')+
- pages(g.source,'Bài giảng gốc · ví dụ và bài tập hoàn thành hội thoại',true)+
+ draw('gbox',section('',label('Ngữ pháp · '+num(g.id)+' / 45')+row(l.grammar.map((x,i)=>btn('gi='+i+';showGram()',(i+1)+' · '+mix(x.title),gi===i?'active':'')).join(''))+'<div class="end"><h2>'+mix(g.title)+'</h2></div><div class="formula">'+mix(g.formula)+'</div><p>'+mix(g.explain)+'</p>'+Study.grammar2(g))+
  section('Học sâu hơn',muted('Mục liên quan trong tài liệu ngữ pháp bổ sung')+g.related.map(refbtn).join('')+note('grammar'+g.id))+
  btw(btn('go('+S.lesson+',2);dialogIndex='+gi+';story()','← Xem trong hội thoại')+(gi<2?btn('gi++;showGram();anchor("gbox")','Chủ điểm tiếp →','primary'):btn('go('+S.lesson+',4)','Làm bài tập →','primary'))))
 }
-function answerGram(i){
- const g=l.grammar[gi],q=g.check,ok=q.options[i]===q.answer
- document.querySelectorAll('.gopt').forEach((b,n)=>b.className='gopt '+(n===i?ok?'success':'fail':''))
- draw('solution','<div class="end">'+box(label(ok?'Chính xác':'Cùng xem lại')+cn(g.zh)+muted(g.py)+'<p>'+g.vi+'</p>'+mix(g.why),ok?'mint':'peach')+'</div>')
-}
-function refbtn(n){let x=D.reference[n-1];return '<button class="jump" onclick="openSet(gAll,'+(x.page-1)+')"><b>'+num(x.id)+'</b><span>'+mix(x.topic)+'</span><small>tr. '+x.page+' ↗</small></button>'}
+function refbtn(n){return Study.reference(n)}
 function work(){
  quiz=l.quiz;qi=0;ans=[]
- return '<div id="paper"></div>'+section('Ôn từ và ngữ pháp',muted('Câu hỏi do web biên soạn · có giải thích')+'<div id="q" class="end"></div>')+
- pages(l.practice,'Textbook · luyện tổng hợp, đóng vai và mở rộng')+(l.extension.length?pages(l.extension,'Workbook · mở rộng từ và cụm từ'):'')+section('Ghi chú và câu trả lời mở',note('ex'+l.id))
+ return Study.books()+Study.extension()+section('Ôn từ và ngữ pháp',muted('Chọn đáp án để xem giải thích')+'<div id="q" class="end"></div>')+
+ section('Thử nói',mix(l.goal)+note('ex'+l.id)+'<details><summary>Tham khảo cách nói</summary>'+l.grammar.map(Study.usage).join('')+'</details>')
 }
-function examPage(){return '<h1>Đề ôn cuối khóa</h1><p>25 câu đọc hiểu và 5 câu chọn chữ theo pinyin. Giữ số câu trong đề gốc để dễ đối chiếu.</p><div id="paper"></div>'}
-function cur(){return mode==='exam'?D.exam:l.workbook}
-function record(p){return S.wb[p.page]??={ans:[],done:false}}
-function selectWB(j,v){let z=record(cur()[wi]);if(z.done)return;z.ans[j]=v;save();sheet()}
-function gradeWB(){let p=cur()[wi],z=record(p);if(z.done){z.ans=[];z.done=false}else if(p.keys.every((_,i)=>z.ans[i]))z.done=true;else return toast('Bạn còn câu chưa chọn.');save();sheet()}
-function paper(){
- rememberPart(mode==='exam'?'exam':'work',wi);
- const a=cur(),p=a[wi]
- draw('paper',section(mode==='exam'?'Làm đề theo nhóm câu':'Workbook · Bài '+num(l.id),'<div id="score"></div>'+row(a.map((x,i)=>btn('wi='+i+';paper()',x.start+'–'+(x.start+x.keys.length-1)+' · '+x.title,i===wi?'active':'soft')).join(''))+
- '<div class="spread"><div>'+btw(muted(docpage(p.page))+view([p.page],'Phóng to'))+'<img alt="'+docpage(p.page)+'" class="repro" data-page="'+p.page+'" onclick="openSet([cur()[wi].page])"></div><div id="sheet"></div></div>'+muted('Đáp án tham khảo do web tự giải từ đề. Đối chiếu câu hỏi trên bản in.')))
- sheet()
-}
-function sheet(){
- const a=cur(),p=a[wi],z=record(p),letters=p.keys[0].match(/[A-F]/),total=a.reduce((n,x)=>n+x.keys.length,0),done=a.reduce((n,x)=>n+(record(x).done?x.keys.length:0),0),score=a.reduce((n,x)=>n+(record(x).done?x.keys.filter((k,j)=>record(x).ans[j]===k).length:0),0)
- draw('score',btw(label('Đã chấm '+done+' / '+total)+muted('Đúng '+score+' câu'))+pr(done,total))
- draw('sheet',label(p.title)+(letters?'':muted('Chọn chữ khớp với pinyin trong ô trống.'))+p.keys.map((k,j)=>'<div class="answerRow"><b>'+(j+p.start)+'</b>'+p.options.map((op,v)=>btn('selectWB('+j+',cur()[wi].options['+v+'])',letters?op:cn(op),z.done?(op===k?'success':z.ans[j]===op?'fail':''):(z.ans[j]===op?'chosen':''))).join('')+'</div>').join('')+(z.done?box('Đúng '+p.keys.filter((k,j)=>k===z.ans[j]).length+' / '+p.keys.length+' · '+mix(p.keys.join(' · ')),'mint'):'')+row(btn('gradeWB()',z.done?'Làm lại':'Chấm nhóm này',z.done?'soft':'primary')+(wi+1<a.length?btn('wi++;paper();anchor("paper")','Nhóm tiếp →'):''))
- )
-}
+function examPage(){return '<h1>Đề ôn cuối khóa</h1><p>25 câu đọc hiểu và 5 câu chọn chữ theo pinyin. Làm theo từng nhóm, sửa câu sai rồi kiểm tra lại.</p>'+Study.books(true)}
 function ref(){
  return '<h1>Tra cứu</h1>'+section('Từ điển',muted('214 lượt từ và tên riêng theo bài. Sáu mục của danh sách 200 từ không có mục riêng trong bảng từ cuối sách. Chúng nằm ở nhóm bổ sung.') +row(btn("findWords(true)",'Xem đủ 200 mục theo thứ tự PDF','soft')+btn("search='';$('inputWord').value='';findWords()",'Nhóm bổ sung','soft'))+'<input class="lookup" id="inputWord" placeholder="Hán tự, pinyin hoặc nghĩa Việt" value="'+esc(search)+'" oninput="search=this.value;findWords()"><div id="wordlist"></div>')+
  section('Tra nhanh 45 điểm ngữ pháp',L.map((d,i)=>'<details><summary>Bài '+num(i+1)+' · '+d.title+'</summary>'+d.grammar.map((g,j)=>'<button class="jump" onclick="go('+i+',3);gi='+j+';showGram()"><b>'+num(g.id)+'</b><span>'+mix(g.title)+'</span><span>→</span></button>').join('')+'</details>').join(''))+
- section('78 chủ điểm bổ sung',muted('Số thứ tự theo tài liệu ngữ pháp riêng. Mở một mục rồi chuyển trang nếu phần giải thích còn tiếp. Khi khác cách trình bày, ưu tiên giáo trình theo bài.')+'<input class="lookup" placeholder="Tìm theo số, tiếng Việt hoặc chữ Hán" oninput="findRefs(this.value)"><div id="refs">'+D.reference.map(x=>refbtn(x.id)).join('')+'</div>')
+ section('78 chủ điểm bổ sung',muted('Mở từng mục để đọc cách dùng, nghe ví dụ và thực hành.')+'<input class="lookup" placeholder="Tìm theo số, tiếng Việt hoặc chữ Hán" oninput="findRefs(this.value)"><div id="refs">'+D.reference.map(x=>refbtn(x.id)).join('')+'</div>')
 }
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f ’']/g,'').replaceAll('đ','d')
 function findRefs(t){draw('refs',D.reference.filter(x=>norm(num(x.id)+x.topic).includes(norm(t))).map(x=>refbtn(x.id)).join('')||muted('Chưa có kết quả.'))}
@@ -154,13 +128,12 @@ function findWords(catalog=false){
  if(catalog){a=Array.from(new Map(all.filter(x=>x.id).map(x=>[x.id,x])).values()).sort((a,b)=>a.id-b.id)}
  draw('wordlist',muted(catalog?'200 mục · 301 – 500 · nghĩa và ví dụ đã biên tập theo ngữ cảnh':search?a.length+' kết quả':'Từ bổ sung · tìm kiếm để xem mọi bài')+a.map(x=>'<div class="entry">'+item(x)+'<details><summary>Ví dụ'+(x.id?' · mục '+x.id:'')+'</summary>'+cn(x.example.zh)+muted(x.example.py)+mix(x.example.vi)+'</details></div>').join(''))
 }
-function info(){draw('modal','<div class="tools between"><h2>Học cùng Heo</h2>'+btn("$('modal').close()",'Đóng')+'</div>'+section('Một vòng học','<p>Xem tranh khởi động, lật thẻ, đọc ba hội thoại và một bài đọc. Đổi vai để tự nhớ câu. Mỗi hội thoại đi cùng một mục ngữ pháp.</p><p>Nhấn vào ảnh để phóng to. Bản in giữ pinyin và nghĩa trong sách. Nghĩa từng lượt trên web do người biên soạn diễn giải. Bài tập trên bản in làm ở ô ghi chú. Dùng nút chấm cho các nhóm câu có lựa chọn.</p><p>Chữ Hán dùng KaiTi nếu thiết bị có cài. Phông dự phòng là LXGW WenKai. Ảnh sách giữ nguyên chữ in. Nút loa trên thẻ dùng giọng tổng hợp của máy, có thể đọc sai từ đa âm.</p><p>Kết nối đồng bộ trên trang chủ để lưu tiến độ và mở ảnh sách riêng. Bạn cũng có thể chọn file Vi-vu-HSK2-3.0.html để xem ảnh trên máy.</p>'));$('modal').showModal()}
+function info(){draw('modal','<div class="tools between"><h2>Học cùng Heo</h2>'+btn("$('modal').close()",'Đóng')+'</div>'+section('Một vòng học','<p>Ghép từ khởi động, lật thẻ, đọc ba hội thoại và một bài đọc. Đổi vai để tự nhớ câu. Mỗi hội thoại đi cùng một mục ngữ pháp.</p><p>Gõ chữ Hán hoặc chọn từ gợi ý rồi kiểm tra trực tiếp. Bài đã làm lưu theo từng nhóm. Mở Sách gốc khi muốn đối chiếu bản in.</p><p>Chữ Hán dùng KaiTi nếu thiết bị có cài. Phông dự phòng là LXGW WenKai. Ảnh sách giữ nguyên chữ in. Nút loa trên thẻ dùng giọng tổng hợp của máy, có thể đọc sai từ đa âm.</p><p>Kết nối đồng bộ trên trang chủ để lưu tiến độ và mở ảnh sách riêng. Bạn cũng có thể chọn file Vi-vu-HSK2-3.0.html để xem ảnh trên máy.</p>'));$('modal').showModal()}
 $('modal').onclose=()=>draw('modal','')
 if(S.part?.lesson===S.lesson&&Number.isInteger(S.part.index)&&S.part.index>=0){
  const {name,index}=S.part;
  if(name==='dialog'&&L[S.lesson].dialogs[index])dialogIndex=index;
  if(name==='grammar'&&L[S.lesson].grammar[index])gi=index;
- if(name==='work'&&mode==='lesson'&&L[S.lesson].workbook[index])wi=index;
- if(name==='exam'&&mode==='exam'&&D.exam[index])wi=index;
+
 }
 render(false);
